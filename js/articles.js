@@ -1,3 +1,5 @@
+/* adresy stron artykułów/case (js/km-strony.js); bez niego stary adres ?slug= */
+function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + encodeURIComponent(s); }
 /* Artykuły — dane z arkusza Google (Dysk Google → Plik → Udostępnij → Opublikuj w internecie → CSV).
    Kolumny arkusza: tytul | slug | kategoria | data (RRRR-MM-DD) | czas_czytania | zajawka | url | wyrozniony (TAK/NIE) */
 (function () {
@@ -210,7 +212,7 @@
       var arts = toObjects(rows).filter(function (a) { return a.tytul; });
       arts.forEach(function (a) {
                 var full = kmValidBody(/^https:\/\/docs\.google\.com\/document\//.test((a.tresc || "").trim()) ? (a.tresc_md || "").trim() : (a.tresc || "").trim());
-        a._href = full ? "artykul.html?slug=" + encodeURIComponent(a.slug) : (a.url || "");
+        a._href = full ? kmUrl("artykul.html", a.slug) : (a.url || "");
       });
       arts = arts.filter(function (a) { return a._href; });
       if (arts.length) init(arts);

@@ -1,0 +1,180 @@
+// Generator stron statycznych artykułów i case studies z arkusza CMS.
+// Uruchomienie z katalogu głównego repo:  node narzedzia/strony/generuj.mjs
+// Tworzy: artykul-<slug>.html, case-study-<slug>.html, js/km-strony.js, sitemap.xml.
+// Treść w HTML (widoczna dla botów bez JS); szablon = artykul.html / case-study.html.
+import { readFileSync, writeFileSync, readdirSync, unlinkSync, existsSync } from "node:fs";
+import { join, dirname } from "node:path";
+import { fileURLToPath } from "node:url";
+import { parseHTML } from "linkedom";
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
+const SITE = "https://krzysztofmiotk.pl/";
+const SHEET = "https://docs.google.com/spreadsheets/d/1sxqitjESZckLXDduOcaM3FIkbyvKlIe5VNhwG-dSYdw/export?format=csv&gid=";
+const AUTHOR = {
+  "@type": "Person",
+  name: "Krzysztof Miotk",
+  jobTitle: "Badacz UX i strateg biznesowy",
+  url: SITE,
+  sameAs: ["https://www.linkedin.com/in/miotkkrzysztof/"],
+  worksFor: { "@type": "Organization", name: "Quale", url: "https://quale.agency/" },
+};
+// Wideo na końcu treści (było na sztywno w js/case-study.js)
+const KM_VIDEO = {
+  "archetypy-behawioralne-olx-segmentacja-klienta": "-c_febSOoNk",
+  "zarzadzanie-ux-case-study-start-upu-finansowego": "YdD2xazGUQw",
+};
+const TYPES = [
+  { key: "a", gid: "0", tpl: "artykul.html", prefix: "artykul-", list: "artykuly.html", section: "kategoria", label: "Artykuł" },
+  { key: "c", gid: "770001", tpl: "case-study.html", prefix: "case-study-", list: "case-studies.html", section: "branza", label: "Case study" },
+];
+const STATIC_PAGES = ["", "uslugi.html", "badania-ux.html", "dyrektor-ux.html", "segmentacja-klientow.html", "audyt-ux.html",
+  "konsultacje-i-mentoring.html", "wystapienia-i-szkolenia.html", "artykuly.html", "case-studies.html", "kontakt.html"];
+
+// --- te same reguły co w js/artykul.js ---
+function parseCSV(text) {
+  const rows = []; let row = [], cell = "", q = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (q) { if (ch === '"') { if (text[i + 1] === '"') { cell += '"'; i++; } else q = false; } else cell += ch; }
+    else if (ch === '"') q = true;
+    else if (ch === ",") { row.push(cell); cell = ""; }
+    else if (ch === "\n") { row.push(cell.replace(/\r$/, "")); rows.push(row); row = []; cell = ""; }
+    else cell += ch;
+  }
+  if (cell.length || row.length) { row.push(cell.replace(/\r$/, "")); rows.push(row); }
+  return rows;
+}
+function toObjects(rows) {
+  const head = rows[0].map((h) => h.trim().toLowerCase());
+  return rows.slice(1).filter((r) => r.join("").trim()).map((r) => {
+    const o = {}; head.forEach((h, i) => { o[h] = (r[i] || "").trim(); }); return o;
+  });
+}
+const fmtDate = (d) => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(d || ""); return m ? `${m[3]}.${m[2]}.${m[1]}` : d || ""; };
+const docLink = (s) => /^https:\/\/docs\.google\.com\/document\//.test((s || "").trim());
+function validBody(raw) {
+  raw = (raw || "").trim();
+  if (!raw) return "";
+  if (/\.(docx?|pdf|pages|md|txt)\s*$/i.test(raw)) return "";
+  if (raw.length < 120 && raw.indexOf("\n") === -1) return "";
+  return raw;
+}
+const pickTresc = (t) => (t ? validBody(docLink(t.tresc) ? t.tresc_md : t.tresc) : "");
+const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+const attr = (s) => esc(s || "").replace(/"/g, "&quot;");
+function rich(s) {
+  const nb = /(^|[\s („>])([aiouwzAIOUWZ]) /g;
+  s = s.replace(nb, "$1$2 ").replace(nb, "$1$2 ");
+  return esc(s).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+}
+const plain = (s) => (s || "").replace(/\*\*/g, "");
+const slugOk = (s) => /^[a-z0-9]+(-[a-z0-9]+)*$/.test(s);
+
+async function load(gid) {
+  const r = await fetch(SHEET + gid);
+  if (!r.ok) throw new Error(`arkusz gid=${gid}: HTTP ${r.status}`);
+  return toObjects(parseCSV(await r.text())).filter((a) => a.tytul && a.slug);
+}
+
+function build(T, tplHtml, meta) {
+  const { document } = parseHTML(tplHtml);
+  const url = SITE + T.prefix + meta.slug + ".html";
+  const title = meta.tytul_seo || `${plain(meta.tytul)} — Krzysztof Miotk`;
+  const desc = meta.opis_seo || meta.zajawka || "";
+  document.documentElement.setAttribute("data-km-slug", meta.slug);
+  document.querySelector("title").textContent = title;
+  const set = (sel, v) => { const el = document.querySelector(sel); if (el) el.setAttribute("content", v); };
+  set('meta[name="description"]', desc);
+  set('meta[property="og:title"]', title);
+  set('meta[property="og:description"]', desc);
+  set('meta[property="og:url"]', url);
+  document.querySelector('link[rel="canonical"]').setAttribute("href", url);
+  const ld = document.createElement("script");
+  ld.setAttribute("type", "application/ld+json");
+  const art = {
+    "@context": "https://schema.org", "@type": "Article",
+    headline: plain(meta.tytul), description: desc, url, mainEntityOfPage: url,
+    datePublished: meta.data || undefined, articleSection: meta[T.section] || undefined,
+    inLanguage: "pl-PL", author: AUTHOR, publisher: AUTHOR,
+    image: SITE + "assets/img/krzysztof-prelekcja.jpg",
+  };
+  if (T.key === "c" && meta.klient) art.about = { "@type": "Organization", name: meta.klient };
+  ld.textContent = JSON.stringify(art);
+  document.head.appendChild(ld);
+
+  const q = (n, root = document) => root.querySelector(`[data-pencil-name="${n}"]`);
+  const bc3 = q("bc3"); if (bc3) bc3.textContent = meta.tytul.length > 46 ? meta.tytul.slice(0, 44) + "…" : meta.tytul;
+  const kat = q("KatT"); if (kat) kat.textContent = (meta[T.section] || "").toUpperCase();
+  const dt = q("DataT"); if (dt) dt.textContent = `${fmtDate(meta.data)}  ·  ${meta.czas_czytania || ""} MIN CZYTANIA`;
+  const h1 = q("H1"); if (h1) h1.innerHTML = rich(meta.tytul);
+
+  const bodyC = q("Artykuł Body");
+  const tplP = q("p", bodyC), tplH2 = q("h2", bodyC), tplLi = q("li", bodyC);
+  const mk = {
+    p: (t) => { const el = tplP.cloneNode(false); el.innerHTML = rich(t); return el; },
+    h2: (t) => { const el = tplH2.cloneNode(false); el.innerHTML = rich(t); el.style.paddingTop = "14px"; return el; },
+    li: (t) => { const el = tplLi.cloneNode(true); const x = q("liT", el); if (x) x.innerHTML = rich(t); return el; },
+  };
+  while (bodyC.firstChild) bodyC.removeChild(bodyC.firstChild);
+  pickTresc(meta).split(/\n\s*\n/).forEach((block) => {
+    block = block.trim(); if (!block) return;
+    if (block.indexOf("## ") === 0) { bodyC.appendChild(mk.h2(block.slice(3))); return; }
+    const lines = block.split("\n");
+    if (lines.every((l) => /^- /.test(l.trim()))) { lines.forEach((l) => bodyC.appendChild(mk.li(l.trim().slice(2)))); return; }
+    lines.forEach((l) => {
+      if (/^## /.test(l)) bodyC.appendChild(mk.h2(l.slice(3)));
+      else if (/^- /.test(l.trim())) bodyC.appendChild(mk.li(l.trim().slice(2)));
+      else bodyC.appendChild(mk.p(l));
+    });
+  });
+  if (T.key === "c" && KM_VIDEO[meta.slug]) {
+    const vw = document.createElement("div");
+    vw.setAttribute("style", "position:relative;width:100%;padding-top:56.25%;margin-top:32px;background:#0D0033;");
+    vw.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${KM_VIDEO[meta.slug]}" title="Wideo: ${attr(plain(meta.tytul))}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0;"></iframe>`;
+    bodyC.appendChild(vw);
+  }
+  return "<!doctype html>\n" + document.documentElement.outerHTML + "\n";
+}
+
+const today = new Date().toISOString().slice(0, 10);
+const manifest = {};
+const urls = STATIC_PAGES.map((p) => ({ loc: SITE + p }));
+for (const T of TYPES) {
+  const tpl = readFileSync(join(ROOT, T.tpl), "utf8");
+  const rows = (await load(T.gid)).filter((m) => slugOk(m.slug) && pickTresc(m));
+  manifest[T.key] = rows.map((m) => m.slug);
+  const keep = new Set(rows.map((m) => `${T.prefix}${m.slug}.html`));
+  for (const f of readdirSync(ROOT)) {
+    if (f.startsWith(T.prefix) && f.endsWith(".html") && !keep.has(f)) { unlinkSync(join(ROOT, f)); console.log("usunięto", f); }
+  }
+  for (const m of rows) {
+    const file = `${T.prefix}${m.slug}.html`;
+    const html = build(T, tpl, m);
+    const old = existsSync(join(ROOT, file)) ? readFileSync(join(ROOT, file), "utf8") : "";
+    if (old !== html) { writeFileSync(join(ROOT, file), html); console.log("zapisano", file); }
+    urls.push({ loc: SITE + file, lastmod: /^\d{4}-\d{2}-\d{2}$/.test(m.data) ? m.data : today });
+  }
+}
+writeFileSync(join(ROOT, "js", "km-strony.js"),
+`/* Generowane przez narzedzia/strony/generuj.mjs – nie edytować ręcznie. */
+window.KM_STRONY = ${JSON.stringify(manifest)};
+window.kmHref = function (typ, slug) {
+  var s = window.KM_STRONY[typ] || [];
+  if (s.indexOf(slug) > -1) return (typ === "a" ? "artykul-" : "case-study-") + slug + ".html";
+  return (typ === "a" ? "artykul.html" : "case-study.html") + "?slug=" + encodeURIComponent(slug);
+};
+window.kmU = function (page, slug) { return window.kmHref(/^artykul/.test(page) ? "a" : "c", slug); };
+(function () {
+  /* stare adresy ?slug= → nowe strony */
+  var m = /\\/(artykul|case-study)\\.html$/.exec(location.pathname);
+  var slug = new URLSearchParams(location.search).get("slug");
+  if (m && slug) {
+    var typ = m[1] === "artykul" ? "a" : "c";
+    if ((window.KM_STRONY[typ] || []).indexOf(slug) > -1) location.replace(window.kmHref(typ, slug));
+  }
+})();
+`);
+writeFileSync(join(ROOT, "sitemap.xml"),
+  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
+  urls.map((u) => `  <url><loc>${u.loc}</loc>${u.lastmod ? `<lastmod>${u.lastmod}</lastmod>` : ""}</url>`).join("\n") + "\n</urlset>\n");
+console.log(`gotowe: ${manifest.a.length} artykułów, ${manifest.c.length} case studies`);

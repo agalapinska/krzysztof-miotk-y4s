@@ -1,3 +1,5 @@
+/* adresy stron artykułów/case (js/km-strony.js); bez niego stary adres ?slug= */
+function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + encodeURIComponent(s); }
 /* Mikrointerakcje na eksportach z pen.dev — porty animacji z krzysztof-miotk/js/main.js */
 (function () {
   "use strict";
@@ -576,7 +578,7 @@
     })();
     /* podstrony usług: „Zobacz całą ofertę" pod kartami „Poznaj inne historie" */
     (function () {
-      if (/uslugi\.html|kontakt\.html/.test(location.pathname)) return;
+      if (/(^|\/)(uslugi|kontakt)\.html$/.test(location.pathname)) return;
       var N3 = function (s) { return (s || "").replace(/ /g, " ").trim(); };
       var cards3 = Array.prototype.filter.call(document.querySelectorAll("div"), function (d) {
         var t = N3(d.textContent);
@@ -595,7 +597,7 @@
     })();
     /* podstrony usług: zdjęcie INFOSHARE nad kartą „Wystąpienia i szkolenia" (wg TxBlS) */
     (function () {
-      if (/uslugi\.html|kontakt\.html/.test(location.pathname)) return;
+      if (/(^|\/)(uslugi|kontakt)\.html$/.test(location.pathname)) return;
       var N4 = function (s) { return (s || "").replace(/ /g, " ").trim(); };
       var wcard = Array.prototype.find.call(document.querySelectorAll("div"), function (d) {
         var t = N4(d.textContent);
@@ -617,7 +619,7 @@
     })();
     /* podstrony usług: strzałki pod panelem case — rotacja historii klientów (wg TxBlS) */
     (function () {
-      if (/uslugi\.html/.test(location.pathname)) return;
+      if (/(^|\/)uslugi\.html$/.test(location.pathname)) return;
       var N5 = function (s) { return (s || "").replace(/ /g, " ").trim(); };
       var csLeaf = null;
       document.querySelectorAll("div").forEach(function (d) {
@@ -645,7 +647,7 @@
       btnWrap.style.cursor = "pointer";
       btnWrap.addEventListener("click", function (e) {
         e.stopPropagation();
-        window.location.href = "case-study.html?slug=" + encodeURIComponent(CS[idx].slug);
+        window.location.href = kmUrl("case-study.html", CS[idx].slug);
       }, true);
       function rotate(dir) {
         idx = (idx + dir + CS.length) % CS.length;
@@ -677,7 +679,7 @@
     })();
     /* kontakt.html: buttony outline na pełną szerokość, wyśrodkowane */
     (function () {
-      if (!/kontakt\.html/.test(location.pathname)) return;
+      if (!/(^|\/)kontakt\.html$/.test(location.pathname)) return;
       ["Napisz wiadomość", "Wyceń projekt"].forEach(function (txt) {
         var leaf = null;
         document.querySelectorAll("div").forEach(function (d) {
@@ -756,7 +758,7 @@
         if (nlBox && nlBox.parentElement) nlBox.parentElement.style.width = "100%";
       }
       /* uslugi (Moja Oferta): poprawki wg projektu aLb03 */
-      if (/uslugi\.html/.test(location.pathname)) {
+      if (/(^|\/)uslugi\.html$/.test(location.pathname)) {
         /* benefity „Co zyskasz…": ikona po lewej, bez plakietki */
         var czH = null;
         document.querySelectorAll("h2, div").forEach(function (d) {
@@ -1241,7 +1243,7 @@
       el.addEventListener("click", function () { window.location.href = ARTICLES; });
       return;
     }
-    if (/^Zobacz case study$/i.test(t) && !/case-studies\.html/.test(location.pathname)) {
+    if (/^Zobacz case study$/i.test(t) && !/(^|\/)case-studies\.html$/.test(location.pathname)) {
       el.classList.add("km-link-fx");
       el.addEventListener("click", function () { window.location.href = CASESTUDIES; });
       return;
@@ -1378,7 +1380,7 @@
     function href9(a, page) {
       var raw = /^https:\/\/docs\.google\.com\/document\//.test((a.tresc || "").trim()) ? (a.tresc_md || "").trim() : (a.tresc || "").trim();
       var full = raw && !/\.(docx?|pdf|pages|md|txt)\s*$/i.test(raw) && (raw.length >= 120 || raw.indexOf("\n") !== -1);
-      return full && a.slug ? page + "?slug=" + encodeURIComponent(a.slug) : (a.url || "");
+      return full && a.slug ? kmUrl(page, a.slug) : (a.url || "");
     }
     function fillMega(m, list, page) {
       var its = list
@@ -2272,7 +2274,7 @@
       rightPanel.style.cursor = "pointer";
       rightPanel.addEventListener("click", function () {
         var c = CASES[idx];
-        if (c && c.slug) window.location.href = "case-study.html?slug=" + encodeURIComponent(c.slug);
+        if (c && c.slug) window.location.href = kmUrl("case-study.html", c.slug);
       });
     }
     cardRow.addEventListener("mouseenter", function () {
@@ -2394,7 +2396,7 @@
 
   /* --- 4j2. Moja Oferta: karty jak na stronie głównej + metaliczny obrys na hover, klik całą kartą --- */
     (function () {
-      if (!/uslugi\.html/.test(location.pathname)) return;
+      if (!/(^|\/)uslugi\.html$/.test(location.pathname)) return;
       var N2 = function (s) { return (s || "").replace(/\u00A0/g, " ").trim(); };
       var cards = Array.prototype.filter.call(document.querySelectorAll("div"), function (d) {
         var st = d.getAttribute("style") || "";
@@ -2550,7 +2552,7 @@
             })[0];
             if (!art) return;
             var full = /^https:\/\/docs\.google\.com\/document\//.test(art.tresc || "") ? (art.tresc_md || "") : (art.tresc || "");
-            var href = full && art.slug ? "artykul.html?slug=" + encodeURIComponent(art.slug) : (art.url || "");
+            var href = full && art.slug ? kmUrl("artykul.html", art.slug) : (art.url || "");
             if (!href) return;
             var cardBtn = Array.prototype.find.call(c.children, function (k) { return k.querySelector && k.querySelector("svg"); });
             if (cardBtn && !cardBtn._kmArt) {
@@ -2695,7 +2697,7 @@
 
   /* --- 4n2. Artykuł/Case study: nagłówek meta + panel CTA wg JIwZX/esXoP (mobile i desktop) --- */
   (function () {
-    if (!/artykul\.html|case-study\.html/.test(location.pathname)) {
+    if (!/artykul(\.html|-)|case-study(\.html|-)/.test(location.pathname)) {
       /* poza szablonami tylko mobilna poprawka hero case-studies */
       if (isMob) {
         var zadajM = document.querySelector('[data-pencil-name="Zadaj mi pytanie"]');
@@ -2813,7 +2815,7 @@
 
   /* --- 4j5. uslugi: benefity „Co zyskasz…" — ikona po lewej, tytuł+opis w kolumnie (aLb03, także desktop) --- */
   (function () {
-    if (!/uslugi\.html/.test(location.pathname)) return;
+    if (!/(^|\/)uslugi\.html$/.test(location.pathname)) return;
     var NB2 = function (s2) { return (s2 || "").replace(/\u00A0/g, " ").trim(); };
     var czH = null;
     document.querySelectorAll("h2, div").forEach(function (d) {
@@ -2876,7 +2878,7 @@
         var hrefOf = function (a) {
           var raw = /^https:\/\/docs\.google\.com\/document\//.test((a.tresc || "").trim()) ? (a.tresc_md || "").trim() : (a.tresc || "").trim();
           var full = raw && !/\.(docx?|pdf|pages|md|txt)\s*$/i.test(raw) && (raw.length >= 120 || raw.indexOf("\n") !== -1) ? raw : "";
-          return full && a.slug ? "artykul.html?slug=" + encodeURIComponent(a.slug) : (a.url || "");
+          return full && a.slug ? kmUrl("artykul.html", a.slug) : (a.url || "");
         };
         arts = arts.filter(function (a) { return hrefOf(a); });
         cards.forEach(function (card, i) {
@@ -2971,7 +2973,7 @@
     function hrefOf(a, page) {
       var raw = /^https:\/\/docs\.google\.com\/document\//.test((a.tresc || "").trim()) ? (a.tresc_md || "").trim() : (a.tresc || "").trim();
       var full = raw && !/\.(docx?|pdf|pages|md|txt)\s*$/i.test(raw) && (raw.length >= 120 || raw.indexOf("\n") !== -1);
-      return full && a.slug ? page + "?slug=" + encodeURIComponent(a.slug) : (a.url || "");
+      return full && a.slug ? kmUrl(page, a.slug) : (a.url || "");
     }
     function load() {
       if (ITEMS || loading) return;
@@ -3077,11 +3079,11 @@
       });
       if (h) h.scrollIntoView({ block: "start" });
     }
-    if (/kontakt\.html/.test(location.pathname) && location.hash === "#wycena") {
+    if (/(^|\/)kontakt\.html$/.test(location.pathname) && location.hash === "#wycena") {
       setTimeout(kmScrollWycena, 400);
       setTimeout(kmScrollWycena, 1800);
     }
-    if (/kontakt\.html/.test(location.pathname) && location.hash === "#kalendarz") {
+    if (/(^|\/)kontakt\.html$/.test(location.pathname) && location.hash === "#kalendarz") {
       setTimeout(kmScrollKalendarz, 400);
       setTimeout(kmScrollKalendarz, 1800);
     }
@@ -3120,7 +3122,7 @@
         wy.addEventListener("click", function (e) {
           e.preventDefault();
           e.stopPropagation();
-          if (/kontakt\.html/.test(location.pathname)) { kmScrollWycena(); }
+          if (/(^|\/)kontakt\.html$/.test(location.pathname)) { kmScrollWycena(); }
           else { window.location.href = "kontakt.html#wycena"; }
         }, true);
       } else if (/^Pobierz Demo Raportu$/.test(t)) {
@@ -3451,7 +3453,7 @@
 
   /* --- 4c. Dryfujący akcent na stronach usług: button „Umów się na rozmowę" → kontakt #kalendarz --- */
   (function () {
-    var OFFER_PAGE = /(badania-ux|segmentacja-klientow|audyt-ux|konsultacje-i-mentoring|dyrektor-ux|wystapienia-i-szkolenia)\.html$/;
+    var OFFER_PAGE = /(^|\/)(badania-ux|segmentacja-klientow|audyt-ux|konsultacje-i-mentoring|dyrektor-ux|wystapienia-i-szkolenia)\.html$/;
     var existing = document.querySelector('[data-pencil-name="div - float"]');
     if (existing) existing.style.display = "none";
     if (isMob || !OFFER_PAGE.test(location.pathname)) return;

@@ -1,0 +1,34 @@
+# Co godzinę (i ręcznie) generuje strony artykułów i case studies z arkusza CMS.
+# Gdy coś się zmieniło: commit na main i przebudowa GitHub Pages.
+name: Strony z arkusza CMS
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: strony-cms
+  cancel-in-progress: false
+jobs:
+  generuj:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci --prefix narzedzia/strony
+      - run: node narzedzia/strony/generuj.mjs
+      - name: Commit i przebudowa strony, jeśli są zmiany
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add -A artykul-*.html case-study-*.html js/km-strony.js sitemap.xml
+          if git diff --cached --quiet; then echo "Bez zmian"; exit 0; fi
+          git config user.name "CMS (GitHub Actions)"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "CMS: strony artykułów i case studies z arkusza"
+          git push
+          gh api -X POST "repos/${GITHUB_REPOSITORY}/pages/builds" || echo "Przebudowa Pages: sprawdź ręcznie"

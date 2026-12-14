@@ -1,3 +1,5 @@
+/* adresy stron artykułów/case (js/km-strony.js); bez niego stary adres ?slug= */
+function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + encodeURIComponent(s); }
 /* Case studies — dane z arkusza Google (ten sam plik co artykuły, karty „Case_study" i „Case_study_tresci").
    Kolumny karty Case_study: tytul | slug | klient | branza | data (RRRR-MM-DD) | czas_czytania | zajawka | url | wyrozniony (TAK/NIE) */
 (function () {
@@ -206,7 +208,7 @@
       var cases = toObjects(rows).filter(function (a) { return a.tytul; });
       cases.forEach(function (a) {
                 var full = kmValidBody(/^https:\/\/docs\.google\.com\/document\//.test((a.tresc || "").trim()) ? (a.tresc_md || "").trim() : (a.tresc || "").trim());
-        a._href = full ? "case-study.html?slug=" + encodeURIComponent(a.slug) : (a.url || "");
+        a._href = full ? kmUrl("case-study.html", a.slug) : (a.url || "");
       });
       cases = cases.filter(function (a) { return a._href; });
       if (cases.length) init(cases);

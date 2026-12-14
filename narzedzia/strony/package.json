@@ -1,0 +1,8 @@
+{
+  "name": "km-strony",
+  "private": true,
+  "description": "Generator stron artykułów i case studies z arkusza CMS (generuj.mjs)",
+  "dependencies": {
+    "linkedom": "^0.18.15"
+  }
+}

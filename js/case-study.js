@@ -57,16 +57,21 @@
     return esc(s).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
   }
 
-  if (!/case-study\.html/.test(location.pathname)) return;
-  var slug = new URLSearchParams(location.search).get("slug") || "";
+  if (!/case-study(\.html|-)/.test(location.pathname)) return;
+  /* Strona statyczna z generuj.mjs ma treść w HTML i slug w <html data-km-slug>;
+     wtedy skrypt dokłada tylko „Kolejne" i klik w branżę. */
+  var STATIC = document.documentElement.getAttribute("data-km-slug") || "";
+  var slug = STATIC || new URLSearchParams(location.search).get("slug") || "";
   if (!slug) { location.replace("case-studies.html"); return; }
 
   fetch(SHEET + "&gid=" + GID_META).then(function (r) { return r.text(); }).then(function (text) {
     var all = toObjects(parseCSV(text)).filter(function (a) { return a.tytul && a.slug; });
     var meta = all.filter(function (a) { return a.slug === slug; })[0];
     var body = pickTresc(meta);
-    if (!meta || !body) { location.replace("case-studies.html"); return; }
+    if (STATIC && !meta) return;
+    if (!meta || (!body && !STATIC)) { location.replace("case-studies.html"); return; }
 
+    if (!STATIC) {
     document.title = meta.tytul_seo || (meta.tytul + " — Krzysztof Miotk");
     var md = document.querySelector('meta[name="description"]');
     if (md) md.setAttribute("content", meta.opis_seo || meta.zajawka || "");
@@ -80,9 +85,10 @@
       "headline": meta.tytul, "datePublished": meta.data,
       "articleSection": meta.branza, "description": meta.opis_seo || meta.zajawka || "",
       "about": meta.klient ? { "@type": "Organization", "name": meta.klient } : undefined,
-      "author": { "@type": "Person", "name": "Krzysztof Miotk", "jobTitle": "UX Researcher" }
+      "author": { "@type": "Person", "name": "Krzysztof Miotk", "jobTitle": "Badacz UX i strateg biznesowy" }
     });
     document.head.appendChild(ld);
+    }
 
     var hdr = document.querySelector('[data-pencil-name="Artykuł Header"]');
     var bodyC = document.querySelector('[data-pencil-name="Artykuł Body"]');
@@ -101,6 +107,7 @@
     var h1 = document.querySelector('[data-pencil-name="H1"]');
     if (h1) h1.innerHTML = rich(meta.tytul);
 
+    if (!STATIC) {
     var tplP = bodyC.querySelector('[data-pencil-name="p"]');
     var tplH2 = bodyC.querySelector('[data-pencil-name="h2"]');
     var tplLi = bodyC.querySelector('[data-pencil-name="li"]');
@@ -150,6 +157,7 @@
       vw.appendChild(ifr);
       bodyC.appendChild(vw);
     }
+    }
 
     /* „Kolejne" (wg XMAtc): następne pozycje po bieżącej, zapętlone, karty klikalne */
     var seq = all.slice().sort(function (a, b) { return (b.data || "").localeCompare(a.data || ""); });
@@ -170,7 +178,7 @@
       if (mEl) mEl.innerText = (a.branza || "").toUpperCase() + "  ·  " + fmtDate(a.data) + "  ·  " + (a.czas_czytania || "") + " MIN";
       if (tEl) tEl.innerText = a.tytul;
       if (zEl) zEl.innerText = a.zajawka || "";
-      card._kmHref = pickTresc(a) ? "case-study.html?slug=" + encodeURIComponent(a.slug) : (a.url || "");
+      card._kmHref = pickTresc(a) ? (window.kmHref ? window.kmHref("c", a.slug) : "case-study.html?slug=" + encodeURIComponent(a.slug)) : (a.url || "");
       card.style.cursor = "pointer";
       if (!card._kmNext) {
         card._kmNext = 1;
