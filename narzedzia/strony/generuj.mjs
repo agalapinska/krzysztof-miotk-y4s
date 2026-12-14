@@ -28,7 +28,7 @@ const TYPES = [
   { key: "c", gid: "770001", tpl: "case-study.html", prefix: "case-study-", list: "case-studies.html", section: "branza", label: "Case study" },
 ];
 const STATIC_PAGES = ["", "uslugi.html", "badania-ux.html", "dyrektor-ux.html", "segmentacja-klientow.html", "audyt-ux.html",
-  "konsultacje-i-mentoring.html", "wystapienia-i-szkolenia.html", "artykuly.html", "case-studies.html", "kontakt.html"];
+  "konsultacje-i-mentoring.html", "wystapienia-i-szkolenia.html", "artykuly.html", "case-studies.html", "kontakt.html", "polityka-prywatnosci/"];
 
 // --- te same reguły co w js/artykul.js ---
 function parseCSV(text) {

@@ -3141,13 +3141,13 @@ function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + enc
       } else if (/^© \d{4} KRZYSZTOF MIOTK/.test(t) && /POLITYKA PRYWATNOŚCI/.test(t)) {
         if (d._kmCopy) return;
         d._kmCopy = 1;
-        d.innerHTML = t.replace(/POLITYKA PRYWATNOŚCI/, '<a href="https://quale.agency/polityka-prywatnosci" target="_blank" rel="noopener" style="color: inherit; text-decoration: none; cursor: pointer;">POLITYKA PRYWATNOŚCI</a>')
+        d.innerHTML = t.replace(/POLITYKA PRYWATNOŚCI/, '<a href="/polityka-prywatnosci/" style="color: inherit; text-decoration: none; cursor: pointer;">POLITYKA PRYWATNOŚCI</a>')
           .replace(/QUALE\.AGENCY ?↗?/, '<a href="https://quale.agency/" target="_blank" rel="noopener" style="color: inherit; text-decoration: none; cursor: pointer;">QUALE.AGENCY ↗</a>');
       } else if (/politykę prywatności/.test(t) && t.length < 220 && !d.querySelector("a")) {
         if (d._kmPriv) return;
         d._kmPriv = 1;
         var esc9 = t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-        d.innerHTML = esc9.replace(/politykę prywatności/, '<a href="https://quale.agency/polityka-prywatnosci" target="_blank" rel="noopener" style="color: inherit; text-decoration: underline;">politykę prywatności</a>');
+        d.innerHTML = esc9.replace(/politykę prywatności/, '<a href="/polityka-prywatnosci/" style="color: inherit; text-decoration: underline;">politykę prywatności</a>');
       } else if (/^quale\.agency$/i.test(t) || /^QUALE\.AGENCY/.test(t)) {
         var q = climb(d, function (x) { return /background-color|border/.test((x.getAttribute && x.getAttribute("style")) || ""); });
         if (q._kmQual) return;
