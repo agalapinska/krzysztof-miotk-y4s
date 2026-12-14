@@ -394,3 +394,7 @@ body.km-mob img[alt="UX w Lesie"] { height: 40px !important; }
    żeby etykiety nie łamały się do 4-5 linii */
 body.km-mob [data-pencil-name="Wiersz cennika"] { gap: 14px !important; padding: 18px 16px !important; }
 body.km-mob [data-pencil-name="Wiersz cennika"] > div:last-child { font-size: 20px !important; line-height: 24px !important; letter-spacing: -0.3px !important; }
+
+/* 4z. linki w napisach nawigacji: wygląd bez zmian; widoczny fokus klawiatury */
+.km-a { color: inherit; text-decoration: none; font: inherit; letter-spacing: inherit; }
+.km-a:focus-visible, [data-km-kb]:focus-visible { outline: 2px solid #5205E7; outline-offset: 3px; }

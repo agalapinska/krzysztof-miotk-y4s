@@ -1240,17 +1240,20 @@ function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + enc
     var t = (el.textContent || "").replace(/ /g, " ").trim();
     if (/^Zobacz wszystkie artyku/i.test(t)) {
       el.classList.add("km-link-fx");
+      el._kmNavHref = ARTICLES;
       el.addEventListener("click", function () { window.location.href = ARTICLES; });
       return;
     }
     if (/^Zobacz case study$/i.test(t) && !/(^|\/)case-studies\.html$/.test(location.pathname)) {
       el.classList.add("km-link-fx");
+      el._kmNavHref = CASESTUDIES;
       el.addEventListener("click", function () { window.location.href = CASESTUDIES; });
       return;
     }
     if (!(t in navMap)) return;
     if (el.closest(".km-btn-fx")) return;
     el.classList.add("km-link-fx");
+    el._kmNavHref = navMap[t];
     el.addEventListener("click", function () { window.location.href = navMap[t]; });
   });
   document.querySelectorAll('[data-pencil-name*="Logo"], [data-pencil-name="Layer_1"]').forEach(function (el) {
@@ -3535,4 +3538,40 @@ function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + enc
   } else {
     document.querySelectorAll(".km-tape").forEach(function (el) { el.classList.remove("km-tape-hidden"); });
   }
+})();
+
+/* --- 4z. Prawdziwe linki i klawiatura (SEO + WCAG 2.1.1) ---
+   Na końcu, po wszystkich heurystykach opartych na „liściach” DOM:
+   1) napisy z navMap (menu, stopka, okruszki) dostają w środku <a href> – Google przechodzi po linkach;
+   2) pozostałe klikalne elementy (cursor: pointer, bez linku w środku) dostają tabindex i Enter/Spację. */
+(function () {
+  function run() {
+    document.querySelectorAll(".km-link-fx").forEach(function (el) {
+      var h = el._kmNavHref;
+      if (!h || el._kmA || el.children.length || el.closest("a")) return;
+      var a = document.createElement("a");
+      a.href = h;
+      a.className = "km-a";
+      a.textContent = el.textContent;
+      el.textContent = "";
+      el.appendChild(a);
+      el._kmA = 1;
+    });
+    document.querySelectorAll("body *").forEach(function (el) {
+      if (el._kmKb || el.closest("a, button, [data-km-kb], [data-km-kb-in]")) return;
+      if (/^(A|BUTTON|INPUT|TEXTAREA|SELECT|LABEL|OPTION|svg|path|IFRAME)$/i.test(el.tagName)) return;
+      if (getComputedStyle(el).cursor !== "pointer" || !el.offsetParent && getComputedStyle(el).position !== "fixed") return;
+      /* klikalny blok z linkiem w środku (np. karta usługi): link wystarczy, reszta karty bez osobnych przystanków */
+      if (el.querySelector("a, button, input, textarea, select, iframe")) { el.setAttribute("data-km-kb-in", ""); return; }
+      el._kmKb = 1;
+      el.setAttribute("data-km-kb", "");
+      el.setAttribute("tabindex", "0");
+      if (!el.getAttribute("role")) el.setAttribute("role", "link");
+      el.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); el.click(); }
+      });
+    });
+  }
+  function later() { setTimeout(run, 0); setTimeout(run, 2500); }
+  if (document.readyState === "complete") later(); else window.addEventListener("load", later);
 })();
