@@ -2591,7 +2591,7 @@
 
   /* --- 4l. Calendly: kalendarz inline w sekcji terminów + popup z pływającego widżetu --- */
   (function () {
-    var CAL_URL = "https://calendly.com/krzysiek-quale/30min";
+    var CAL_URL = "https://calendly.com/krzysiek-quale/15min";
     var targets = [];
     document.querySelectorAll("div, h1, h2").forEach(function (el) {
       if (el.children.length) return;
@@ -2669,7 +2669,7 @@
 
   /* --- 4l2. „Umów videorozmowę" — tekst/button otwiera Calendly --- */
   (function () {
-    var CAL_URL = "https://calendly.com/krzysiek-quale/30min";
+    var CAL_URL = "https://calendly.com/krzysiek-quale/15min";
     function openCal() {
       if (window.Calendly) window.Calendly.initPopupWidget({ url: CAL_URL });
       else window.open(CAL_URL, "_blank");
@@ -3044,7 +3044,7 @@
 
   /* --- 4p. Calendly popup dla buttonów „Umów…", mailto dla krzysiek@quale.agency, link quale.agency --- */
   (function () {
-    var CAL = "https://calendly.com/krzysiek-quale/30min";
+    var CAL = "https://calendly.com/krzysiek-quale/15min";
     var calLoading = false;
     function openCal() {
       if (window.Calendly && window.Calendly.initPopupWidget) { window.Calendly.initPopupWidget({ url: CAL }); return; }
