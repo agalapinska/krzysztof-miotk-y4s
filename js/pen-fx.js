@@ -2066,37 +2066,26 @@
       box.addEventListener("click", function () { input.focus(); });
       var row = box.parentElement;
       var btn = Array.prototype.find.call(row.children, function (c) { return /zapisz się/i.test(c.textContent || ""); });
-      function mlPopup() {
-        var ov = document.querySelector(".km-nl-modal");
-        if (!ov) {
-          ov = document.createElement("div");
-          ov.className = "km-nl-modal";
-          ov.style.cssText = "position:fixed;inset:0;background:rgba(13,0,51,.55);z-index:999;display:flex;align-items:center;justify-content:center;padding:20px;";
-          var card = document.createElement("div");
-          card.style.cssText = "position:relative;background:#ffffff;width:100%;max-width:420px;max-height:86vh;overflow:auto;";
-          var x = document.createElement("div");
-          x.setAttribute("aria-label", "Zamknij");
-          x.style.cssText = "position:absolute;top:8px;right:12px;font:400 26px/1 Inter,system-ui,sans-serif;color:#15172C;cursor:pointer;z-index:2;";
-          x.textContent = "×";
-          var fr = document.createElement("iframe");
-          fr.src = "https://assets.mailerlite.com/jsonp/615128/forms/cvjsW2/content";
-          fr.title = "Zapis do newslettera";
-          fr.style.cssText = "width:100%;height:520px;border:0;display:block;";
-          card.appendChild(x);
-          card.appendChild(fr);
-          ov.appendChild(card);
-          document.body.appendChild(ov);
-          var close = function () { ov.style.display = "none"; };
-          x.addEventListener("click", close);
-          ov.addEventListener("click", function (e) { if (e.target === ov) close(); });
+      /* Zapis idzie do formularza Sendera „Newsletter – krzysztofmiotk.pl” (id dNxDMm),
+         który dopisuje do grupy o tej samej nazwie, bez double opt-in. */
+      var SENDER_SUBSCRIBE = "https://stats.sender.net/forms/dNxDMm/subscribe";
+      var errEl = null;
+      function errMsg(text) {
+        if (!errEl) {
+          errEl = document.createElement("div");
+          errEl.className = "km-nl-err";
+          errEl.setAttribute("role", "alert");
+          errEl.style.cssText = "width:100%;margin-top:8px;font:400 14px/1.4 Inter,system-ui,sans-serif;color:#C2185B;";
+          row.parentNode.insertBefore(errEl, row.nextSibling);
         }
-        ov.style.display = "flex";
+        errEl.textContent = text;
       }
       function okMsg() {
+        if (errEl) errEl.textContent = "";
         row.style.transition = "opacity .3s ease";
         row.style.opacity = "0";
         setTimeout(function () {
-          row.innerHTML = '<div class="km-nl-ok">Dzięki! Sprawdź skrzynkę i potwierdź zapis ✨</div>';
+          row.innerHTML = '<div class="km-nl-ok">Dzięki! Jesteś na liście ✨</div>';
           row.style.opacity = "1";
         }, 300);
       }
@@ -2111,18 +2100,21 @@
         }
         if (sending) return;
         sending = true;
-        var body = new URLSearchParams();
-        body.set("fields[email]", v);
-        body.set("ml-submit", "1");
-        body.set("anticsrf", "true");
-        fetch("https://assets.mailerlite.com/jsonp/615128/forms/202511296279611328/subscribe", { method: "POST", body: body })
-          .then(function (r) { return r.json(); })
-          .then(function (j) {
+        fetch(SENDER_SUBSCRIBE, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email: v, site_visit: false, url: location.href })
+        })
+          .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, j: j }; }); })
+          .then(function (res) {
             sending = false;
-            if (j && j.success) okMsg();
-            else mlPopup();
+            if (res.ok && res.j && res.j.success) okMsg();
+            else if (res.j && res.j.type === "validation") {
+              input.classList.add("is-bad");
+              errMsg("Ten adres e-mail wygląda na niepoprawny. Sprawdź go i spróbuj jeszcze raz.");
+            } else errMsg("Nie udało się zapisać. Spróbuj ponownie za chwilę albo napisz do mnie przez formularz kontaktowy.");
           })
-          .catch(function () { sending = false; mlPopup(); });
+          .catch(function () { sending = false; errMsg("Nie udało się zapisać. Sprawdź połączenie i spróbuj ponownie."); });
       }
       if (btn) btn.addEventListener("click", submit);
       input.addEventListener("keydown", function (e) { if (e.key === "Enter") submit(); });
