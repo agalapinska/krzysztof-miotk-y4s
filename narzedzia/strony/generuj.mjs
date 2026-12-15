@@ -17,7 +17,7 @@ const AUTHOR = {
   name: "Krzysztof Miotk",
   jobTitle: "Badacz UX i strateg biznesowy",
   url: SITE,
-  sameAs: ["https://www.linkedin.com/in/miotkkrzysztof/", "https://www.instagram.com/krzysiek_miotk/", "https://open.spotify.com/show/1SOUA8UPfusGYKE1oj2YTC"],
+  sameAs: ["https://www.linkedin.com/in/miotkkrzysztof/", "https://www.instagram.com/krzysiek_miotk/", "https://open.spotify.com/show/1SOUA8UPfusGYKE1oj2YTC", "https://www.wikidata.org/wiki/Q139850887", "https://cdv.pl/osoby/krzysztof-miotk-2/"],
   worksFor: { "@type": "Organization", "@id": "https://quale.agency/#organization", name: "Quale", url: "https://quale.agency/" },
 };
 // Widoczna lista linków w stopce każdej strony: prawdziwe <a href> w HTML dla botów bez JavaScriptu
@@ -37,7 +37,7 @@ const AUTOR_BIO = "Badacz UX i strateg biznesowy, CEO Quale. Przeprowadził pona
 const AUTOR_KLIENCI = "BLIK, mBank, Santander Bank Polska, OLX, OtoMoto, ERLI, mObywatel, Reserved, G2A.";
 const AUTOR_LINKI = [
   ["linkedin", "https://www.linkedin.com/in/miotkkrzysztof/"],
-  ["podcast UX po Godzinach", "https://open.spotify.com/show/1SOUA8UPfusGYKE1oj2YTC"],
+  ["podcast UX po Godzinach", "https://open.spotify.com/show/1SOUA8UPfusGYKE1oj2YTC", "https://www.wikidata.org/wiki/Q139850887", "https://cdv.pl/osoby/krzysztof-miotk-2/"],
   ["instagram", "https://www.instagram.com/krzysiek_miotk/"],
   ["quale.agency", "https://quale.agency/"],
 ];
