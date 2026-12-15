@@ -22,14 +22,14 @@ const AUTHOR = {
 };
 // Widoczna lista linków w stopce każdej strony: prawdziwe <a href> w HTML dla botów bez JavaScriptu
 // (menu i kafelki dostają linki dopiero w przeglądarce, w pen-fx.js). Wstawiana między znacznikami, więc idempotentna.
-const MAPA = [["Strona główna", "./"], ["Usługi", "uslugi.html"], ["Badania UX", "badania-ux.html"], ["Audyt UX", "audyt-ux.html"],
-  ["Segmentacja klientów", "segmentacja-klientow.html"], ["Zewnętrzny dyrektor UX", "dyrektor-ux.html"],
-  ["Konsultacje i mentoring", "konsultacje-i-mentoring.html"], ["Wystąpienia i szkolenia", "wystapienia-i-szkolenia.html"],
-  ["Artykuły", "artykuly.html"], ["Case studies", "case-studies.html"], ["Kontakt", "kontakt.html"], ["Polityka prywatności", "polityka-prywatnosci/"]];
+const MAPA = [["Strona główna", "/"], ["Usługi", "/uslugi.html"], ["Badania UX", "/badania-ux.html"], ["Audyt UX", "/audyt-ux.html"],
+  ["Segmentacja klientów", "/segmentacja-klientow.html"], ["Zewnętrzny dyrektor UX", "/dyrektor-ux.html"],
+  ["Konsultacje i mentoring", "/konsultacje-i-mentoring.html"], ["Wystąpienia i szkolenia", "/wystapienia-i-szkolenia.html"],
+  ["Artykuły", "/artykuly.html"], ["Case studies", "/case-studies.html"], ["Kontakt", "/kontakt.html"], ["Polityka prywatności", "/polityka-prywatnosci/"]];
 const MAPA_HTML = '<!--km-mapa--><nav class="km-mapa" id="km-mapa" aria-label="Mapa strony">' +
   MAPA.map(([t, u]) => `<a href="${u}">${t}</a>`).join("") + "</nav><!--/km-mapa-->";
 const withMapa = (html) => {
-  const clean = html.replace(/<!--km-mapa-->[\s\S]*?<!--\/km-mapa-->\n?/g, "");
+  const clean = html.replace(/<!--km-mapa-->[\s\S]*?<!--\/km-mapa-->\r?\n?/g, "");
   return clean.replace(/<\/body>/i, MAPA_HTML + "\n</body>");
 };
 // Ramka autora pod treścią (wzór: Jakub Biel). Notka z sekcji „## O autorze” w treści, inaczej domyślna.
