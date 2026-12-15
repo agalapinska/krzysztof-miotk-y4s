@@ -443,6 +443,7 @@ body.km-mob [data-pencil-name="Wiersz cennika"] > div:last-child { font-size: 20
 .km-autor p{margin:0 0 8px;font-size:15px;line-height:24px}
 .km-autor-w a{color:#15172C;text-decoration:underline;text-underline-offset:2px}
 .km-autor-w a:hover{color:#5205E7}
+.km-autor p.km-autor-ai{margin:12px 0 0;font-size:13px;line-height:20px;color:#6B6F82}
 @media (max-width:640px){.km-autor{flex-direction:column;gap:16px}.km-autor img{flex-basis:auto;width:96px;height:96px}}
 /* Mapa linków w stopce (generuj.mjs): prawdziwe linki w HTML dla botów bez JavaScriptu */
 .km-mapa{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;max-width:none;margin:0;padding:14px 24px 22px;font-family:Inter,system-ui,sans-serif;font-size:13px;line-height:20px;background:#1D0055}
