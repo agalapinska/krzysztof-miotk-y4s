@@ -398,3 +398,12 @@ body.km-mob [data-pencil-name="Wiersz cennika"] > div:last-child { font-size: 20
 /* 4z. linki w napisach nawigacji: wygląd bez zmian; widoczny fokus klawiatury */
 .km-a { color: inherit; text-decoration: none; font: inherit; letter-spacing: inherit; }
 .km-a:focus-visible, [data-km-kb]:focus-visible { outline: 2px solid #5205E7; outline-offset: 3px; }
+
+/* Treść artykułu: wyróżnienie (> ) i tabela (| ) z generuj.mjs */
+.km-wyr{box-sizing:border-box;width:760px;max-width:100%;margin:6px 0;padding:20px 24px;border-left:4px solid #5205E7;background:#F3EEFF;color:#15172C;font-family:Inter,system-ui,sans-serif;font-size:20px;line-height:32px;font-weight:500}
+.km-tab{box-sizing:border-box;width:760px;max-width:100%;overflow-x:auto;margin:6px 0}
+.km-tab table{width:100%;border-collapse:collapse;font-family:Inter,system-ui,sans-serif;font-size:16px;line-height:24px;color:#2B2D42}
+.km-tab th{text-align:left;background:#15172C;color:#fff;font-weight:600;padding:12px 14px;vertical-align:bottom}
+.km-tab td{padding:12px 14px;border-bottom:1px solid #E3E1EC;vertical-align:top}
+.km-tab tbody tr:nth-child(even) td{background:#F8F7FC}
+@media (max-width:640px){.km-tab thead{display:none}.km-tab table,.km-tab tbody,.km-tab tr,.km-tab td{display:block;width:100%}.km-tab tr{border-bottom:1px solid #E3E1EC;padding:8px 0}.km-tab td{border:0;padding:4px 0}.km-tab td::before{content:attr(data-k);display:block;font-size:13px;font-weight:600;color:#5205E7;text-transform:uppercase;letter-spacing:.04em}.km-tab tbody tr:nth-child(even) td{background:none}.km-wyr{font-size:18px;line-height:28px;padding:16px 18px}}

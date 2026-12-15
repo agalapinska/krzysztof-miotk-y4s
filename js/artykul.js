@@ -120,19 +120,34 @@
         return el;
       }
     };
+    mk.h3 = function (txt) { var el = tplH2.cloneNode(false); el.innerHTML = rich(txt); el.className = "km-h3"; el.style.paddingTop = "6px"; el.style.fontSize = "21px"; el.style.whiteSpace = "normal"; return el; };
+    mk.wyr = function (txt) { var el = document.createElement("div"); el.className = "km-wyr"; el.innerHTML = rich(txt); return el; };
+    mk.tab = function (rows) {
+      function cells(l) { return l.trim().replace(/^\|/, "").replace(/\|$/, "").split("|").map(function (c) { return c.trim(); }); }
+      var b = rows.filter(function (l) { return !/^\|?\s*:?-{2,}/.test(l.trim()); }).map(cells);
+      var head = b[0], rest = b.slice(1);
+      var el = document.createElement("div"); el.className = "km-tab";
+      el.innerHTML = "<table><thead><tr>" + head.map(function (c) { return "<th>" + rich(c) + "</th>"; }).join("") + "</tr></thead><tbody>" +
+        rest.map(function (r) { return "<tr>" + r.map(function (c, i) { return '<td data-k="' + esc((head[i] || "").replace(/\*\*/g, "")).replace(/"/g, "&quot;") + '">' + rich(c) + "</td>"; }).join("") + "</tr>"; }).join("") + "</tbody></table>";
+      return el;
+    };
     while (bodyC.firstChild) bodyC.removeChild(bodyC.firstChild);
     body.split(/\n\s*\n/).forEach(function (block) {
       block = block.trim();
       if (!block) return;
-      if (block.indexOf("## ") === 0) { bodyC.appendChild(mk.h2(block.slice(3))); return; }
+      if (block.indexOf("### ") === 0 && block.indexOf("\n") === -1) { bodyC.appendChild(mk.h3(block.slice(4))); return; }
+      if (block.indexOf("## ") === 0 && block.indexOf("\n") === -1) { bodyC.appendChild(mk.h2(block.slice(3))); return; }
       var lines = block.split("\n");
+      if (lines.every(function (l) { return /^>/.test(l.trim()); })) { bodyC.appendChild(mk.wyr(lines.map(function (l) { return l.trim().replace(/^>\s?/, ""); }).join(" "))); return; }
+      if (lines.length > 1 && lines.every(function (l) { return /^\|/.test(l.trim()); })) { bodyC.appendChild(mk.tab(lines)); return; }
       var isList = lines.every(function (l) { return /^- /.test(l.trim()); });
       if (isList) {
         lines.forEach(function (l) { bodyC.appendChild(mk.li(l.trim().slice(2))); });
         return;
       }
       lines.forEach(function (l) {
-        if (/^## /.test(l)) bodyC.appendChild(mk.h2(l.slice(3)));
+        if (/^### /.test(l)) bodyC.appendChild(mk.h3(l.slice(4)));
+        else if (/^## /.test(l)) bodyC.appendChild(mk.h2(l.slice(3)));
         else if (/^- /.test(l.trim())) bodyC.appendChild(mk.li(l.trim().slice(2)));
         else bodyC.appendChild(mk.p(l));
       });

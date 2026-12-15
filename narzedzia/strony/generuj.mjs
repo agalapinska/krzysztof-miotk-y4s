@@ -114,15 +114,30 @@ function build(T, tplHtml, meta) {
     p: (t) => { const el = tplP.cloneNode(false); el.innerHTML = rich(t); return el; },
     h2: (t) => { const el = tplH2.cloneNode(false); el.innerHTML = rich(t); el.style.paddingTop = "14px"; return el; },
     li: (t) => { const el = tplLi.cloneNode(true); const x = q("liT", el); if (x) x.innerHTML = rich(t); return el; },
+    h3: (t) => { const el = tplH2.cloneNode(false); el.innerHTML = rich(t); el.className = "km-h3"; el.style.paddingTop = "6px"; el.style.fontSize = "21px"; el.style.whiteSpace = "normal"; return el; },
+    wyr: (t) => { const el = document.createElement("div"); el.className = "km-wyr"; el.innerHTML = rich(t); return el; },
+    tab: (rows) => {
+      const cells = (l) => l.trim().replace(/^\|/, "").replace(/\|$/, "").split("|").map((c) => c.trim());
+      const body = rows.filter((l) => !/^\|?\s*:?-{2,}/.test(l.trim()));
+      const [head, ...rest] = body.map(cells);
+      const el = document.createElement("div"); el.className = "km-tab";
+      el.innerHTML = "<table><thead><tr>" + head.map((c) => "<th>" + rich(c) + "</th>").join("") + "</tr></thead><tbody>" +
+        rest.map((r) => "<tr>" + r.map((c, i) => '<td data-k="' + attr(plain(head[i] || "")) + '">' + rich(c) + "</td>").join("") + "</tr>").join("") + "</tbody></table>";
+      return el;
+    },
   };
   while (bodyC.firstChild) bodyC.removeChild(bodyC.firstChild);
   pickTresc(meta).split(/\n\s*\n/).forEach((block) => {
     block = block.trim(); if (!block) return;
-    if (block.indexOf("## ") === 0) { bodyC.appendChild(mk.h2(block.slice(3))); return; }
+    if (block.indexOf("### ") === 0 && block.indexOf("\n") === -1) { bodyC.appendChild(mk.h3(block.slice(4))); return; }
+    if (block.indexOf("## ") === 0 && block.indexOf("\n") === -1) { bodyC.appendChild(mk.h2(block.slice(3))); return; }
     const lines = block.split("\n");
+    if (lines.every((l) => /^>/.test(l.trim()))) { bodyC.appendChild(mk.wyr(lines.map((l) => l.trim().replace(/^>\s?/, "")).join(" "))); return; }
+    if (lines.length > 1 && lines.every((l) => /^\|/.test(l.trim()))) { bodyC.appendChild(mk.tab(lines)); return; }
     if (lines.every((l) => /^- /.test(l.trim()))) { lines.forEach((l) => bodyC.appendChild(mk.li(l.trim().slice(2)))); return; }
     lines.forEach((l) => {
-      if (/^## /.test(l)) bodyC.appendChild(mk.h2(l.slice(3)));
+      if (/^### /.test(l)) bodyC.appendChild(mk.h3(l.slice(4)));
+      else if (/^## /.test(l)) bodyC.appendChild(mk.h2(l.slice(3)));
       else if (/^- /.test(l.trim())) bodyC.appendChild(mk.li(l.trim().slice(2)));
       else bodyC.appendChild(mk.p(l));
     });
