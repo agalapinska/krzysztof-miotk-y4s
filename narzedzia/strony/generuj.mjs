@@ -15,9 +15,18 @@ const AUTHOR = {
   name: "Krzysztof Miotk",
   jobTitle: "Badacz UX i strateg biznesowy",
   url: SITE,
-  sameAs: ["https://www.linkedin.com/in/miotkkrzysztof/"],
+  sameAs: ["https://www.linkedin.com/in/miotkkrzysztof/", "https://www.instagram.com/krzysiek_miotk/", "https://open.spotify.com/show/1SOUA8UPfusGYKE1oj2YTC"],
   worksFor: { "@type": "Organization", name: "Quale", url: "https://quale.agency/" },
 };
+// Ramka autora pod treścią (wzór: Jakub Biel). Notka z sekcji „## O autorze” w treści, inaczej domyślna.
+const AUTOR_BIO = "Badacz UX i strateg biznesowy, CEO Quale. Przeprowadził ponad 2500 sesji badawczych dla e-commerce, marketplace'ów, SaaS i ubezpieczeń.";
+const AUTOR_KLIENCI = "BLIK, mBank, Santander Bank Polska, OLX, OtoMoto, ERLI, mObywatel, Reserved, G2A.";
+const AUTOR_LINKI = [
+  ["linkedin", "https://www.linkedin.com/in/miotkkrzysztof/"],
+  ["podcast UX po Godzinach", "https://open.spotify.com/show/1SOUA8UPfusGYKE1oj2YTC"],
+  ["instagram", "https://www.instagram.com/krzysiek_miotk/"],
+  ["quale.agency", "https://quale.agency/"],
+];
 // Wideo na końcu treści (było na sztywno w js/case-study.js)
 const KM_VIDEO = {
   "archetypy-behawioralne-olx-segmentacja-klienta": "-c_febSOoNk",
@@ -127,7 +136,32 @@ function build(T, tplHtml, meta) {
     },
   };
   while (bodyC.firstChild) bodyC.removeChild(bodyC.firstChild);
-  pickTresc(meta).split(/\n\s*\n/).forEach((block) => {
+  let md = pickTresc(meta), bio = AUTOR_BIO, klienci = AUTOR_KLIENCI;
+  const oa = /(^|\n)## O autorze[^\n]*\n([\s\S]*?)(?=\n## |$)/.exec(md);
+  if (oa) {
+    md = md.slice(0, oa.index) + md.slice(oa.index + oa[0].length);
+    let t = oa[2].trim().replace(/\s*\n\s*/g, " ").replace(/^Krzysztof Miotk\s*[-–—]\s*/, "");
+    t = t.charAt(0).toUpperCase() + t.slice(1);
+    const kl = /\s*Pracował m\.in\. dla (.+)$/.exec(t);
+    if (kl) { klienci = AUTOR_KLIENCI; t = t.slice(0, kl.index); }
+    else klienci = "";
+    bio = t;
+  }
+  const faq = [];
+  const fq = /(^|\n)## (Najczęstsze pytania|FAQ)[^\n]*\n([\s\S]*?)(?=\n## |$)/.exec(md);
+  if (fq) fq[3].split(/\n\s*\n/).forEach((b) => {
+    b = b.trim(); if (!b) return;
+    if (/^### /.test(b)) faq.push({ q: plain(b.slice(4).trim()), a: [] });
+    else if (faq.length) faq[faq.length - 1].a.push(plain(b).replace(/^- /gm, "").replace(/\n/g, " "));
+  });
+  if (faq.length) {
+    const fl = document.createElement("script");
+    fl.setAttribute("type", "application/ld+json");
+    fl.textContent = JSON.stringify({ "@context": "https://schema.org", "@type": "FAQPage", inLanguage: "pl-PL",
+      mainEntity: faq.filter((x) => x.a.length).map((x) => ({ "@type": "Question", name: x.q, acceptedAnswer: { "@type": "Answer", text: x.a.join(" ") } })) });
+    document.head.appendChild(fl);
+  }
+  md.split(/\n\s*\n/).forEach((block) => {
     block = block.trim(); if (!block) return;
     if (block.indexOf("### ") === 0 && block.indexOf("\n") === -1) { bodyC.appendChild(mk.h3(block.slice(4))); return; }
     if (block.indexOf("## ") === 0 && block.indexOf("\n") === -1) { bodyC.appendChild(mk.h2(block.slice(3))); return; }
@@ -148,6 +182,13 @@ function build(T, tplHtml, meta) {
     vw.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${KM_VIDEO[meta.slug]}" title="Wideo: ${attr(plain(meta.tytul))}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0;"></iframe>`;
     bodyC.appendChild(vw);
   }
+  const ab = document.createElement("div");
+  ab.className = "km-autor";
+  ab.innerHTML = '<img src="assets/img/krzysztof-autor.jpg" alt="Krzysztof Miotk" width="120" height="120" loading="lazy">' +
+    '<div class="km-autor-t"><div class="km-autor-l">Autor</div><div class="km-autor-n">Krzysztof Miotk</div>' +
+    '<p>' + rich(bio) + (klienci ? '<br>Klienci: ' + rich(klienci) : '') + '</p>' +
+    '<p class="km-autor-w">Więcej: ' + AUTOR_LINKI.map(([t, u]) => '<a href="' + u + '" target="_blank" rel="noopener">' + t + '</a>').join(" · ") + '</p></div>';
+  bodyC.appendChild(ab);
   return "<!doctype html>\n" + document.documentElement.outerHTML + "\n";
 }
 

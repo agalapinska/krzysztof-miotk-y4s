@@ -433,3 +433,14 @@ body.km-mob [data-pencil-name="Wiersz cennika"] > div:last-child { font-size: 20
   [data-pencil-name="Artykuł Body"]>.km-wyr{font-size:16px;line-height:26px}
   [data-pencil-name="Artykuł Header"] [data-pencil-name="H1"]{font-size:28px!important;line-height:34px!important}
 }
+/* Ramka autora pod treścią (wzór: Jakub Biel) */
+[data-pencil-name="Artykuł Body"]>.km-autor{width:100%!important}
+.km-autor{box-sizing:border-box;display:flex;gap:28px;align-items:flex-start;margin-top:28px;padding-top:28px;border-top:1px solid #D9D7E3;font-family:Inter,system-ui,sans-serif;color:#23253A}
+.km-autor img{flex:0 0 120px;width:120px;height:120px;border-radius:50%;object-fit:cover;background:#0D0033}
+.km-autor-t{flex:1 1 0;min-width:0}
+.km-autor-l{font-family:"Geist Mono",system-ui,sans-serif;font-size:13px;letter-spacing:1px;text-transform:uppercase;color:#9094A6}
+.km-autor-n{font-family:Nexa,system-ui,sans-serif;font-size:24px;line-height:31px;color:#15172C;margin:4px 0 8px}
+.km-autor p{margin:0 0 8px;font-size:15px;line-height:24px}
+.km-autor-w a{color:#15172C;text-decoration:underline;text-underline-offset:2px}
+.km-autor-w a:hover{color:#5205E7}
+@media (max-width:640px){.km-autor{flex-direction:column;gap:16px}.km-autor img{flex-basis:auto;width:96px;height:96px}}
