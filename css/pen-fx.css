@@ -407,3 +407,31 @@ body.km-mob [data-pencil-name="Wiersz cennika"] > div:last-child { font-size: 20
 .km-tab td{padding:12px 14px;border-bottom:1px solid #E3E1EC;vertical-align:top}
 .km-tab tbody tr:nth-child(even) td{background:#F8F7FC}
 @media (max-width:640px){.km-tab thead{display:none}.km-tab table,.km-tab tbody,.km-tab tr,.km-tab td{display:block;width:100%}.km-tab tr{border-bottom:1px solid #E3E1EC;padding:8px 0}.km-tab td{border:0;padding:4px 0}.km-tab td::before{content:attr(data-k);display:block;font-size:13px;font-weight:600;color:#5205E7;text-transform:uppercase;letter-spacing:.04em}.km-tab tbody tr:nth-child(even) td{background:none}.km-wyr{font-size:18px;line-height:28px;padding:16px 18px}}
+/* Czytelność treści artykułów i case studies (wzór: Business Insider):
+   węższa kolumna, mniejszy tekst z większą interlinią, wyróżniony lead,
+   więcej powietrza nad śródtytułami; na telefonie 16 px. */
+[data-pencil-name="Artykuł Body"]{gap:18px!important}
+[data-pencil-name="Artykuł Body"]>[data-pencil-name="p"],
+[data-pencil-name="Artykuł Body"] [data-pencil-name="liT"]{font-size:17px!important;line-height:29px!important;color:#23253A!important;max-width:100%}
+[data-pencil-name="Artykuł Body"]>[data-pencil-name="p"]{width:680px!important}
+
+[data-pencil-name="Artykuł Body"]>[data-pencil-name="p"]:first-child{font-size:19px!important;line-height:31px!important;color:#15172C!important;font-weight:500!important}
+[data-pencil-name="Artykuł Body"] [data-pencil-name="dot wrap"]{padding-top:11px!important}
+[data-pencil-name="Artykuł Body"]>[data-pencil-name="h2"]{font-size:26px!important;line-height:33px!important;padding-top:22px!important;white-space:normal!important;width:680px;max-width:100%}
+[data-pencil-name="Artykuł Body"]>.km-h3{font-size:20px!important;line-height:27px!important;width:680px;max-width:100%}
+[data-pencil-name="Artykuł Body"]>.km-wyr{width:680px;font-size:18px;line-height:29px}
+[data-pencil-name="Artykuł Body"]>.km-tab{width:760px}
+[data-pencil-name="Artykuł Body"] .km-tab table{font-size:15px;line-height:23px}
+@media (max-width:640px){
+  [data-pencil-name="Artykuł Body"]{gap:16px!important}
+  [data-pencil-name="Artykuł Body"]>[data-pencil-name="p"],
+  [data-pencil-name="Artykuł Body"] [data-pencil-name="liT"]{font-size:16px!important;line-height:27px!important}
+  [data-pencil-name="Artykuł Body"]>[data-pencil-name="p"]:first-child{font-size:17px!important;line-height:28px!important}
+  [data-pencil-name="Artykuł Body"] [data-pencil-name="dot wrap"]{padding-top:10px!important}
+  [data-pencil-name="Artykuł Body"]>[data-pencil-name="h2"]{font-size:22px!important;line-height:29px!important;padding-top:18px!important}
+  [data-pencil-name="Artykuł Body"]>.km-h3{font-size:18px!important;line-height:25px!important}
+  [data-pencil-name="Artykuł Body"]>.km-wyr{font-size:16px;line-height:26px}
+  [data-pencil-name="H1"]{font-size:28px!important;line-height:34px!important}
+}
+[data-pencil-name="Artykuł Body"]>[data-pencil-name="li"]{flex-direction:row!important;align-items:flex-start!important;width:680px!important;max-width:100%!important}
+[data-pencil-name="Artykuł Body"] [data-pencil-name="li"]>[data-pencil-name="liT"]{flex:1 1 0!important;min-width:0!important;width:auto!important;max-width:none}
