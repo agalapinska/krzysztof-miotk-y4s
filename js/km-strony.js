@@ -1,5 +1,5 @@
 /* Generowane przez narzedzia/strony/generuj.mjs – nie edytować ręcznie. */
-window.KM_STRONY = {"a":["jak-zaplanowac-badania-ux","segmentacja-krok-po-kroku","rite-w-praktyce","badanie-sciezki-klienta-w-czasach-ai","audyt-ux-czlowiek-czy-ai"],"c":["gemini-badania-rite","xtb-optymalizacja-sciezek","olx-segmentacja-klientow","zarzadzanie-ux-case-study-start-upu-finansowego","archetypy-behawioralne-olx-segmentacja-klienta","marka-premium-meble-audyt-ux-i-badania"]};
+window.KM_STRONY = {"a":["jak-zaplanowac-badania-ux","segmentacja-krok-po-kroku","rite-w-praktyce","badanie-sciezki-klienta-w-czasach-ai","audyt-ux-czlowiek-czy-ai","czy-badania-ux-sie-oplacaja"],"c":["gemini-badania-rite","xtb-optymalizacja-sciezek","olx-segmentacja-klientow","zarzadzanie-ux-case-study-start-upu-finansowego","archetypy-behawioralne-olx-segmentacja-klienta","marka-premium-meble-audyt-ux-i-badania"]};
 window.kmHref = function (typ, slug) {
   var s = window.KM_STRONY[typ] || [];
   if (s.indexOf(slug) > -1) return (typ === "a" ? "artykul-" : "case-study-") + slug + ".html";
