@@ -35,6 +35,8 @@ const withMapa = (html) => {
 // Ramka autora pod treścią (wzór: Jakub Biel). Notka z sekcji „## O autorze” w treści, inaczej domyślna.
 const AUTOR_BIO = "Badacz UX i strateg biznesowy, CEO Quale. Przeprowadził ponad 2500 sesji badawczych dla e-commerce, marketplace'ów, SaaS i ubezpieczeń.";
 const AUTOR_KLIENCI = "BLIK, mBank, Santander Bank Polska, OLX, OtoMoto, ERLI, mObywatel, Reserved, G2A.";
+// Nota o pomocy AI pod artykułami (decyzja Krzysztofa 15.12.2026).
+const AUTOR_NOTA_AI = "Merytoryka tekstu pochodzi ode mnie i z rozmów ze mną. Redakcja tekstu jest wspierana przez AI.";
 const AUTOR_LINKI = [
   ["linkedin", "https://www.linkedin.com/in/miotkkrzysztof/"],
   ["podcast UX po Godzinach", "https://open.spotify.com/show/1SOUA8UPfusGYKE1oj2YTC", "https://www.wikidata.org/wiki/Q139850887", "https://cdv.pl/osoby/krzysztof-miotk-2/"],
@@ -218,7 +220,8 @@ function build(T, tplHtml, meta) {
   ab.innerHTML = '<img src="assets/img/krzysztof-autor.jpg" alt="Krzysztof Miotk" width="120" height="120" loading="lazy">' +
     '<div class="km-autor-t"><div class="km-autor-l">Autor</div><div class="km-autor-n">Krzysztof Miotk</div>' +
     '<p>' + rich(bio) + (klienci ? '<br>Klienci: ' + rich(klienci) : '') + '</p>' +
-    '<p class="km-autor-w">Więcej: ' + AUTOR_LINKI.map(([t, u]) => '<a href="' + u + '" target="_blank" rel="noopener">' + t + '</a>').join(" · ") + '</p></div>';
+    '<p class="km-autor-w">Więcej: ' + AUTOR_LINKI.map(([t, u]) => '<a href="' + u + '" target="_blank" rel="noopener">' + t + '</a>').join(" · ") + '</p>' +
+    (T.key === "a" ? '<p class="km-autor-ai">' + AUTOR_NOTA_AI + '</p>' : '') + '</div>';
   bodyC.appendChild(ab);
   return withMapa("<!doctype html>\n" + document.documentElement.outerHTML + "\n");
 }
