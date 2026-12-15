@@ -1870,7 +1870,8 @@ function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + enc
       { q: "Miałam przyjemność współpracować z Krzysztofem przy okazji realizacji bootcampu sprintED, organizowanego przez INCO Polska. Z chęcią podzielił się swoim doświadczeniem, wiedzą i umiejętnościami. W profesjonalny i przyjazny sposób przekazał zaplanowany materiał, a jego prezentacja została przez uczestników_czki bootcampu oceniona bardzo pozytywnie. Serdecznie polecam współpracę z Krzysztofem!", name: "Paulina Ołtusek", role: "Senior PM, bootcamp sprintED @INCO Polska" },
       { q: "Serdecznie polecam współpracę z Krzysztofem! Mieliśmy przyjemność gościć go na scenie podczas semKRK#24 BIG w Krakowie w czerwcu 2026 roku. Krzysiek przygotował świetną prezentację, która spotkała się z bardzo pozytywnym odbiorem uczestników. Całą współpracę oceniam na 5+.", name: "Kamil Leśniak", role: "Event & Marketing Manager @DevaGroup, organizator semKRK/semWAW" }
     ];
-    if (/wystapienia-i-szkolenia/.test(location.pathname)) OPS = OPS_SCENA.concat(OPS);
+    /* na stronie wystąpień tylko opinie o wystąpieniach, bez opinii biznesowych */
+    if (/wystapienia-i-szkolenia/.test(location.pathname)) OPS = OPS_SCENA;
     var head = null;
     document.querySelectorAll("div, h1, h2").forEach(function (el) {
       if (!head && el.children.length === 0 && (el.textContent || "").trim() === "Co mówią klienci") head = el;
