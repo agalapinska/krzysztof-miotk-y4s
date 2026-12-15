@@ -10,13 +10,27 @@ import { parseHTML } from "linkedom";
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const SITE = "https://krzysztofmiotk.pl/";
 const SHEET = "https://docs.google.com/spreadsheets/d/1sxqitjESZckLXDduOcaM3FIkbyvKlIe5VNhwG-dSYdw/export?format=csv&gid=";
+const PERSON_ID = SITE + "#krzysztof-miotk";
 const AUTHOR = {
   "@type": "Person",
+  "@id": PERSON_ID,
   name: "Krzysztof Miotk",
   jobTitle: "Badacz UX i strateg biznesowy",
   url: SITE,
   sameAs: ["https://www.linkedin.com/in/miotkkrzysztof/", "https://www.instagram.com/krzysiek_miotk/", "https://open.spotify.com/show/1SOUA8UPfusGYKE1oj2YTC"],
-  worksFor: { "@type": "Organization", name: "Quale", url: "https://quale.agency/" },
+  worksFor: { "@type": "Organization", "@id": "https://quale.agency/#organization", name: "Quale", url: "https://quale.agency/" },
+};
+// Widoczna lista linków w stopce każdej strony: prawdziwe <a href> w HTML dla botów bez JavaScriptu
+// (menu i kafelki dostają linki dopiero w przeglądarce, w pen-fx.js). Wstawiana między znacznikami, więc idempotentna.
+const MAPA = [["Strona główna", "./"], ["Usługi", "uslugi.html"], ["Badania UX", "badania-ux.html"], ["Audyt UX", "audyt-ux.html"],
+  ["Segmentacja klientów", "segmentacja-klientow.html"], ["Zewnętrzny dyrektor UX", "dyrektor-ux.html"],
+  ["Konsultacje i mentoring", "konsultacje-i-mentoring.html"], ["Wystąpienia i szkolenia", "wystapienia-i-szkolenia.html"],
+  ["Artykuły", "artykuly.html"], ["Case studies", "case-studies.html"], ["Kontakt", "kontakt.html"], ["Polityka prywatności", "polityka-prywatnosci/"]];
+const MAPA_HTML = '<!--km-mapa--><nav class="km-mapa" id="km-mapa" aria-label="Mapa strony">' +
+  MAPA.map(([t, u]) => `<a href="${u}">${t}</a>`).join("") + "</nav><!--/km-mapa-->";
+const withMapa = (html) => {
+  const clean = html.replace(/<!--km-mapa-->[\s\S]*?<!--\/km-mapa-->\n?/g, "");
+  return clean.replace(/<\/body>/i, MAPA_HTML + "\n</body>");
 };
 // Ramka autora pod treścią (wzór: Jakub Biel). Notka z sekcji „## O autorze” w treści, inaczej domyślna.
 const AUTOR_BIO = "Badacz UX i strateg biznesowy, CEO Quale. Przeprowadził ponad 2500 sesji badawczych dla e-commerce, marketplace'ów, SaaS i ubezpieczeń.";
@@ -74,9 +88,14 @@ const attr = (s) => esc(s || "").replace(/"/g, "&quot;");
 function rich(s) {
   const nb = /(^|[\s („>])([aiouwzAIOUWZ]) /g;
   s = s.replace(nb, "$1$2 ").replace(nb, "$1$2 ");
-  return esc(s).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+  return esc(s).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>").replace(LINK, (m, t, u) => {
+    const ext = /^https?:\/\//.test(u) && !u.startsWith(SITE);
+    return `<a href="${u.replace(/"/g, "&quot;")}"${ext ? ' target="_blank" rel="noopener"' : ""}>${t}</a>`;
+  });
 }
-const plain = (s) => (s || "").replace(/\*\*/g, "");
+// Linki w treści: [tekst](adres) – adres pełny (https://…) albo strona serwisu (artykul-….html, badania-ux.html, kontakt.html#…).
+const LINK = /\[([^\]\n]+)\]\(((?:https?:\/\/|\.\/)[^)\s]+|[a-z0-9][a-z0-9-]*\.html(?:#[\w-]+)?)\)/g;
+const plain = (s) => (s || "").replace(/\*\*/g, "").replace(LINK, "$1");
 const slugOk = (s) => /^[a-z0-9]+(-[a-z0-9]+)*$/.test(s);
 
 async function load(gid) {
@@ -103,8 +122,11 @@ function build(T, tplHtml, meta) {
   const art = {
     "@context": "https://schema.org", "@type": "Article",
     headline: plain(meta.tytul), description: desc, url, mainEntityOfPage: url,
-    datePublished: meta.data || undefined, articleSection: meta[T.section] || undefined,
-    inLanguage: "pl-PL", author: AUTHOR, publisher: AUTHOR,
+    datePublished: meta.data || undefined,
+    // kolumna „aktualizacja” (RRRR-MM-DD) w arkuszu jest opcjonalna; bez niej data zmiany = data publikacji
+    dateModified: meta.aktualizacja || meta.data || undefined,
+    articleSection: meta[T.section] || undefined,
+    inLanguage: "pl-PL", author: AUTHOR, publisher: { "@id": PERSON_ID },
     image: SITE + "assets/img/krzysztof-prelekcja.jpg",
   };
   if (T.key === "c" && meta.klient) art.about = { "@type": "Organization", name: meta.klient };
@@ -114,16 +136,25 @@ function build(T, tplHtml, meta) {
   const q = (n, root = document) => root.querySelector(`[data-pencil-name="${n}"]`);
   const bc3 = q("bc3"); if (bc3) bc3.textContent = meta.tytul.length > 46 ? meta.tytul.slice(0, 44) + "…" : meta.tytul;
   const kat = q("KatT"); if (kat) kat.textContent = (meta[T.section] || "").toUpperCase();
-  const dt = q("DataT"); if (dt) dt.textContent = `${fmtDate(meta.data)}  ·  ${meta.czas_czytania || ""} MIN CZYTANIA`;
+  const akt = meta.aktualizacja && meta.aktualizacja !== meta.data ? `  ·  ZAKTUALIZOWANO ${fmtDate(meta.aktualizacja)}` : "";
+  const dt = q("DataT"); if (dt) dt.textContent = `${fmtDate(meta.data)}${akt}  ·  ${meta.czas_czytania || ""} MIN CZYTANIA`;
   const h1 = q("H1"); if (h1) h1.innerHTML = rich(meta.tytul);
 
   const bodyC = q("Artykuł Body");
   const tplP = q("p", bodyC), tplH2 = q("h2", bodyC), tplLi = q("li", bodyC);
+  // Śródtytuły jako prawdziwe <h2>/<h3> (dla botów i czytników ekranu, WCAG 1.3.1), z atrybutami i stylem szablonu,
+  // więc CSS ([data-pencil-name="h2"], .km-h3) i wygląd się nie zmieniają.
+  const heading = (tag) => {
+    const el = document.createElement(tag);
+    for (const a of tplH2.attributes) el.setAttribute(a.name, a.value);
+    el.style.margin = "0";
+    return el;
+  };
   const mk = {
     p: (t) => { const el = tplP.cloneNode(false); el.innerHTML = rich(t); return el; },
-    h2: (t) => { const el = tplH2.cloneNode(false); el.innerHTML = rich(t); el.style.paddingTop = "14px"; return el; },
+    h2: (t) => { const el = heading("h2"); el.innerHTML = rich(t); el.style.paddingTop = "14px"; return el; },
     li: (t) => { const el = tplLi.cloneNode(true); const x = q("liT", el); if (x) x.innerHTML = rich(t); return el; },
-    h3: (t) => { const el = tplH2.cloneNode(false); el.innerHTML = rich(t); el.className = "km-h3"; el.style.paddingTop = "6px"; el.style.fontSize = "21px"; el.style.whiteSpace = "normal"; return el; },
+    h3: (t) => { const el = heading("h3"); el.innerHTML = rich(t); el.className = "km-h3"; el.style.paddingTop = "6px"; el.style.fontSize = "21px"; el.style.whiteSpace = "normal"; return el; },
     wyr: (t) => { const el = document.createElement("div"); el.className = "km-wyr"; el.innerHTML = rich(t); return el; },
     tab: (rows) => {
       const cells = (l) => l.trim().replace(/^\|/, "").replace(/\|$/, "").split("|").map((c) => c.trim());
@@ -189,7 +220,7 @@ function build(T, tplHtml, meta) {
     '<p>' + rich(bio) + (klienci ? '<br>Klienci: ' + rich(klienci) : '') + '</p>' +
     '<p class="km-autor-w">Więcej: ' + AUTOR_LINKI.map(([t, u]) => '<a href="' + u + '" target="_blank" rel="noopener">' + t + '</a>').join(" · ") + '</p></div>';
   bodyC.appendChild(ab);
-  return "<!doctype html>\n" + document.documentElement.outerHTML + "\n";
+  return withMapa("<!doctype html>\n" + document.documentElement.outerHTML + "\n");
 }
 
 const today = new Date().toISOString().slice(0, 10);
@@ -217,7 +248,7 @@ for (const T of TYPES) {
   const arts = (await load("0")).filter((m) => slugOk(m.slug) && pickTresc(m))
     .sort((a, b) => (b.data || "").localeCompare(a.data || ""));
   const LEAF = /(>\s*)((?:<a [^>]*>)?[^<]*?(?:<\/a>)?)(\s*<\/div>)/g;
-  for (const page of ["audyt-ux.html", "badania-ux.html", "dyrektor-ux.html", "konsultacje-i-mentoring.html", "segmentacja-klientow.html", "wystapienia-i-szkolenia.html"]) {
+  for (const page of ["index.html", "audyt-ux.html", "badania-ux.html", "dyrektor-ux.html", "konsultacje-i-mentoring.html", "segmentacja-klientow.html", "wystapienia-i-szkolenia.html"]) {
     const p = join(ROOT, page);
     if (!existsSync(p)) continue;
     const old = readFileSync(p, "utf8");
@@ -234,6 +265,57 @@ for (const T of TYPES) {
       .replace(/(>\s*)Zobacz wszystkie artyku[lł]y(?: \[\d+\])?(\s*<\/div>)/g, `$1Zobacz wszystkie artykuły [${arts.length}]$2`);
     if (html !== old) { writeFileSync(p, html); console.log("zapisano", page, "(ostatnie artykuły)"); }
   }
+  // Lista artykułów (artykuly.html): wyróżniony + karty z prawdziwymi tytułami i linkami w HTML.
+  // js/articles.js w przeglądarce i tak przerysowuje karty (toleruje link w tytule).
+  const lp = join(ROOT, "artykuly.html");
+  if (existsSync(lp)) {
+    const old = readFileSync(lp, "utf8");
+    const { document } = parseHTML(old);
+    const featured = arts.find((a) => /^tak$/i.test(a.wyrozniony || "")) || arts[0];
+    const rest = arts.filter((a) => a !== featured);
+    const link = (a) => `<a href="artykul-${a.slug}.html" style="color: inherit; text-decoration: none">${esc(plain(a.tytul))}</a>`;
+    const meta = (a) => `${(a.kategoria || "").toUpperCase()}  ·  ${fmtDate(a.data)}  ·  ${a.czas_czytania || ""} MIN`;
+    const fT = document.querySelector('[data-pencil-name="FTytuł"]');
+    if (fT && featured) {
+      fT.innerHTML = link(featured);
+      const fZ = document.querySelector('[data-pencil-name="FZajawka"]'); if (fZ) fZ.textContent = featured.zajawka || "";
+      const fD = document.querySelector('[data-pencil-name="Data"]');
+      if (fD) fD.textContent = `${fmtDate(featured.data)}  ·  ${featured.czas_czytania || ""} MIN CZYTANIA`;
+    }
+    [...document.querySelectorAll('[data-pencil-name="Tytuł"]')].forEach((t, i) => {
+      const card = t.parentElement, a = rest[i];
+      if (!a) return;
+      t.innerHTML = link(a);
+      const z = card.querySelector('[data-pencil-name="Zajawka"]'); if (z) z.textContent = a.zajawka || "";
+      const m = card.querySelector('[data-pencil-name="Meta"]'); if (m) m.textContent = meta(a);
+    });
+    // Tylko zawartość kart; reszta pliku bez zmian (podmiana fragmentów zamiast serializacji całego DOM).
+    let html = old;
+    const swap = (name, nth, inner) => {
+      let k = -1;
+      html = html.replace(new RegExp(`(data-pencil-name="${name}"[^>]*>)([\\s\\S]*?)(</div>)`, "g"), (m, a, _b, c) => (++k === nth ? a + inner + c : m));
+    };
+    if (fT && featured) {
+      swap("FTytuł", 0, fT.innerHTML);
+      const fZ = document.querySelector('[data-pencil-name="FZajawka"]'); if (fZ) swap("FZajawka", 0, esc(fZ.textContent));
+      const fD = document.querySelector('[data-pencil-name="Data"]'); if (fD) swap("Data", 0, esc(fD.textContent));
+    }
+    const ts = [...document.querySelectorAll('[data-pencil-name="Tytuł"]')];
+    ts.forEach((t, i) => {
+      if (!rest[i]) return;
+      swap("Tytuł", i, t.innerHTML);
+      swap("Zajawka", i, esc(rest[i].zajawka || ""));
+      swap("Meta", i, esc(meta(rest[i])));
+    });
+    if (html !== old) { writeFileSync(lp, html); console.log("zapisano artykuly.html (lista artykułów)"); }
+  }
+}
+// Mapa linków w stopce stron stałych
+for (const page of STATIC_PAGES) {
+  const f = join(ROOT, page === "" ? "index.html" : page.endsWith("/") ? page + "index.html" : page);
+  if (!existsSync(f)) continue;
+  const old = readFileSync(f, "utf8"), html = withMapa(old);
+  if (html !== old) { writeFileSync(f, html); console.log("zapisano", f.slice(ROOT.length + 1), "(mapa linków)"); }
 }
 writeFileSync(join(ROOT, "js", "km-strony.js"),
 `/* Generowane przez narzedzia/strony/generuj.mjs – nie edytować ręcznie. */

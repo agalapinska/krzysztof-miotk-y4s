@@ -62,7 +62,11 @@ function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + enc
     document.querySelectorAll("div").forEach(function (el) {
       var kids = el.children;
       if (kids.length < 4 || kids.length > 7) return;
-      for (var i = 0; i < kids.length; i++) if (kids[i].children.length > 0) return;
+      /* liść albo tytuł z jednym linkiem <a> (generator wpisuje prawdziwe linki dla botów) */
+      for (var i = 0; i < kids.length; i++) {
+        var ch = kids[i].children;
+        if (ch.length > 1 || (ch.length === 1 && ch[0].tagName !== "A")) return;
+      }
       if (!/Czytaj więcej/.test(el.textContent || "")) return;
       grid.push(el);
     });
@@ -74,7 +78,9 @@ function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + enc
     var fTitle = document.querySelector('[data-pencil-name="FTytuł"]');
     if (fTitle && featured) {
       var fScope = fTitle.parentElement;
-      fTitle.innerText = featured.tytul;
+      var fa = fTitle.querySelector("a");
+      if (fa) { fa.textContent = featured.tytul; if (featured._href) fa.setAttribute("href", featured._href); }
+      else fTitle.innerText = featured.tytul;
       fTitle.style.whiteSpace = "normal";
       var fZaj = document.querySelector('[data-pencil-name="FZajawka"]');
       if (fZaj) fZaj.innerText = featured.zajawka || "";
@@ -133,7 +139,11 @@ function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + enc
         var meta = leaf(card, function (t) { return /·/.test(t); });
         var kids = Array.prototype.filter.call(card.children, function (c) { return (c.textContent || "").trim(); });
         if (meta) meta.innerText = (a.kategoria || "").toUpperCase() + "  ·  " + fmtDate(a.data) + "  ·  " + (a.czas_czytania || "") + " MIN";
-        if (kids[1]) kids[1].innerText = a.tytul || "";
+        if (kids[1]) {
+          var ta = kids[1].querySelector("a");
+          if (ta) { ta.textContent = a.tytul || ""; if (a._href) ta.setAttribute("href", a._href); }
+          else kids[1].innerText = a.tytul || "";
+        }
         if (kids[2]) kids[2].innerText = a.zajawka || "";
         card._href = a._href || "";
       });
