@@ -211,6 +211,30 @@ for (const T of TYPES) {
     urls.push({ loc: SITE + file, lastmod: /^\d{4}-\d{2}-\d{2}$/.test(m.data) ? m.data : today });
   }
 }
+// Karty „O czym ostatnio pisałem?” na stronach usług: prawdziwe artykuły w HTML (dla botów bez JS).
+// pen-fx.js (4k3) i tak przerysowuje je w przeglądarce. Zmiana tylko tekstu w kartach, reszta pliku bez zmian.
+{
+  const arts = (await load("0")).filter((m) => slugOk(m.slug) && pickTresc(m))
+    .sort((a, b) => (b.data || "").localeCompare(a.data || ""));
+  const LEAF = /(>\s*)((?:<a [^>]*>)?[^<]*?(?:<\/a>)?)(\s*<\/div>)/g;
+  for (const page of ["audyt-ux.html", "badania-ux.html", "dyrektor-ux.html", "konsultacje-i-mentoring.html", "segmentacja-klientow.html", "wystapienia-i-szkolenia.html"]) {
+    const p = join(ROOT, page);
+    if (!existsSync(p)) continue;
+    const old = readFileSync(p, "utf8");
+    const parts = old.split('data-pencil-name="Article Col"');
+    for (let i = 1; i < parts.length; i++) {
+      const a = arts[i - 1];
+      if (!a) continue;
+      const vals = [`${a.czas_czytania || "5"} min`, fmtDate(a.data),
+        `<a href="artykul-${a.slug}.html" style="color: inherit; text-decoration: none">${esc(plain(a.tytul))}</a>`];
+      let n = 0;
+      parts[i] = parts[i].replace(LEAF, (m, s1, _t, s3) => (n < 3 ? s1 + vals[n++] + s3 : m));
+    }
+    const html = parts.join('data-pencil-name="Article Col"')
+      .replace(/(>\s*)Zobacz wszystkie artyku[lł]y(?: \[\d+\])?(\s*<\/div>)/g, `$1Zobacz wszystkie artykuły [${arts.length}]$2`);
+    if (html !== old) { writeFileSync(p, html); console.log("zapisano", page, "(ostatnie artykuły)"); }
+  }
+}
 writeFileSync(join(ROOT, "js", "km-strony.js"),
 `/* Generowane przez narzedzia/strony/generuj.mjs – nie edytować ręcznie. */
 window.KM_STRONY = ${JSON.stringify(manifest)};
