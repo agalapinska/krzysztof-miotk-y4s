@@ -303,12 +303,17 @@ for (const T of TYPES) {
       const fZ = document.querySelector('[data-pencil-name="FZajawka"]'); if (fZ) swap("FZajawka", 0, esc(fZ.textContent));
       const fD = document.querySelector('[data-pencil-name="Data"]'); if (fD) swap("Data", 0, esc(fD.textContent));
     }
+    // „Meta” i „KatT” są też w sekcji wyróżnionej (przed kartami) – liczymy je osobno,
+    // inaczej pierwsza karta nadpisywała meta wyróżnionego i psuła jego znaczniki.
+    const fSec = document.querySelector('[data-pencil-name="Featured"]');
+    const metaOff = fSec ? fSec.querySelectorAll('[data-pencil-name="Meta"]').length : 0;
+    if (fSec && featured && fSec.querySelector('[data-pencil-name="KatT"]')) swap("KatT", 0, esc((featured.kategoria || "").toUpperCase()));
     const ts = [...document.querySelectorAll('[data-pencil-name="Tytuł"]')];
     ts.forEach((t, i) => {
       if (!rest[i]) return;
       swap("Tytuł", i, t.innerHTML);
       swap("Zajawka", i, esc(rest[i].zajawka || ""));
-      swap("Meta", i, esc(meta(rest[i])));
+      swap("Meta", i + metaOff, esc(meta(rest[i])));
     });
     if (html !== old) { writeFileSync(lp, html); console.log("zapisano artykuly.html (lista artykułów)"); }
   }

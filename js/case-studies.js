@@ -66,23 +66,38 @@ function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + enc
     });
     if (!grid.length) return;
     cases.sort(function (a, b) { return (b.data || "").localeCompare(a.data || ""); });
-    var featured = cases.filter(function (a) { return /^tak$/i.test(a.wyrozniony || ""); })[0] || cases[0];
+    /* wyróżniony = oznaczony w arkuszu, ale tylko gdy pasuje do aktywnego filtra;
+       inaczej najnowszy z filtra, a gdy filtr jest pusty – sekcja ukryta */
+    var pinned = cases.filter(function (a) { return /^tak$/i.test(a.wyrozniony || ""); })[0] || cases[0];
+    var featured = pinned;
     var rest = cases.filter(function (a) { return a !== featured; });
+    function matches(a, name) {
+      if (name === "Wszystkie") return true;
+      var k = (a.branza || "").toLowerCase(), w = name.toLowerCase();
+      return k === w || k.indexOf(w) !== -1 || (k && w.indexOf(k) !== -1);
+    }
 
-    var fTitle = leaf(document.body, function (t) { return /^7 koncepcji w 14 dni/.test(t); });
-    if (fTitle && featured) {
-      var fScope = fTitle.parentElement;
+    var fTitle = document.querySelector('[data-pencil-name="FTytuł"]') || leaf(document.body, function (t) { return /^7 koncepcji w 14 dni/.test(t); });
+    var fScope = fTitle ? fTitle.parentElement : null;
+    var fSection = fTitle ? (fTitle.closest('[data-pencil-name="Featured"]') || fScope) : null;
+    var fZaj = document.querySelector('[data-pencil-name="FZajawka"]') || (fScope ? leaf(fScope, function (t) { return /Szybka walidacja siedmiu koncepcji/.test(t); }) : null);
+    var fKat = document.querySelector('[data-pencil-name="Featured"] [data-pencil-name="KatT"]') || (fScope ? leaf(fScope.parentElement || fScope, function (t) { return t === "E-COMMERCE"; }) : null);
+    var fMeta = document.querySelector('[data-pencil-name="Featured"] [data-pencil-name="Data"]') || (fScope ? leaf(fScope, function (t) { return /MIN CZYTANIA/.test(t); }) : null);
+    if (fScope) {
+      fScope.style.cursor = "pointer";
+      fScope.addEventListener("click", function () { if (featured && featured._href) window.open(featured._href, "_self"); });
+    }
+    /* karty listy nie mogą leżeć w sekcji wyróżnionej (dawniej dublowały artykuł) */
+    if (fSection) grid = grid.filter(function (c) { return !fSection.contains(c); });
+    if (!grid.length) return;
+    function paintFeatured() {
+      if (!fTitle) return;
+      if (!featured) { fSection.style.display = "none"; return; }
+      fSection.style.display = "";
       fTitle.innerText = featured.tytul;
-      var fZaj = leaf(fScope, function (t) { return /Szybka walidacja siedmiu koncepcji/.test(t); });
       if (fZaj) fZaj.innerText = featured.zajawka || "";
-      var fKat = leaf(fScope.parentElement || fScope, function (t) { return t === "E-COMMERCE"; });
       if (fKat) fKat.innerText = (featured.branza || "").toUpperCase();
-      var fMeta = leaf(fScope, function (t) { return /MIN CZYTANIA/.test(t); });
       if (fMeta) fMeta.innerText = fmtDate(featured.data) + "  ·  " + (featured.czas_czytania || "") + " MIN CZYTANIA";
-      if (featured._href) {
-        fScope.style.cursor = "pointer";
-        fScope.addEventListener("click", function () { window.open(featured._href, "_self"); });
-      }
     }
 
     /* lista jak w projekcie mobile: karty w kolumnie, 4 na stronę, paginacja bez strzałek */
@@ -114,9 +129,11 @@ function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + enc
     pagRow.style.cssText = "display:flex;flex-direction:row;gap:12px;justify-content:center;align-items:center;width:100%;padding:28px 0 0;";
     lastRow.parentNode.insertBefore(pagRow, lastRow.nextSibling);
     function filtered() {
-      if (state.filter === "Wszystkie") return rest;
-      var want = state.filter.toLowerCase();
-      return rest.filter(function (a) { return (a.branza || "").toLowerCase() === want; });
+      var all = cases.filter(function (a) { return matches(a, state.filter); });
+      featured = all.indexOf(pinned) !== -1 ? pinned : (all[0] || null);
+      rest = all.filter(function (a) { return a !== featured; });
+      paintFeatured();
+      return rest;
     }
     function render() {
       var list = filtered();
@@ -134,6 +151,7 @@ function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + enc
         card._href = a._href || "";
       });
       pagRow.innerHTML = "";
+      pagRow.style.display = pages > 1 ? "flex" : "none";
       for (var p = 0; p < pages; p++) (function (p) {
         var b = document.createElement("div");
         b.textContent = String(p + 1);
@@ -166,12 +184,8 @@ function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + enc
       Object.keys(chipEls).forEach(function (name) {
         var chip = chipEls[name];
         if (name !== "Wszystkie") {
-          /* licz po liście (bez wyróżnionego) — chip bez wyników na liście jest ukryty */
-          var cnt = rest.filter(function (a) {
-            var k = (a.branza || "").toLowerCase();
-            var w = name.toLowerCase();
-            return k === w || k.indexOf(w) !== -1 || (k && w.indexOf(k) !== -1);
-          }).length;
+          /* chip bez żadnej pozycji (łącznie z wyróżnioną) jest ukryty */
+          var cnt = cases.filter(function (a) { return matches(a, name); }).length;
           if (!cnt) { chip.style.display = "none"; return; }
         }
         var active = name === state.filter;

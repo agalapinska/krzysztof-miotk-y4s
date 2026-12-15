@@ -72,26 +72,44 @@ function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + enc
     });
     if (!grid.length) return;
     arts.sort(function (a, b) { return (b.data || "").localeCompare(a.data || ""); });
-    var featured = arts.filter(function (a) { return /^tak$/i.test(a.wyrozniony || ""); })[0] || arts[0];
+    /* wyróżniony = oznaczony w arkuszu, ale tylko gdy pasuje do aktywnego filtra;
+       inaczej najnowszy z filtra, a gdy filtr jest pusty – sekcja ukryta */
+    var pinned = arts.filter(function (a) { return /^tak$/i.test(a.wyrozniony || ""); })[0] || arts[0];
+    var featured = pinned;
     var rest = arts.filter(function (a) { return a !== featured; });
+    function matches(a, name) {
+      if (name === "Wszystkie") return true;
+      var k = (a.kategoria || "").toLowerCase(), w = name.toLowerCase();
+      return k === w || k.indexOf(w) !== -1 || (k && w.indexOf(k) !== -1);
+    }
 
     var fTitle = document.querySelector('[data-pencil-name="FTytuł"]');
-    if (fTitle && featured) {
-      var fScope = fTitle.parentElement;
-      var fa = fTitle.querySelector("a");
+    var fScope = fTitle ? fTitle.parentElement : null;
+    var fSection = fTitle ? (fTitle.closest('[data-pencil-name="Featured"]') || fScope) : null;
+    var fa = fTitle ? fTitle.querySelector("a") : null;
+    var fZaj = document.querySelector('[data-pencil-name="FZajawka"]');
+    var fKat = document.querySelector('[data-pencil-name="Featured"] [data-pencil-name="KatT"]') || (fScope ? leaf(fScope.parentElement || fScope, function (t) { return t === "BADANIA UX"; }) : null);
+    var fMeta = document.querySelector('[data-pencil-name="Data"]');
+    if (fScope) {
+      fScope.style.cursor = "pointer";
+      fScope.addEventListener("click", function (e) {
+        if (e.target.closest && e.target.closest("a")) return;
+        if (featured && featured._href) window.open(featured._href, "_self");
+      });
+    }
+    /* karty listy nie mogą leżeć w sekcji wyróżnionej (dawniej dublowały artykuł) */
+    if (fSection) grid = grid.filter(function (c) { return !fSection.contains(c); });
+    if (!grid.length) return;
+    function paintFeatured() {
+      if (!fTitle) return;
+      if (!featured) { fSection.style.display = "none"; return; }
+      fSection.style.display = "";
       if (fa) { fa.textContent = featured.tytul; if (featured._href) fa.setAttribute("href", featured._href); }
       else fTitle.innerText = featured.tytul;
       fTitle.style.whiteSpace = "normal";
-      var fZaj = document.querySelector('[data-pencil-name="FZajawka"]');
       if (fZaj) fZaj.innerText = featured.zajawka || "";
-      var fKat = leaf(fScope.parentElement || fScope, function (t) { return t === "BADANIA UX"; });
       if (fKat) fKat.innerText = (featured.kategoria || "").toUpperCase();
-      var fMeta = document.querySelector('[data-pencil-name="Data"]');
       if (fMeta) fMeta.innerText = fmtDate(featured.data) + "  ·  " + (featured.czas_czytania || "") + " MIN CZYTANIA";
-      if (featured._href) {
-        fScope.style.cursor = "pointer";
-        fScope.addEventListener("click", function () { window.open(featured._href, "_self"); });
-      }
     }
 
     /* lista jak w projekcie mobile: karty w kolumnie, 4 na stronę, paginacja bez strzałek */
@@ -121,12 +139,11 @@ function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + enc
       card.addEventListener("click", function () { if (card._href) window.open(card._href, "_self"); });
     });
     function filtered() {
-      if (state.filter === "Wszystkie") return rest;
-      var want = state.filter.toLowerCase();
-      return rest.filter(function (a) {
-        var k = (a.kategoria || "").toLowerCase();
-        return k.indexOf(want) !== -1 || (k && want.indexOf(k) !== -1);
-      });
+      var all = arts.filter(function (a) { return matches(a, state.filter); });
+      featured = all.indexOf(pinned) !== -1 ? pinned : (all[0] || null);
+      rest = all.filter(function (a) { return a !== featured; });
+      paintFeatured();
+      return rest;
     }
     function render() {
       var list = filtered();
@@ -148,6 +165,7 @@ function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + enc
         card._href = a._href || "";
       });
       pagRow.innerHTML = "";
+      pagRow.style.display = pages > 1 ? "flex" : "none";
       for (var p = 0; p < pages; p++) (function (p) {
         var b = document.createElement("div");
         b.textContent = String(p + 1);
@@ -180,12 +198,8 @@ function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + enc
       Object.keys(chipEls).forEach(function (name) {
         var chip = chipEls[name];
         if (name !== "Wszystkie") {
-          /* licz po liście (bez wyróżnionego) — chip bez wyników na liście jest ukryty */
-          var cnt = rest.filter(function (a) {
-            var k = (a.kategoria || "").toLowerCase();
-            var w = name.toLowerCase();
-            return k === w || k.indexOf(w) !== -1 || (k && w.indexOf(k) !== -1);
-          }).length;
+          /* chip bez żadnej pozycji (łącznie z wyróżnioną) jest ukryty */
+          var cnt = arts.filter(function (a) { return matches(a, name); }).length;
           if (!cnt) { chip.style.display = "none"; return; }
         }
         var active = name === state.filter;
