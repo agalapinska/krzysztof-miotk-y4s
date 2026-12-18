@@ -2598,7 +2598,7 @@ function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + enc
 
   /* --- 4l. Calendly: kalendarz inline w sekcji terminów + popup z pływającego widżetu --- */
   (function () {
-    var CAL_URL = "https://calendly.com/krzysiek-quale/15min";
+    var CAL_URL = "https://calendly.com/krzysiek-quale/15min?hide_gdpr_banner=1";
     var targets = [];
     document.querySelectorAll("div, h1, h2").forEach(function (el) {
       if (el.children.length) return;
@@ -2641,6 +2641,28 @@ function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + enc
         var h0 = Math.max((box.clientHeight || 0) - 24, 480);
         w.style.cssText = "min-width:320px;height:700px;width:100%;";
         box.appendChild(w);
+        /* dekoracja (zdjęcie z napisem „Miotk”) leży w rogu sekcji nad kalendarzem –
+           na desktopie kalendarz zaczyna się na prawo od niej, zamiast być przez nią zasłaniany */
+        if (!isMob) {
+          var frm = box.closest('[data-pencil-name="Frame 676"]');
+          if (frm) {
+            var br = box.getBoundingClientRect(), right = 0;
+            frm.querySelectorAll("div").forEach(function (d) {
+              if (d.contains(box) || box.contains(d)) return;
+              var st = getComputedStyle(d);
+              if (st.position !== "absolute" || st.zIndex === "auto") return;
+              var r = d.getBoundingClientRect();
+              if (r.width < 80 || r.height < 80 || r.left > br.left + br.width / 2) return;
+              if (!d.querySelector("img") && st.backgroundImage === "none") return;
+              right = Math.max(right, r.right - br.left);
+            });
+            if (right > 40 && br.width - right > 620) {
+              box.style.paddingLeft = Math.round(right + 24) + "px";
+              /* w węższym miejscu sam kalendarz (bez opisu spotkania), żeby sekcja nie rosła o układ pionowy Calendly */
+              w.setAttribute("data-url", CAL_URL + "&hide_event_type_details=1");
+            }
+          }
+        }
         /* panel z blur + Frame 676 rosną razem z widgetem, żeby Calendly mieścił się bez scrolla */
         var panel = box.parentElement;
         var frame = panel && panel.closest('[data-pencil-name="Frame 676"]');
@@ -2676,7 +2698,7 @@ function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + enc
 
   /* --- 4l2. „Umów videorozmowę" — tekst/button otwiera Calendly --- */
   (function () {
-    var CAL_URL = "https://calendly.com/krzysiek-quale/15min";
+    var CAL_URL = "https://calendly.com/krzysiek-quale/15min?hide_gdpr_banner=1";
     function openCal() {
       if (window.Calendly) window.Calendly.initPopupWidget({ url: CAL_URL });
       else window.open(CAL_URL, "_blank");
@@ -3051,7 +3073,7 @@ function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + enc
 
   /* --- 4p. Calendly popup dla buttonów „Umów…", mailto dla krzysiek@quale.agency, link quale.agency --- */
   (function () {
-    var CAL = "https://calendly.com/krzysiek-quale/15min";
+    var CAL = "https://calendly.com/krzysiek-quale/15min?hide_gdpr_banner=1";
     var calLoading = false;
     function openCal() {
       if (window.Calendly && window.Calendly.initPopupWidget) { window.Calendly.initPopupWidget({ url: CAL }); return; }
