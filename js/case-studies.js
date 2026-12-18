@@ -60,7 +60,8 @@ function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + enc
     document.querySelectorAll("div").forEach(function (el) {
       var kids = el.children;
       if (kids.length < 4 || kids.length > 7) return;
-      for (var i = 0; i < kids.length; i++) if (kids[i].children.length > 0) return;
+      /* liść albo tytuł z samym linkiem (generator wpisuje <a href> dla botów bez JS) */
+      for (var i = 0; i < kids.length; i++) if (kids[i].children.length > 0 && !(kids[i].children.length === 1 && kids[i].children[0].tagName === "A")) return;
       if (!/Zobacz case study/.test(el.textContent || "")) return;
       grid.push(el);
     });
@@ -149,6 +150,10 @@ function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + enc
         if (kids[1]) kids[1].innerText = a.tytul || "";
         if (kids[2]) kids[2].innerText = a.zajawka || "";
         card._href = a._href || "";
+      });
+      /* rząd bez widocznych kart (generator robi rzędy po 3) nie może zostawiać pustego odstępu */
+      rowSet.forEach(function (r) {
+        r.style.display = grid.some(function (c) { return c.parentElement === r && c.style.display !== "none"; }) ? "flex" : "none";
       });
       pagRow.innerHTML = "";
       pagRow.style.display = pages > 1 ? "flex" : "none";

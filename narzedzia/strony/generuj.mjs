@@ -318,6 +318,116 @@ for (const T of TYPES) {
     if (html !== old) { writeFileSync(lp, html); console.log("zapisano artykuly.html (lista artykułów)"); }
   }
 }
+// Lista case studies (case-studies.html): wyróżniony + karty WSZYSTKICH case studies z linkami w HTML (dla botów bez JS).
+// Szablon karty = pierwsza karta w „Artykuły Grid”; karty po 3 w rzędzie. js/case-studies.js w przeglądarce
+// i tak przerysowuje karty i paginację (toleruje link w tytule).
+{
+  const lp = join(ROOT, "case-studies.html");
+  if (existsSync(lp)) {
+    const cases = (await load("770001")).filter((m) => slugOk(m.slug) && pickTresc(m))
+      .sort((a, b) => (b.data || "").localeCompare(a.data || ""));
+    const featured = cases.find((a) => /^tak$/i.test(a.wyrozniony || "")) || cases[0];
+    const rest = cases.filter((a) => a !== featured);
+    const old = readFileSync(lp, "utf8");
+    // [początek, koniec) elementu <div> o danej nazwie Pencil (n-te wystąpienie) – liczenie zagnieżdżeń <div>
+    const span = (html, name, nth = 0, from = 0) => {
+      let at = from;
+      for (let k = 0; k <= nth; k++) { at = html.indexOf(`data-pencil-name="${name}"`, at); if (at < 0) return null; at++; }
+      const start = html.lastIndexOf("<div", at);
+      const re = /<div\b|<\/div>/g; re.lastIndex = start; let depth = 0, m;
+      while ((m = re.exec(html))) { depth += m[0] === "</div>" ? -1 : 1; if (!depth) return [start, re.lastIndex]; }
+      return null;
+    };
+    const setLeaf = (frag, name, inner) => {
+      const s = span(frag, name); if (!s) return frag;
+      const open = frag.indexOf(">", frag.indexOf(`data-pencil-name="${name}"`)) + 1;
+      return frag.slice(0, open) + inner + frag.slice(s[1] - 6);
+    };
+    const link = (a) => `<a href="case-study-${a.slug}.html" style="color: inherit; text-decoration: none">${esc(plain(a.tytul))}</a>`;
+    const meta = (a) => `${(a.branza || "").toUpperCase()}  ·  ${fmtDate(a.data)}  ·  ${a.czas_czytania || ""} MIN`;
+    let html = old;
+    const fs0 = span(html, "Featured");
+    if (fs0 && featured) {
+      let f = html.slice(fs0[0], fs0[1]);
+      f = setLeaf(f, "FTytuł", link(featured));
+      f = setLeaf(f, "FZajawka", esc(featured.zajawka || ""));
+      f = setLeaf(f, "KatT", esc((featured.branza || "").toUpperCase()));
+      f = setLeaf(f, "Data", esc(`${fmtDate(featured.data)}  ·  ${featured.czas_czytania || ""} MIN CZYTANIA`));
+      html = html.slice(0, fs0[0]) + f + html.slice(fs0[1]);
+    }
+    const g = span(html, "Artykuły Grid");
+    if (g && rest.length) {
+      const grid = html.slice(g[0], g[1]);
+      const r1 = span(grid, "Row 1"); const row = grid.slice(r1[0], r1[1]);
+      const rowOpen = row.slice(0, row.indexOf(">") + 1);
+      const cardName = row.match(/data-pencil-name="(Case:[^"]*)"/)[1];
+      const c1 = span(row, cardName); const tpl = row.slice(c1[0], c1[1]);
+      const card = (a) => {
+        let c = tpl.replace(/data-pencil-name="Case:[^"]*"/, `data-pencil-name="Case: ${attr(a.slug)}"`);
+        c = setLeaf(c, "Meta", esc(meta(a)));
+        c = setLeaf(c, "Tytuł", link(a));
+        return setLeaf(c, "Zajawka", esc(a.zajawka || ""));
+      };
+      const rows = [];
+      for (let i = 0; i < rest.length; i += 3) rows.push(rowOpen.replace(/data-pencil-name="Row \d+"/, `data-pencil-name="Row ${rows.length + 1}"`) + "\n" +
+        rest.slice(i, i + 3).map(card).join("\n") + "\n</div>");
+      const gOpen = grid.slice(0, grid.indexOf(">") + 1);
+      html = html.slice(0, g[0]) + gOpen + "\n" + rows.join("\n") + "\n</div>" + html.slice(g[1]);
+    }
+    if (html !== old) { writeFileSync(lp, html); console.log("zapisano case-studies.html (lista case studies)"); }
+  }
+}
+// Dane strukturalne stron stałych (JSON-LD w <head>, między znacznikami <!--km-ld-->, więc idempotentne).
+// Wszystko łączy się przez @id z osobą (PERSON_ID) i z Quale (QUALE_ID) – jak w A3 strategii.
+{
+  const QUALE_ID = "https://quale.agency/#organization";
+  const P = { "@id": PERSON_ID };
+  const head = (html) => ({
+    name: ((/<title>([^<]*)<\/title>/.exec(html) || [])[1] || "").split(" — ")[0].trim(),
+    desc: ((/<meta name="description" content="([^"]*)"/.exec(html) || [])[1] || "").replace(/&quot;/g, '"').replace(/&amp;/g, "&"),
+  });
+  const crumbs = (...items) => ({ "@type": "BreadcrumbList", itemListElement: items.map(([n, u], i) => ({ "@type": "ListItem", position: i + 1, name: n, item: SITE + u })) });
+  const USLUGI = ["badania-ux.html", "audyt-ux.html", "segmentacja-klientow.html", "dyrektor-ux.html", "konsultacje-i-mentoring.html", "wystapienia-i-szkolenia.html"];
+  const itemList = (urls) => ({ "@type": "ItemList", itemListElement: urls.map(([n, u], i) => ({ "@type": "ListItem", position: i + 1, name: n, url: SITE + u })) });
+  const listOf = async (gid, prefix) => (await load(gid)).filter((m) => slugOk(m.slug) && pickTresc(m))
+    .sort((a, b) => (b.data || "").localeCompare(a.data || "")).map((m) => [plain(m.tytul), `${prefix}${m.slug}.html`]);
+  const pages = {
+    "index.html": () => [
+      { "@type": "WebSite", "@id": SITE + "#website", url: SITE, name: "Krzysztof Miotk", inLanguage: "pl-PL", publisher: P },
+      { "@type": "ProfilePage", "@id": SITE + "#profil", url: SITE, isPartOf: { "@id": SITE + "#website" }, mainEntity: P, inLanguage: "pl-PL" },
+      { "@type": "Organization", "@id": QUALE_ID, name: "Quale", url: "https://quale.agency/", founder: P },
+    ],
+    "uslugi.html": (h) => [
+      { "@type": "CollectionPage", url: SITE + "uslugi.html", name: h.name, description: h.desc, about: P,
+        mainEntity: itemList(USLUGI.map((u) => [head(readFileSync(join(ROOT, u), "utf8")).name, u])) },
+      crumbs(["Start", ""], ["Usługi", "uslugi.html"]),
+    ],
+    "kontakt.html": (h) => [
+      { "@type": "ContactPage", url: SITE + "kontakt.html", name: h.name, description: h.desc, mainEntity: P },
+      crumbs(["Start", ""], ["Kontakt", "kontakt.html"]),
+    ],
+  };
+  for (const u of USLUGI) pages[u] = (h) => [
+    { "@type": "Service", "@id": SITE + u + "#usluga", name: h.name, serviceType: h.name, description: h.desc, url: SITE + u,
+      provider: P, areaServed: { "@type": "Country", name: "Polska" }, availableLanguage: "pl" },
+    crumbs(["Start", ""], ["Usługi", "uslugi.html"], [h.name, u]),
+  ];
+  const arts = await listOf("0", "artykul-"), cases = await listOf("770001", "case-study-");
+  pages["artykuly.html"] = () => [{ "@type": "ItemList", "@id": SITE + "artykuly.html#lista", name: "Artykuły", ...itemList(arts) }];
+  pages["case-studies.html"] = () => [{ "@type": "ItemList", "@id": SITE + "case-studies.html#lista", name: "Case studies", ...itemList(cases) }];
+  for (const [page, fn] of Object.entries(pages)) {
+    const f = join(ROOT, page);
+    if (!existsSync(f)) continue;
+    const old = readFileSync(f, "utf8");
+    const json = JSON.stringify({ "@context": "https://schema.org", "@graph": fn(head(old)) }).replace(/</g, "\\u003c");
+    const block = `<!--km-ld--><script type="application/ld+json">${json}</script><!--/km-ld-->`;
+    let html = /<!--km-ld-->[\s\S]*?<!--\/km-ld-->/.test(old) ? old.replace(/<!--km-ld-->[\s\S]*?<!--\/km-ld-->/, () => block)
+      : old.replace(/<\/head>/i, () => block + "\n</head>");
+    // autor bloga i kolekcji wskazuje na tę samą osobę (@id), nie na anonimową kopię
+    html = html.replace(/("author":\{"@type":"Person",)("name":"Krzysztof Miotk")/g, `$1"@id":"${PERSON_ID}",$2`);
+    if (html !== old) { writeFileSync(f, html); console.log("zapisano", page, "(dane strukturalne)"); }
+  }
+}
 // Mapa linków w stopce stron stałych
 for (const page of STATIC_PAGES) {
   const f = join(ROOT, page === "" ? "index.html" : page.endsWith("/") ? page + "index.html" : page);

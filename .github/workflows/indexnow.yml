@@ -1,0 +1,22 @@
+# Po każdym pushu na main ze zmienionymi stronami zgłasza je do IndexNow (Bing, a przez niego ChatGPT).
+# Czeka na wdrożenie GitHub Pages, żeby Bing pobrał już nową wersję.
+name: IndexNow
+on:
+  push:
+    branches: [main]
+    paths: ["**.html", "sitemap.xml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  zglos:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: sleep 150
+      - run: node narzedzia/strony/indexnow.mjs "${{ github.event.before }}" "${{ github.sha }}"
