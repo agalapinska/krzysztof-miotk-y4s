@@ -19,4 +19,7 @@ jobs:
         with:
           node-version: 22
       - run: sleep 150
-      - run: node narzedzia/strony/indexnow.mjs "${{ github.event.before }}" "${{ github.sha }}" || echo "IndexNow: nie udało się zgłosić"
+      # blok „|”: dwukropek ze spacją w zwykłym ciągu YAML psuje cały plik
+      - name: Zgłoszenie do IndexNow
+        run: |
+          node narzedzia/strony/indexnow.mjs "${{ github.event.before }}" "${{ github.sha }}" || echo "IndexNow: nie udało się zgłosić"
