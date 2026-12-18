@@ -2658,7 +2658,8 @@ function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + enc
               if (!d.querySelector("img") && st.backgroundImage === "none") return;
               right = Math.max(right, r.right - br.left);
             });
-            if (right > 40 && br.width - right > 620) {
+            /* sam kalendarz (bez opisu) mieści się w ~420 px – na laptopach 1024–1366 też */
+            if (right > 40 && br.width - right > 420) {
               box.style.paddingLeft = Math.round(right + 24) + "px";
               /* w węższym miejscu sam kalendarz (bez opisu spotkania), żeby sekcja nie rosła o układ pionowy Calendly */
               w.setAttribute("data-url", CAL_URL + "&hide_event_type_details=1");

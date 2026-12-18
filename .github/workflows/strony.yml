@@ -22,6 +22,7 @@ jobs:
       - run: npm ci --prefix narzedzia/strony
       - run: node narzedzia/strony/generuj.mjs
       - name: Commit i przebudowa strony, jeśli są zmiany
+        id: commit
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -32,10 +33,12 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "CMS: strony artykułów i case studies z arkusza"
           git push
+          echo "zmiana=1" >> "$GITHUB_OUTPUT"
           gh api -X POST "repos/${GITHUB_REPOSITORY}/pages/builds" || echo "Przebudowa Pages: sprawdź ręcznie"
       # Commit z GITHUB_TOKEN nie uruchamia workflow indexnow.yml, więc zgłaszamy zmiany tutaj (po wdrożeniu Pages)
+      # tylko gdy ten przebieg coś wypchnął (ostatni commit od CMS z poprzedniej godziny nie liczy się)
       - name: IndexNow (Bing)
+        if: steps.commit.outputs.zmiana == '1'
         run: |
-          if [ "$(git log -1 --format=%an)" != "CMS (GitHub Actions)" ]; then echo "Bez nowego commita"; exit 0; fi
           sleep 150
           node narzedzia/strony/indexnow.mjs HEAD~1 HEAD || echo "IndexNow: nie udało się zgłosić"

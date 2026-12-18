@@ -356,12 +356,14 @@ for (const T of TYPES) {
       html = html.slice(0, fs0[0]) + f + html.slice(fs0[1]);
     }
     const g = span(html, "Artykuły Grid");
-    if (g && rest.length) {
+    if (g && rest.length && /data-pencil-name="Row 1"/.test(html.slice(g[0], g[1])) && /data-pencil-name="Case:/.test(html.slice(g[0], g[1]))) {
       const grid = html.slice(g[0], g[1]);
-      const r1 = span(grid, "Row 1"); const row = grid.slice(r1[0], r1[1]);
+      // brak rzędu albo karty-wzoru (zmiana w projekcie Pencil) → lista zostaje bez zmian, reszta generatora działa dalej
+      const r1 = span(grid, "Row 1"); const row = r1 ? grid.slice(r1[0], r1[1]) : "";
       const rowOpen = row.slice(0, row.indexOf(">") + 1);
-      const cardName = row.match(/data-pencil-name="(Case:[^"]*)"/)[1];
-      const c1 = span(row, cardName); const tpl = row.slice(c1[0], c1[1]);
+      const cardName = (row.match(/data-pencil-name="(Case:[^"]*)"/) || [])[1];
+      const c1 = cardName && span(row, cardName); const tpl = c1 ? row.slice(c1[0], c1[1]) : "";
+      if (!tpl) console.warn("case-studies.html: nie znalazłem karty-wzoru – lista bez zmian");
       const card = (a) => {
         let c = tpl.replace(/data-pencil-name="Case:[^"]*"/, `data-pencil-name="Case: ${attr(a.slug)}"`);
         c = setLeaf(c, "Meta", esc(meta(a)));
@@ -381,7 +383,8 @@ for (const T of TYPES) {
 // Wszystko łączy się przez @id z osobą (PERSON_ID) i z Quale (QUALE_ID) – jak w A3 strategii.
 {
   const QUALE_ID = "https://quale.agency/#organization";
-  const P = { "@id": PERSON_ID };
+  // odwołanie z typem i nazwą: Google nie łączy @id między stronami, więc samo @id byłoby „osobą bez nazwy”
+  const P = { "@type": "Person", "@id": PERSON_ID, name: AUTHOR.name, url: SITE };
   const head = (html) => ({
     name: ((/<title>([^<]*)<\/title>/.exec(html) || [])[1] || "").split(" — ")[0].trim(),
     desc: ((/<meta name="description" content="([^"]*)"/.exec(html) || [])[1] || "").replace(/&quot;/g, '"').replace(/&amp;/g, "&"),
@@ -409,7 +412,7 @@ for (const T of TYPES) {
   };
   for (const u of USLUGI) pages[u] = (h) => [
     { "@type": "Service", "@id": SITE + u + "#usluga", name: h.name, serviceType: h.name, description: h.desc, url: SITE + u,
-      provider: P, areaServed: { "@type": "Country", name: "Polska" }, availableLanguage: "pl" },
+      provider: P, areaServed: { "@type": "Country", name: "Polska" } },
     crumbs(["Start", ""], ["Usługi", "uslugi.html"], [h.name, u]),
   ];
   const arts = await listOf("0", "artykul-"), cases = await listOf("770001", "case-study-");
