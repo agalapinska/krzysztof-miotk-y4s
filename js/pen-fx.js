@@ -1252,6 +1252,8 @@ function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + enc
     }
     if (!(t in navMap)) return;
     if (el.closest(".km-btn-fx")) return;
+    /* chipy filtrów (artykuły, case studies) filtrują listę – nie prowadzą do podstron usług */
+    if (el.closest('[data-pencil-name^="Chip "]')) return;
     el.classList.add("km-link-fx");
     el._kmNavHref = navMap[t];
     el.addEventListener("click", function () { window.location.href = navMap[t]; });
