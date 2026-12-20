@@ -84,12 +84,16 @@ function validBody(raw) {
   if (raw.length < 120 && raw.indexOf("\n") === -1) return "";
   return raw;
 }
-const pickTresc = (t) => (t ? validBody(docLink(t.tresc) ? t.tresc_md : t.tresc) : "");
+// Miękki enter z Dokumentu (Shift+Enter) apps-script/cms.gs zapisuje w tresc_md jako „\r”.
+// Zamieniamy go na zwykłą nową linię, bo przeglądarka pokazałaby go jako spację i dwa akapity zlałyby się w jeden.
+const pickTresc = (t) => (t ? validBody(docLink(t.tresc) ? t.tresc_md : t.tresc) : "").replace(/\r\n?/g, "\n");
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const attr = (s) => esc(s || "").replace(/"/g, "&quot;");
 function rich(s) {
   const nb = /(^|[\s („>])([aiouwzAIOUWZ]) /g;
   s = s.replace(nb, "$1$2 ").replace(nb, "$1$2 ");
+  // „~~” tuż przed liczbą to przybliżenie wpisane podwójnie, nie przekreślenie (tego generator i tak nie obsługuje).
+  s = s.replace(/~~(?=\d)/g, "~");
   return esc(s).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>").replace(LINK, (m, t, u) => {
     const ext = /^https?:\/\//.test(u) && !u.startsWith(SITE);
     return `<a href="${u.replace(/"/g, "&quot;")}"${ext ? ' target="_blank" rel="noopener"' : ""}>${t}</a>`;
@@ -195,7 +199,8 @@ function build(T, tplHtml, meta) {
     document.head.appendChild(fl);
   }
   md.split(/\n\s*\n/).forEach((block) => {
-    block = block.trim(); if (!block) return;
+    // Linia złożona z samych gwiazdek („****”) to puste pogrubienie z Dokumentu, więc ją pomijamy.
+    block = block.split("\n").filter((l) => !/^\s*\*{2,}\s*$/.test(l)).join("\n").trim(); if (!block) return;
     if (block.indexOf("### ") === 0 && block.indexOf("\n") === -1) { bodyC.appendChild(mk.h3(block.slice(4))); return; }
     if (block.indexOf("## ") === 0 && block.indexOf("\n") === -1) { bodyC.appendChild(mk.h2(block.slice(3))); return; }
     const lines = block.split("\n");
