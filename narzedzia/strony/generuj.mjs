@@ -46,8 +46,8 @@ const AUTOR_LINKI = [
 // Wideo na końcu treści (było na sztywno w js/case-study.js)
 const KM_VIDEO = {
   "archetypy-behawioralne-olx-segmentacja-klienta": "-c_febSOoNk",
-  // 21.12.2026: dwa case'y OLX połączone w jeden, wystąpienie o segmentacji idzie razem z treścią
-  "olx-segmentacja-klientow": "-c_febSOoNk",
+  // 21.12.2026: dwa case'y OLX połączone w jeden; treść i wideo (Infoshare 2023) jak na quale.agency/work/olx-segmentacja
+  "olx-segmentacja-klientow": "-g8xH4NT6cA",
   "zarzadzanie-ux-case-study-start-upu-finansowego": "YdD2xazGUQw",
 };
 // Stare adresy połączonych albo przeniesionych tekstów → nowy slug (a = artykuł, c = case study).
