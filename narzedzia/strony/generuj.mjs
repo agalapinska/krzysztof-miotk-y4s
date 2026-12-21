@@ -105,14 +105,16 @@ function rich(s) {
   s = s.replace(/~~(?=\d)/g, "~");
   // „…40%.**.” – kropka w pogrubieniu i druga zaraz za nim (ślad po edycji w Dokumencie) to jedna kropka
   s = s.replace(/\.\*\*\.(?=\s|$)/g, ".**");
-  return esc(s).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>").replace(LINK, (m, t, u) => {
+  return esc(s).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>").replace(ITAL, "$1<em>$2</em>").replace(LINK, (m, t, u) => {
     const ext = /^https?:\/\//.test(u) && !u.startsWith(SITE);
     return `<a href="${u.replace(/"/g, "&quot;")}"${ext ? ' target="_blank" rel="noopener"' : ""}>${t}</a>`;
   });
 }
 // Linki w treści: [tekst](adres) – adres pełny (https://…) albo strona serwisu (artykul-….html, badania-ux.html, kontakt.html#…).
 const LINK = /\[([^\]\n]+)\]\(((?:https?:\/\/|\.\/)[^)\s]+|[a-z0-9][a-z0-9-]*\.html(?:#[\w-]+)?)\)/g;
-const plain = (s) => (s || "").replace(/\*\*/g, "").replace(LINK, "$1");
+// Kursywa: *tekst* (pojedyncza gwiazdka z obu stron, bez spacji przy gwiazdkach), np. przykładowy wiersz tabeli.
+const ITAL = /(^|[^*\p{L}\p{N}])\*(?![\s*])([^*\n]*?[^\s*])\*(?![*\p{L}\p{N}])/gu;
+const plain = (s) => (s || "").replace(/\*\*/g, "").replace(ITAL, "$1$2").replace(LINK, "$1");
 const slugOk = (s) => /^[a-z0-9]+(-[a-z0-9]+)*$/.test(s);
 
 async function load(gid) {
@@ -190,7 +192,8 @@ function build(T, tplHtml, meta) {
     h2: (t) => { const el = heading("h2"); el.innerHTML = rich(t); el.style.paddingTop = "14px"; return el; },
     li: (t) => { const el = tplLi.cloneNode(true); const x = q("liT", el); if (x) x.innerHTML = rich(t); return el; },
     h3: (t) => { const el = heading("h3"); el.innerHTML = rich(t); el.className = "km-h3"; el.style.paddingTop = "6px"; el.style.fontSize = "21px"; el.style.whiteSpace = "normal"; return el; },
-    wyr: (t) => { const el = document.createElement("div"); el.className = "km-wyr"; el.innerHTML = rich(t); return el; },
+    // „> ” w treści: wyróżnienie (fioletowa ramka); cytat „…” dostaje znacznik <blockquote>, wygląd ten sam
+    wyr: (t) => { const el = document.createElement(/^\s*[„"“]/.test(t) ? "blockquote" : "div"); el.className = "km-wyr"; el.innerHTML = rich(t); return el; },
     tab: (rows) => {
       const cells = (l) => l.trim().replace(/^\|/, "").replace(/\|$/, "").split("|").map((c) => c.trim());
       const body = rows.filter((l) => !/^\|?\s*:?-{2,}/.test(l.trim()));
@@ -256,6 +259,18 @@ function build(T, tplHtml, meta) {
     try {
       const b = readFileSync(join(ROOT, src));
       if (b.toString("ascii", 1, 4) === "PNG") return [b.readUInt32BE(16), b.readUInt32BE(20)];
+      if (b.toString("ascii", 0, 4) === "RIFF" && b.toString("ascii", 8, 12) === "WEBP") {
+        const k = b.toString("ascii", 12, 16);
+        if (k === "VP8X") return [1 + b.readUIntLE(24, 3), 1 + b.readUIntLE(27, 3)];
+        if (k === "VP8 ") return [b.readUInt16LE(26) & 0x3fff, b.readUInt16LE(28) & 0x3fff];
+        if (k === "VP8L") { const v = b.readUInt32LE(21); return [1 + (v & 0x3fff), 1 + ((v >> 14) & 0x3fff)]; }
+      }
+      if (b[0] === 0xff && b[1] === 0xd8) for (let o = 2; o + 9 < b.length;) {
+        if (b[o] !== 0xff) { o++; continue; }
+        const mk = b[o + 1], len = b.readUInt16BE(o + 2);
+        if (mk >= 0xc0 && mk <= 0xcf && ![0xc4, 0xc8, 0xcc].includes(mk)) return [b.readUInt16BE(o + 7), b.readUInt16BE(o + 5)];
+        o += 2 + len;
+      }
     } catch { console.warn(`${meta.slug}: brak pliku obrazu ${src}`); }
     return null;
   };
@@ -266,7 +281,7 @@ function build(T, tplHtml, meta) {
     if (im) {
       const file = (im[2] || im[3]).trim(), alt = (im[2] ? im[1] : im[4] || "").trim();
       const src = /^(https?:)?\/\//.test(file) || file.includes("/") ? file : `assets/tresc/${meta.slug}/${file}`;
-      toks.push({ t: "img", src, alt, size: /^(https?:)?\/\//.test(src) ? null : imgSize(src) });
+      toks.push({ t: "img", src, alt, cap: !im[2], size: /^(https?:)?\/\//.test(src) ? null : imgSize(src) });
     } else if (wy) {
       const w = { t: "wyk", title: (wy[1] || "").trim(), rows: [], src: "" };
       while (tokens[i + 1] && tokens[i + 1].t === "p" && RE_SLUPEK.test(tokens[i + 1].x.trim())) {
@@ -281,8 +296,9 @@ function build(T, tplHtml, meta) {
   const add = (parent, ...els) => { els.flat().forEach((e) => e && parent.appendChild(e)); return parent; };
   mk.fig = (tk) => {
     const f = node("figure", "km-fig");
-    f.innerHTML = `<img src="${attr(tk.src)}" alt="${attr(plain(tk.alt))}" loading="lazy"${tk.size ? ` width="${tk.size[0]}" height="${tk.size[1]}"` : ""}>` +
-      (tk.alt ? `<figcaption>${rich(tk.alt)}</figcaption>` : "");
+    // obraz węższy niż kolumna tekstu (720 px) zostaje w swojej szerokości, bez rozciągania i rozmycia
+    f.innerHTML = `<img src="${attr(tk.src)}" alt="${attr(plain(tk.alt))}" loading="lazy"${tk.size ? ` width="${tk.size[0]}" height="${tk.size[1]}"` : ""}${tk.size && tk.size[0] < 720 ? ` style="width:${tk.size[0]}px;max-width:100%"` : ""}>` +
+      (tk.alt && tk.cap ? `<figcaption>${rich(tk.alt)}</figcaption>` : "");
     return f;
   };
   mk.figs = (list) => (list.length === 1 ? mk.fig(list[0]) : add(node("section", "km-figs km-figs-" + Math.min(list.length, 3)), list.map(mk.fig)));

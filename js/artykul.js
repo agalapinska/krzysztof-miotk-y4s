@@ -54,7 +54,12 @@
   function rich(s) {
     var nb = /(^|[\s („>])([aiouwzAIOUWZ]) /g;
     s = s.replace(nb, "$1$2 ").replace(nb, "$1$2 ");
-    return esc(s).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+    return esc(s).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+      .replace(/(^|[^*\p{L}\p{N}])\*(?![\s*])([^*\n]*?[^\s*])\*(?![*\p{L}\p{N}])/gu, "$1<em>$2</em>")
+      .replace(/\[([^\]\n]+)\]\(((?:https?:\/\/)[^)\s]+|[a-z0-9][a-z0-9-]*\.html(?:#[\w-]+)?)\)/g, function (m, t, u) {
+        var ext = /^https?:\/\//.test(u) && u.indexOf("https://krzysztofmiotk.pl/") !== 0;
+        return '<a href="' + u.replace(/"/g, "&quot;") + '"' + (ext ? ' target="_blank" rel="noopener"' : "") + ">" + t + "</a>";
+      });
   }
 
   if (!/artykul(\.html|-)/.test(location.pathname)) return;
@@ -121,7 +126,14 @@
       }
     };
     mk.h3 = function (txt) { var el = tplH2.cloneNode(false); el.innerHTML = rich(txt); el.className = "km-h3"; el.style.paddingTop = "6px"; el.style.fontSize = "21px"; el.style.whiteSpace = "normal"; return el; };
-    mk.wyr = function (txt) { var el = document.createElement("div"); el.className = "km-wyr"; el.innerHTML = rich(txt); return el; };
+    mk.wyr = function (txt) { var el = document.createElement(/^\s*[„"“]/.test(txt) ? "blockquote" : "div"); el.className = "km-wyr"; el.innerHTML = rich(txt); return el; };
+    /* ![opis](plik) – plik bez ścieżki leży w assets/tresc/<slug>/ (jak w generuj.mjs) */
+    mk.img = function (alt, file) {
+      var src = /^(https?:)?\/\//.test(file) || file.indexOf("/") > -1 ? file : "assets/tresc/" + slug + "/" + file;
+      var el = document.createElement("figure"); el.className = "km-fig";
+      var im = document.createElement("img"); im.src = src; im.alt = alt.replace(/\*\*/g, ""); im.loading = "lazy";
+      el.appendChild(im); return el;
+    };
     mk.tab = function (rows) {
       function cells(l) { return l.trim().replace(/^\|/, "").replace(/\|$/, "").split("|").map(function (c) { return c.trim(); }); }
       var b = rows.filter(function (l) { return !/^\|?\s*:?-{2,}/.test(l.trim()); }).map(cells);
@@ -137,6 +149,8 @@
       if (!block) return;
       if (block.indexOf("### ") === 0 && block.indexOf("\n") === -1) { bodyC.appendChild(mk.h3(block.slice(4))); return; }
       if (block.indexOf("## ") === 0 && block.indexOf("\n") === -1) { bodyC.appendChild(mk.h2(block.slice(3))); return; }
+      var im = /^!\[([^\]]*)\]\(([^)\s]+)\)$/.exec(block);
+      if (im) { bodyC.appendChild(mk.img(im[1], im[2])); return; }
       var lines = block.split("\n");
       if (lines.every(function (l) { return /^>/.test(l.trim()); })) { bodyC.appendChild(mk.wyr(lines.map(function (l) { return l.trim().replace(/^>\s?/, ""); }).join(" "))); return; }
       if (lines.length > 1 && lines.every(function (l) { return /^\|/.test(l.trim()); })) { bodyC.appendChild(mk.tab(lines)); return; }
