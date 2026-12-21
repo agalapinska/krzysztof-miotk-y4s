@@ -33,6 +33,9 @@ function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + enc
         root = page;
       }
     }
+    /* Przyklejone menu na wszystkich podstronach: korzeń z overflow:hidden jest kontenerem przewijania i psuje
+       position:sticky paska menu (strony usług, kontakt, lista case studies). clip przycina tak samo, a sticky działa. */
+    if (window.CSS && CSS.supports && CSS.supports("overflow", "clip") && /hidden/.test(getComputedStyle(root).overflow)) root.style.overflow = "clip";
     var designW = root.offsetWidth || 1440;
     var isHome = root.getAttribute("data-pencil-name") === "Strona główna" || /^\/(index\.html)?$/.test(location.pathname);
     var padEls = null;
