@@ -132,9 +132,12 @@ function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + enc
       kmBleed(w / z);
       /* Artykuły i case studies: tekst w rzeczywistych pikselach (16 px), bez powiększania razem z oknem –
          na monitorze 1920 px litery rosły do 21 px, na 2560 px do 28 px. Menu i stopka skalują się jak dotąd. */
-      document.documentElement.style.setProperty("--km-z", z);
+      /* Powyżej 2560 px (okna 4K bez skalowania systemu) treść rośnie proporcjonalnie razem z resztą strony,
+         inaczej tekst 16 px ginie przy powiększonym menu. --km-z = wysokość menu w pikselach treści. */
+      var k = w > CAP_W ? w / CAP_W : 1;
+      document.documentElement.style.setProperty("--km-z", z / k);
       document.querySelectorAll('[data-pencil-name="Artykuł Header"], [data-pencil-name="Artykuł Body"]').forEach(function (el) {
-        el.style.zoom = 1 / z;
+        el.style.zoom = k / z;
       });
     }
     /* Strona główna, sekcja z kalendarzem: podpis „Wystarczy kliknąć w kalendarz” wchodził pod plakietkę „Miotk” – odsuwamy go niżej. */
