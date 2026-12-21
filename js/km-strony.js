@@ -1,8 +1,15 @@
 /* Generowane przez narzedzia/strony/generuj.mjs – nie edytować ręcznie. */
 window.KM_STRONY = {"a":["jak-zaplanowac-badania-ux","segmentacja-krok-po-kroku","rite-w-praktyce","badanie-sciezki-klienta-w-czasach-ai","audyt-ux-czlowiek-czy-ai","czy-badania-ux-sie-oplacaja","badania-ux-co-to-jest","cele-pytania-hipotezy-badawcze","jakie-badania-w-fazie-produktu","scenariusz-badania-ux-wzor","audyt-ux-czy-testy-z-uzytkownikami","plan-badan-ux-na-rok","jak-zbadac-lojalnosc-klientow"],"c":["gemini-badania-rite","xtb-optymalizacja-sciezek","olx-segmentacja-klientow","zarzadzanie-ux-case-study-start-upu-finansowego","archetypy-behawioralne-olx-segmentacja-klienta","marka-premium-meble-audyt-ux-i-badania"]};
 window.KM_PRZEKIEROWANIA = {};
+/* dokąd prowadzi stary slug: [typ, slug]; cel z przedrostkiem „a:”/„c:” to tekst przeniesiony do drugiej karty */
+window.kmCel = function (typ, slug) {
+  var p = (window.KM_PRZEKIEROWANIA[typ] || {})[slug];
+  if (!p) return [typ, slug];
+  return /^[ac]:/.test(p) ? [p.charAt(0), p.slice(2)] : [typ, p];
+};
 window.kmHref = function (typ, slug) {
-  slug = (window.KM_PRZEKIEROWANIA[typ] || {})[slug] || slug;
+  var c = window.kmCel(typ, slug);
+  typ = c[0]; slug = c[1];
   var s = window.KM_STRONY[typ] || [];
   if (s.indexOf(slug) > -1) return (typ === "a" ? "artykul-" : "case-study-") + slug + ".html";
   return (typ === "a" ? "artykul.html" : "case-study.html") + "?slug=" + encodeURIComponent(slug);
@@ -14,7 +21,7 @@ window.kmU = function (page, slug) { return window.kmHref(/^artykul/.test(page) 
   var slug = new URLSearchParams(location.search).get("slug");
   if (m && slug) {
     var typ = m[1] === "artykul" ? "a" : "c";
-    var cel = (window.KM_PRZEKIEROWANIA[typ] || {})[slug] || slug;
-    if ((window.KM_STRONY[typ] || []).indexOf(cel) > -1) location.replace(window.kmHref(typ, cel));
+    var cel = window.kmCel(typ, slug);
+    if ((window.KM_STRONY[cel[0]] || []).indexOf(cel[1]) > -1) location.replace(window.kmHref(cel[0], cel[1]));
   }
 })();
