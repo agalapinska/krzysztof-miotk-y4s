@@ -172,7 +172,7 @@ function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + enc
     document.querySelectorAll("div").forEach(function (chip) {
       var t = (chip.textContent || "").trim();
       if (chip.children.length !== 1 || chip.offsetHeight > 60 || chip.offsetHeight < 30) return;
-      if (!/^(Wszystkie|E-commerce|Fintech|Marketplace|Ubezpieczenia)$/.test(t)) return;
+      if (!/^(Wszystkie|E-commerce|Fintech|Marketplace|Ubezpieczenia|Sektor publiczny)$/.test(t)) return;
       chipEls[t] = chip;
       var st = chip.getAttribute("style") || "";
       var lf = chip.firstElementChild ? (chip.firstElementChild.getAttribute("style") || "") : "";
