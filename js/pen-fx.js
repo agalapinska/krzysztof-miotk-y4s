@@ -2790,6 +2790,10 @@ function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + enc
         if (!isMob) {
           var frm = box.closest('[data-pencil-name="Frame 676"]');
           if (frm) {
+            /* getBoundingClientRect zwraca piksele ekranu (po body.zoom), a padding ustawiamy w pikselach projektu –
+               bez dzielenia przez skalę na oknach szerszych niż 1440 px kalendarz uciekał w prawo (2500 px: 772 zamiast 457 px),
+               a na węższych wchodził pod zdjęcie */
+            var zc = parseFloat(document.body.style.zoom) || 1;
             var br = box.getBoundingClientRect(), right = 0;
             frm.querySelectorAll("div").forEach(function (d) {
               if (d.contains(box) || box.contains(d)) return;
@@ -2801,7 +2805,8 @@ function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + enc
               right = Math.max(right, r.right - br.left);
             });
             /* sam kalendarz (bez opisu) mieści się w ~420 px – na laptopach 1024–1366 też */
-            if (right > 40 && br.width - right > 420) {
+            right = right / zc;
+            if (right > 40 && br.width / zc - right > 420) {
               box.style.paddingLeft = Math.round(right + 24) + "px";
               /* w węższym miejscu sam kalendarz (bez opisu spotkania), żeby sekcja nie rosła o układ pionowy Calendly */
               w.setAttribute("data-url", CAL_URL + "&hide_event_type_details=1");
