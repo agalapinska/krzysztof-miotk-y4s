@@ -1,6 +1,6 @@
 /* Generowane przez narzedzia/strony/generuj.mjs – nie edytować ręcznie. */
-window.KM_STRONY = {"a":["jak-zaplanowac-badania-ux","segmentacja-krok-po-kroku","rite-w-praktyce","badanie-sciezki-klienta-w-czasach-ai","audyt-ux-czlowiek-czy-ai","czy-badania-ux-sie-oplacaja","badania-ux-co-to-jest","cele-pytania-hipotezy-badawcze","jakie-badania-w-fazie-produktu","scenariusz-badania-ux-wzor","audyt-ux-czy-testy-z-uzytkownikami","plan-badan-ux-na-rok","jak-zbadac-lojalnosc-klientow"],"c":["gemini-badania-rite","xtb-optymalizacja-sciezek","olx-segmentacja-klientow","zarzadzanie-ux-case-study-start-upu-finansowego","archetypy-behawioralne-olx-segmentacja-klienta","marka-premium-meble-audyt-ux-i-badania"]};
-window.KM_PRZEKIEROWANIA = {};
+window.KM_STRONY = {"a":["jak-zaplanowac-badania-ux","segmentacja-krok-po-kroku","rite-w-praktyce","badanie-sciezki-klienta-w-czasach-ai","audyt-ux-czlowiek-czy-ai","czy-badania-ux-sie-oplacaja","badania-ux-co-to-jest","cele-pytania-hipotezy-badawcze","jakie-badania-w-fazie-produktu","scenariusz-badania-ux-wzor","audyt-ux-czy-testy-z-uzytkownikami","plan-badan-ux-na-rok","jak-zbadac-lojalnosc-klientow","xtb-optymalizacja-sciezek"],"c":["gemini-badania-rite","olx-segmentacja-klientow","zarzadzanie-ux-case-study-start-upu-finansowego","mobywatel-testy-uzytecznosci-przed-wdrozeniem","marka-premium-meble-audyt-ux-i-badania"]};
+window.KM_PRZEKIEROWANIA = {"c":{"archetypy-behawioralne-olx-segmentacja-klienta":"olx-segmentacja-klientow","xtb-optymalizacja-sciezek":"a:xtb-optymalizacja-sciezek"}};
 /* dokąd prowadzi stary slug: [typ, slug]; cel z przedrostkiem „a:”/„c:” to tekst przeniesiony do drugiej karty */
 window.kmCel = function (typ, slug) {
   var p = (window.KM_PRZEKIEROWANIA[typ] || {})[slug];
