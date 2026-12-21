@@ -10,7 +10,10 @@ function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + enc
   var MOBILE_BP = 900, MBASE = 430;
   var isMob = document.documentElement.clientWidth < MOBILE_BP;
   (function () {
-    var root = document.body.firstElementChild;
+    /* Korzeń strony to nie zawsze pierwsze dziecko body: baner Cookiebota wstawia się przed nim i bywa szybszy
+       od tego skryptu – wtedy skala liczyła się od szerokości banera (900 px) i strona rosła ponad dwukrotnie. */
+    var root = document.querySelector("body > [data-pencil-name]") ||
+      Array.prototype.filter.call(document.body.children, function (k) { return k.tagName === "DIV" && !/^(Cybot|Cookie)/i.test(k.id || ""); })[0];
     if (!root) return;
     if (!root.getAttribute("data-pencil-name")) {
       var page = null;
