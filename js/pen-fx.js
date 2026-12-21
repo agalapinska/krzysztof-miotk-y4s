@@ -31,6 +31,7 @@ function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + enc
       }
     }
     var designW = root.offsetWidth || 1440;
+    var isHome = root.getAttribute("data-pencil-name") === "Strona główna" || /^\/(index\.html)?$/.test(location.pathname);
     var padEls = null;
     function collectPads() {
       padEls = [];
@@ -119,11 +120,13 @@ function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + enc
         el.style.paddingLeft = wide ? "140px" : "100px";
         el.style.paddingRight = wide ? "140px" : "100px";
       });
-      /* Powyżej szerokości projektu (1440 px) strona nie rośnie już razem z oknem: na 1920 px wszystko było
-         o 1/3 większe, na 2560 px prawie dwa razy i wyglądało jak ściana tekstu. Teraz układ zostaje w kolumnie
-         1440 px na środku, powiększany tylko lekko (1920 → ×1,08, 2560 → ×1,19, najwyżej ×1,3),
-         a tła sekcji dociąga do krawędzi okna kmBleed(). */
-      var z = w <= designW ? w / designW : Math.min(1 + (w / designW - 1) * 0.25, 1.3);
+      /* Podstrony: powyżej szerokości projektu (1440 px) nie rosną już razem z oknem – na 1920 px wszystko było
+         o 1/3 większe, na 2560 px prawie dwa razy i wyglądało jak ściana tekstu. Układ zostaje w kolumnie 1440 px
+         na środku, powiększany tylko lekko (1920 → ×1,08, 2560 → ×1,19); powyżej 2560 px rośnie już proporcjonalnie,
+         żeby na 4K wyglądał tak samo jak na 2560. Tła sekcji dociąga do krawędzi okna kmBleed().
+         Strona główna zostaje po staremu (pełna skala z oknem) – decyzja Krzysztofa 21.12.2026. */
+      var CAP_W = 2560, capZ = 1 + (CAP_W / designW - 1) * 0.25;
+      var z = (isHome || w <= designW) ? w / designW : (w <= CAP_W ? 1 + (w / designW - 1) * 0.25 : capZ * w / CAP_W);
       root.style.marginLeft = root.style.marginRight = "auto";
       document.body.style.zoom = z;
       kmBleed(w / z);
@@ -133,6 +136,11 @@ function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + enc
       document.querySelectorAll('[data-pencil-name="Artykuł Header"], [data-pencil-name="Artykuł Body"]').forEach(function (el) {
         el.style.zoom = 1 / z;
       });
+    }
+    /* Strona główna, sekcja z kalendarzem: podpis „Wystarczy kliknąć w kalendarz” wchodził pod plakietkę „Miotk” – odsuwamy go niżej. */
+    if (!isMob) {
+      var calTip = document.querySelector('[data-pencil-name="Wystarczy kliknąć w kalendarz"]');
+      if (calTip) calTip.style.marginTop = "28px";
     }
     if (isMob) { kmMobilize(); document.body.classList.add("km-mob"); kmMobilizeWrap(); kmMobileNav(); }
     fit();
