@@ -567,3 +567,19 @@ body.km-mob .km-wykres{padding:16px}
 /* Szablony artykułu i case study: overflow:hidden z eksportu wyłączał przyklejanie (menu u góry i boczny spis treści).
    clip tak samo przycina, ale nie tworzy kontenera przewijania. */
 [data-pencil-name^="Podstrona — Artykuł"],[data-pencil-name^="Podstrona — Case study ("]{overflow:clip!important}
+
+/* Mobile, strony usług: paski z nazwami marek między punktami sekcji „Dlaczego warto…" */
+.km-brand-strip {
+  width: 100%; flex: 0 0 auto; overflow: hidden; box-sizing: border-box; padding: 14px 0;
+  border-top: 1px solid #E6E6EF; border-bottom: 1px solid #E6E6EF;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 28px, #000 calc(100% - 28px), transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 28px, #000 calc(100% - 28px), transparent 100%);
+}
+.km-brand-track { display: flex; flex-wrap: nowrap !important; align-items: center; gap: 32px; width: max-content !important; max-width: none !important; will-change: transform; }
+.km-brand-track.is-run { animation: km-brand-run 20s linear infinite; }
+.km-brand-row { display: flex; flex-wrap: nowrap !important; align-items: center; gap: 32px; flex: 0 0 auto; width: max-content !important; max-width: none !important; }
+.km-brand-row span {
+  flex: 0 0 auto; white-space: nowrap; color: #83839B;
+  font-family: Inter, system-ui, sans-serif; font-size: 17px; font-weight: 400; line-height: 22px;
+}
+@keyframes km-brand-run { from { transform: translateX(0); } to { transform: translateX(var(--km-brand-shift, -50%)); } }

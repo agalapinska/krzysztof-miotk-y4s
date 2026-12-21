@@ -1058,21 +1058,48 @@ function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + enc
 
   /* --- 1b. Typografia: bękarty — jednoliterowe spójniki łamane twardą spacją --- */
   function kmNbsp(t) {
-    var re = /(^|[\s\u00A0(\u201E>])([aiouwzAIOUWZ]) /g;
+    /* po literze może stać spacja albo złamanie wiersza z wcięciem ze źródła HTML („się o\n   50-100 osób") */
+    var re = /(^|[\s\u00A0(\u201E>])([aiouwzAIOUWZ])[ \t\r\n]+(?=\S)/g;
     return t.replace(re, "$1$2\u00A0").replace(re, "$1$2\u00A0");
   }
-  (function () {
-    var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null);
+  function kmNbspIn(rootEl) {
+    if (!rootEl) return;
     var nodes = [];
-    while (walker.nextNode()) nodes.push(walker.currentNode);
+    if (rootEl.nodeType === 3) nodes.push(rootEl);
+    else if (rootEl.nodeType === 1) {
+      var walker = document.createTreeWalker(rootEl, NodeFilter.SHOW_TEXT, null);
+      while (walker.nextNode()) nodes.push(walker.currentNode);
+    }
     nodes.forEach(function (n) {
       var t = n.nodeValue;
-      if (!t || t.length < 4) return;
+      if (!t || t.length < 3) return;
       var p = n.parentElement;
-      if (p && /^(SCRIPT|STYLE|INPUT|TEXTAREA)$/.test(p.tagName)) return;
+      if (!p || /^(SCRIPT|STYLE|INPUT|TEXTAREA|PRE|CODE)$/.test(p.tagName)) return;
       var r = kmNbsp(t);
+      /* litera na końcu węzła, a dalej element w tej samej linii („badania w <b>banku</b>") */
+      if (n.nextSibling && n.nextSibling.nodeType === 1) r = r.replace(/(^|[\s\u00A0(\u201E>])([aiouwzAIOUWZ])[ \t\r\n]+$/, "$1$2\u00A0");
       if (r !== t) n.nodeValue = r;
     });
+  }
+  window.kmNbspIn = kmNbspIn;
+  (function () {
+    kmNbspIn(document.body);
+    /* treści dokładane później (artykuły i case studies z CMS, karuzele, FAQ) */
+    if (!window.MutationObserver) return;
+    var queue = [], timer = 0;
+    new MutationObserver(function (muts) {
+      muts.forEach(function (m) {
+        Array.prototype.forEach.call(m.addedNodes, function (n) {
+          if (n.nodeType === 1 || n.nodeType === 3) queue.push(n);
+        });
+      });
+      if (!queue.length || timer) return;
+      timer = setTimeout(function () {
+        timer = 0;
+        var q = queue; queue = [];
+        q.forEach(function (n) { if (n.isConnected) kmNbspIn(n); });
+      }, 120);
+    }).observe(document.body, { childList: true, subtree: true });
   })();
 
   /* --- 1c. Hero: logosy klientów — pozioma taśma (prawo→lewo, hover pauza) --- */
@@ -1126,6 +1153,65 @@ function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + enc
     requestAnimationFrame(frame);
     vp.addEventListener("mouseenter", function () { hovered = true; });
     vp.addEventListener("mouseleave", function () { hovered = false; });
+  })();
+
+  /* --- 1c2. Mobile, strony usług: sekcja „Dlaczego warto…" — punkty rozdzielone paskami z nazwami marek.
+         Każdy pasek to inna branża, żeby nie przewijały się wciąż te same nazwy. --- */
+  (function () {
+    if (!isMob) return;
+    var GROUPS = [
+      ["PayU", "BLIK", "mBank", "ING", "Santander BP", "Alior Bank"],
+      ["OLX", "OtoMoto", "ERLI", "Reserved", "G2A", "OtoDom", "GOG", "Tantis", "Tubądzin"],
+      ["UNIQA", "Compensa", "Ergo Hestia"]
+    ];
+    var head = null;
+    document.querySelectorAll("h2").forEach(function (el) {
+      if (!head && /^Dlaczego warto /.test((el.textContent || "").replace(/\s+/g, " ").trim())) head = el;
+    });
+    if (!head || !head.parentElement) return;
+    var list = head.parentElement.querySelector('[data-pencil-name="Frame 712"]');
+    if (!list) return;
+    var items = Array.prototype.filter.call(list.children, function (c) { return c.children.length >= 2; });
+    var GAP = 32, SPEED = 26;
+    function build(names, before) {
+      var strip = document.createElement("div");
+      /* km-logos-vp: kmMobilizeWrap pomija wnętrze taśm i nie zawija nazw do kolejnych linii */
+      strip.className = "km-brand-strip km-logos-vp";
+      strip.setAttribute("aria-hidden", "true");
+      var track = document.createElement("div");
+      track.className = "km-brand-track";
+      var row = document.createElement("div");
+      row.className = "km-brand-row";
+      names.forEach(function (name) {
+        var s = document.createElement("span");
+        s.textContent = name;
+        row.appendChild(s);
+      });
+      track.appendChild(row);
+      strip.appendChild(track);
+      list.insertBefore(strip, before);
+      var clone = null;
+      if (!reduced) { clone = row.cloneNode(true); track.appendChild(clone); }
+      function measure() {
+        var n = row.children.length, gap = GAP, vpW = strip.clientWidth;
+        row.style.gap = GAP + "px";
+        var rowW = row.offsetWidth;
+        /* krótka lista (3 ubezpieczycieli): odstępy rosną tak, by jedna nazwa nie była widoczna dwa razy naraz */
+        if (vpW && rowW + GAP < vpW) gap = Math.ceil((vpW - (rowW - GAP * (n - 1))) / n);
+        row.style.gap = gap + "px";
+        track.style.gap = gap + "px";
+        if (!clone) return;
+        clone.style.gap = gap + "px";
+        rowW = row.offsetWidth;
+        track.style.setProperty("--km-brand-shift", "-" + (rowW + gap) + "px");
+        track.style.animationDuration = ((rowW + gap) / SPEED).toFixed(1) + "s";
+        track.classList.add("is-run");
+      }
+      measure();
+      /* po dociągnięciu fontu Inter szerokości nazw się zmieniają — bez przeliczenia pętla by przeskakiwała */
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+    }
+    for (var i = 0; i < items.length - 1 && i < GROUPS.length; i++) build(GROUPS[i], items[i + 1]);
   })();
 
   /* --- 1d. Statystyki: liczby kalkulują się przy wejściu w widok --- */
@@ -2197,7 +2283,21 @@ function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + enc
     tip.textContent = "Wystarczy kliknąć w kalendarz 🙂";
     document.body.appendChild(tip);
     function zoom() { return parseFloat(document.body.style.zoom) || 1; }
+    /* dymek nie może nachodzić na widżet: znika, gdy kursor jest nad kalendarzem albo tak blisko,
+       że napis (wyśrodkowany nad kursorem) wszedłby na jego obszar */
+    function overCal(e) {
+      var ws = sec.querySelectorAll(".calendly-inline-widget");
+      if (!ws.length) return false;
+      var tr = tip.getBoundingClientRect();
+      var hw = tr.width / 2 + 8, th = tr.height + 34 * zoom() + 8;
+      for (var i = 0; i < ws.length; i++) {
+        var r = ws[i].getBoundingClientRect();
+        if (e.clientX > r.left - hw && e.clientX < r.right + hw && e.clientY > r.top - 8 && e.clientY < r.bottom + th) return true;
+      }
+      return false;
+    }
     sec.addEventListener("mousemove", function (e) {
+      if (overCal(e)) { tip.classList.remove("is-on"); return; }
       var z = zoom();
       tip.style.left = (e.clientX / z) + "px";
       tip.style.top = (e.clientY / z - 34) + "px";
