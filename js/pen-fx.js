@@ -930,7 +930,7 @@ function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + enc
 
   function kmMobilizeWrap() {
     document.querySelectorAll("body div, body h1, body h2").forEach(function (el) {
-      if (el.closest && el.closest(".km-logos-vp")) return;
+      if (el.closest && el.closest(".km-logos-vp, .km-op-scroll")) return;
       if (el.classList && el.classList.contains("km-svc-fix")) return;
       if (kmCanvases.some(function (c) { return c === el || c.contains(el); })) return;
       if (el.scrollWidth <= el.clientWidth + 4) return;
@@ -1917,9 +1917,10 @@ function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + enc
     });
   })();
 
-  /* --- 4f. Opinie: pozioma taśma (prawo→lewo, hover pauza) --- */
+  /* --- 4f. Opinie: pozioma taśma (prawo→lewo, hover pauza);
+         na mobile karuzela palcem: karta prawie na całą szerokość,
+         wyrównana do nagłówka, z prawej wystaje brzeg następnej --- */
   (function () {
-    if (reduced) return;
     var head = null;
     document.querySelectorAll("div, h1, h2").forEach(function (el) {
       if (!head && el.children.length === 0 && (el.textContent || "").trim() === "Co mówią klienci") head = el;
@@ -1930,6 +1931,48 @@ function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + enc
     if (!f663) return;
     var cards = Array.prototype.slice.call(f663.children);
     if (!cards.length) return;
+    if (isMob) {
+      var padR = parseFloat(getComputedStyle(scope).paddingRight) || 0;
+      var padL = parseFloat(getComputedStyle(scope).paddingLeft) || 0;
+      var MW = f663.parentNode.offsetWidth || (scope.offsetWidth - padL - padR);
+      var PEEK = 44, MGAP = 20;
+      var MCW = Math.round(MW - PEEK);
+      var sc = document.createElement("div");
+      sc.className = "km-op-scroll";
+      /* przewijanie do prawej krawędzi ekranu, żeby następna karta wychodziła spod brzegu */
+      sc.style.cssText = "display:flex;gap:" + MGAP + "px;align-items:stretch;overflow-x:auto;overflow-y:hidden;" +
+        "scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;overscroll-behavior-x:contain;" +
+        "box-sizing:border-box;width:" + (MW + padR) + "px;max-width:none;margin-right:-" + padR + "px;padding-right:" + padR + "px;";
+      f663.parentNode.insertBefore(sc, f663);
+      cards.forEach(function (c) {
+        c.style.flex = "0 0 " + MCW + "px";
+        c.style.width = MCW + "px";
+        c.style.height = "auto";
+        c.style.scrollSnapAlign = "start";
+        var col = c.firstElementChild;
+        if (col) col.style.height = "100%";
+        var q = col && col.firstElementChild;
+        if (q) { q.style.fontSize = "18px"; q.style.lineHeight = "28px"; }
+        /* autorzy w jednej linii na dole kart */
+        var author = c.querySelector('[data-pencil-name="Frame 722"]');
+        if (author) author.style.marginTop = "auto";
+        sc.appendChild(c);
+      });
+      /* odstęp za ostatnią kartą, żeby dała się dociągnąć do lewej */
+      var tail = document.createElement("div");
+      tail.style.cssText = "flex:0 0 1px;";
+      sc.appendChild(tail);
+      f663.remove();
+      var st = document.getElementById("km-op-scroll-css");
+      if (!st) {
+        st = document.createElement("style");
+        st.id = "km-op-scroll-css";
+        st.textContent = ".km-op-scroll::-webkit-scrollbar{display:none}";
+        document.head.appendChild(st);
+      }
+      return;
+    }
+    if (reduced) return;
     var W = f663.offsetWidth;
     var vp = document.createElement("div");
     vp.className = "km-logos-vp";
