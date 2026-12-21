@@ -40,6 +40,75 @@ function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + enc
         if (cs.paddingLeft === "100px" && cs.paddingRight === "100px") padEls.push(el);
       });
     }
+    /* Tła sekcji na boki, do krawędzi okna: po obu stronach kolumny 1440 px kładzie lustrzane odbicie tła
+       każdej sekcji na pełną szerokość (lustro = brak szwu przy gradientach i teksturach) oraz przedłużenie paska menu. */
+    var bleedBox = null, bleedW = 0, bleedT = 0;
+    function bleedTop(el) {
+      var y = 0;
+      while (el && el !== root && el !== document.body) { y += el.offsetTop; el = el.offsetParent; }
+      return y;
+    }
+    function kmBleed(bodyW) {
+      bleedW = bodyW;
+      var G = (bodyW - designW) / 2;
+      if (G < 1) { if (bleedBox) bleedBox.style.display = "none"; return; }
+      if (!bleedBox) {
+        bleedBox = document.createElement("div");
+        bleedBox.setAttribute("aria-hidden", "true");
+        bleedBox.style.cssText = "position:absolute;left:0;top:0;width:100%;overflow:hidden;overflow:clip;z-index:-1;pointer-events:none";
+        document.body.appendChild(bleedBox);
+        if (window.ResizeObserver) {
+          new ResizeObserver(function () {
+            clearTimeout(bleedT);
+            bleedT = setTimeout(function () { kmBleed(bleedW); }, 60);
+          }).observe(root);
+        }
+      }
+      bleedBox.style.display = "";
+      var html = "", src = [], rootH = root.offsetHeight;
+      var nav = root.querySelector(".km-nav-wrap");
+      if (nav && nav.offsetHeight) {
+        var sticks = getComputedStyle(nav).position === "sticky" && !/hidden|auto|scroll/.test(getComputedStyle(root).overflow);
+        html += '<div class="km-nav-wrap" style="position:' + (sticks ? "sticky" : "absolute") + ";left:0;top:" + (sticks ? 0 : bleedTop(nav)) +
+          "px;width:100%;z-index:1;height:" + nav.offsetHeight + 'px"></div>';
+      }
+      var skip = '[data-pencil-name="Artykuł Header"], [data-pencil-name="Artykuł Body"], .km-nav-wrap';
+      root.querySelectorAll("div, section, footer, main, header").forEach(function (el) {
+        if (el.offsetWidth < designW - 2 || !el.offsetHeight || el.closest(skip)) return;
+        var cs = getComputedStyle(el);
+        var img = cs.backgroundImage, col = cs.backgroundColor;
+        var m = /rgba?\(([^)]+)\)/.exec(col), p = m ? m[1].split(/[,\s\/]+/).map(parseFloat) : null;
+        var plain = !p || (p.length > 3 && p[3] === 0) || (p[0] > 250 && p[1] > 250 && p[2] > 250 && !(p.length > 3 && p[3] < 1));
+        if (img === "none" && plain) return;
+        var top = bleedTop(el), h = (cs.boxSizing === "border-box" && parseFloat(cs.height)) || el.offsetHeight; /* nie z getBoundingClientRect: animacja wejścia skaluje sekcję */
+        if (top + h >= rootH - 1) h += 2; /* ostatni pas: bez białej kreski nad mapą linków */
+        /* animowane tła (dryf gradientu, poświaty w stopce) – te same klasy, żeby boki żyły razem ze środkiem */
+        var anim = (el.className || "").split(/\s+/).filter(function (c) { return c === "km-drift" || c === "km-glows"; }).join(" ");
+        var css = "position:absolute;top:" + top + "px;width:" + el.offsetWidth + "px;height:" + h + "px;transform:scaleX(-1);overflow:hidden;" +
+          "background-color:" + col + ";background-image:" + img.replace(/"/g, "'") + ";background-size:" + cs.backgroundSize +
+          ";background-repeat:" + cs.backgroundRepeat + ";" + (anim ? "" : "background-position:" + cs.backgroundPosition + ";");
+        var tag = '<div data-i="' + src.length + '"' + (anim ? ' class="' + anim + '"' : "") + ' style="' + css;
+        html += tag + "left:" + (G - el.offsetWidth) + 'px"></div>' + tag + "left:" + (G + designW) + 'px"></div>';
+        /* trzecia kopia pod samą kolumną (niewidoczna): dzięki niej szkło menu po bokach rozmywa to samo tło co na środku */
+        html += tag.replace("transform:scaleX(-1);", "") + "left:" + G + 'px"></div>';
+        src.push(el);
+      });
+      bleedBox.style.height = (rootH + 2) + "px";
+      if (bleedBox.__h === html) return;
+      bleedBox.innerHTML = html; bleedBox.__h = html;
+      /* zgranie animacji kopii z oryginałem (ten sam moment startu), inaczej na krawędzi kolumny widać szew */
+      try {
+        bleedBox.querySelectorAll(".km-drift, .km-glows").forEach(function (c) {
+          var from = src[+c.getAttribute("data-i")].getAnimations({ subtree: true });
+          c.getAnimations({ subtree: true }).forEach(function (a) {
+            from.forEach(function (o) {
+              if (o.effect.target === src[+c.getAttribute("data-i")] && o.animationName === a.animationName &&
+                  o.effect.pseudoElement === a.effect.pseudoElement && o.startTime != null) a.startTime = o.startTime;
+            });
+          });
+        });
+      } catch (e) {}
+    }
     function fit() {
       var w = document.documentElement.clientWidth;
       if ((w < MOBILE_BP) !== isMob) { location.reload(); return; }
@@ -50,8 +119,14 @@ function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + enc
         el.style.paddingLeft = wide ? "140px" : "100px";
         el.style.paddingRight = wide ? "140px" : "100px";
       });
-      var z = w / designW;
+      /* Powyżej szerokości projektu (1440 px) strona nie rośnie już razem z oknem: na 1920 px wszystko było
+         o 1/3 większe, na 2560 px prawie dwa razy i wyglądało jak ściana tekstu. Teraz układ zostaje w kolumnie
+         1440 px na środku, powiększany tylko lekko (1920 → ×1,08, 2560 → ×1,19, najwyżej ×1,3),
+         a tła sekcji dociąga do krawędzi okna kmBleed(). */
+      var z = w <= designW ? w / designW : Math.min(1 + (w / designW - 1) * 0.25, 1.3);
+      root.style.marginLeft = root.style.marginRight = "auto";
       document.body.style.zoom = z;
+      kmBleed(w / z);
       /* Artykuły i case studies: tekst w rzeczywistych pikselach (16 px), bez powiększania razem z oknem –
          na monitorze 1920 px litery rosły do 21 px, na 2560 px do 28 px. Menu i stopka skalują się jak dotąd. */
       document.documentElement.style.setProperty("--km-z", z);
