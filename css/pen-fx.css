@@ -451,3 +451,119 @@ body.km-mob [data-pencil-name="Wiersz cennika"] > div:last-child { font-size: 20
 .km-mapa{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;max-width:none;margin:0;padding:14px 24px 22px;font-family:Inter,system-ui,sans-serif;font-size:13px;line-height:20px;background:#1D0055}
 .km-mapa a{color:#C9B8FF;text-decoration:none}
 .km-mapa a:hover,.km-mapa a:focus-visible{color:#FFFFFF;text-decoration:underline}
+/* === Case study: forma wizualna (narzedzia/strony/generuj.mjs) ===
+   Liczby jako kafle, proces jako oś kroków, ograniczenia i efekty jako karty, cytaty, wykresy, obrazy, boczny spis treści.
+   Elementy to ul/ol/section/figure (nie div), żeby tryb mobilny w pen-fx.js ich nie przestawiał. */
+[data-pencil-name="Artykuł Body"].km-cs{position:relative}
+[data-pencil-name="Artykuł Body"].km-cs>*{box-sizing:border-box;width:100%}
+.km-cs ul,.km-cs ol{list-style:none;margin:0;padding:0}
+.km-cs p,.km-cs h3,.km-cs h4,.km-cs figure,.km-cs blockquote,.km-cs dl,.km-cs dd{margin:0}
+.km-cs h2[id],.km-cs li[id]{scroll-margin-top:calc(108px*var(--km-z,1) + 20px)}
+.km-cs-ul,.km-cs-check,.km-cs-liczby,.km-cs-ogr,.km-cs-efekty,.km-cs-proces,.km-cs-pasek,.km-cs-cytat,.km-cs-lekcja,.km-cs-rek,.km-wykres,.km-fig,.km-figs,.km-cs-bok{font-family:Inter,system-ui,sans-serif;color:#23253A;font-size:16px;line-height:26px}
+.km-cs-ul,.km-cs-check{display:flex;flex-direction:column;gap:8px}
+.km-cs-ul li,.km-cs-check li{position:relative;padding-left:22px}
+.km-cs-ul li::before{content:"";position:absolute;left:2px;top:10px;width:6px;height:6px;border-radius:50%;background:#5205E7}
+.km-cs-check li{padding-left:30px}
+.km-cs-check li::before{content:"";position:absolute;left:0;top:4px;width:18px;height:18px;background:#5205E7 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M4.5 9.3l3 3 6-6.3' fill='none' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E") center/18px no-repeat}
+/* liczby */
+.km-cs-liczby{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.km-cs-liczby li{grid-column:span 2}
+.km-cs-liczby li:first-child:nth-last-child(5),.km-cs-liczby li:first-child:nth-last-child(5)+li,.km-cs-liczby li:first-child:nth-last-child(2),.km-cs-liczby li:first-child:nth-last-child(2)+li,.km-cs-liczby li:first-child:nth-last-child(4),.km-cs-liczby li:first-child:nth-last-child(4)~li{grid-column:span 3}
+.km-cs-liczby li:only-child{grid-column:1/-1}
+.km-cs-liczby li{display:flex;flex-direction:column;gap:6px;padding:16px 18px 18px;background:#F6F4FD;border-top:3px solid #5205E7}
+.km-cs-liczby strong{font-family:Nexa,system-ui,sans-serif;font-weight:700;font-size:38px;line-height:42px;color:#15172C;letter-spacing:-.5px}
+.km-cs-liczby span{font-size:14px;line-height:21px;color:#3A3D52}
+.km-cs-liczby .km-cs-liczby-t span{font-size:16px;line-height:23px;font-weight:600;color:#15172C}
+/* ograniczenia */
+.km-cs-ogr{display:grid;grid-template-columns:1fr 1fr;gap:12px;counter-reset:ogr}
+.km-cs-ogr li{counter-increment:ogr;display:flex;flex-direction:column;gap:4px;padding:16px 18px 18px;border:1px solid #E3E1EC}
+.km-cs-ogr li::before{content:counter(ogr,decimal-leading-zero);font-family:"Geist Mono",ui-monospace,monospace;font-size:12px;line-height:18px;letter-spacing:1px;color:#5205E7}
+.km-cs-ogr strong{font-size:16px;line-height:23px;font-weight:600;color:#15172C}
+.km-cs-ogr span{font-size:15px;line-height:24px;color:#3A3D52}
+.km-cs-ogr li:last-child:nth-child(odd){grid-column:1/-1}
+/* proces: pasek kroków + oś */
+.km-cs-nr{flex:0 0 32px;display:flex;align-items:center;justify-content:center;width:32px;height:32px;background:#15172C;color:#fff;font-family:"Geist Mono",ui-monospace,monospace;font-size:13px;line-height:1}
+.km-cs .km-cs-pasek{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;padding:18px 8px 16px 20px;background:#F6F4FD}
+.km-cs-pasek li{position:relative}
+.km-cs-pasek li::before{content:"";position:absolute;left:32px;right:0;top:15px;height:2px;background:#C9C3F5}
+.km-cs-pasek li:last-child::before{display:none}
+.km-cs-pasek a{display:flex;flex-direction:column;gap:10px;padding-right:14px;text-decoration:none;color:#15172C}
+.km-cs-pasek-t{font-size:13px;line-height:18px;font-weight:500}
+.km-cs-pasek a:hover .km-cs-nr,.km-cs-pasek a:focus-visible .km-cs-nr{background:#5205E7}
+.km-cs-pasek a:hover .km-cs-pasek-t{text-decoration:underline}
+.km-cs-proces li{position:relative;display:flex;gap:18px;padding-bottom:24px}
+.km-cs-proces li::before{content:"";position:absolute;left:15px;top:32px;bottom:0;width:2px;background:#C9C3F5}
+.km-cs-proces li:last-child{padding-bottom:0}
+.km-cs-proces li:last-child::before{display:none}
+.km-cs-proces section{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:10px}
+.km-cs-proces h3{font-family:Nexa,system-ui,sans-serif;font-weight:400;font-size:19px;line-height:26px;color:#15172C;padding-top:3px}
+.km-cs h4{font-size:16px;line-height:24px;font-weight:600;color:#15172C}
+/* cytaty */
+.km-cs-cytat{padding:2px 0 2px 22px;border-left:3px solid #A399FD}
+.km-cs-cytat p{font-size:18px;line-height:28px;font-weight:500;color:#15172C}
+.km-cs-cytat p::before{content:"„"}
+.km-cs-cytat p::after{content:"”"}
+.km-cs-cytat footer{margin-top:6px;font-family:"Geist Mono",ui-monospace,monospace;font-size:12px;line-height:18px;letter-spacing:1px;text-transform:uppercase;color:#6B6F82}
+/* efekty */
+.km-cs-efekty{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.km-cs-efekty li{display:flex;flex-direction:column;gap:8px;padding:18px 20px 20px;background:#F3EEFF;border-left:3px solid #5205E7}
+.km-cs-efekty li:last-child:nth-child(odd){grid-column:1/-1}
+.km-cs-efekty h3{font-size:17px;line-height:24px;font-weight:600;color:#15172C}
+.km-cs-efekty p,.km-cs-efekty .km-cs-ul{font-size:15px;line-height:24px;color:#3A3D52}
+/* lekcja i rekomendacja klienta */
+.km-cs-lekcja,.km-cs-rek{display:flex;flex-direction:column;gap:10px;margin-top:14px;padding:24px 28px 26px}
+.km-cs-lekcja{background:#15172C;color:#E4E2F0}
+.km-cs-lekcja h2,.km-cs-rek h2{margin:0;font-family:Nexa,system-ui,sans-serif;font-weight:400;font-size:22px;line-height:29px}
+.km-cs-lekcja h2{color:#fff}
+.km-cs-rek{background:#F3EEFF}
+.km-cs-rek h2{font-family:"Geist Mono",ui-monospace,monospace;font-size:12px;line-height:18px;letter-spacing:1px;text-transform:uppercase;color:#5205E7}
+.km-cs-rek .km-cs-cytat{padding-left:0;border-left:0}
+.km-cs-rek .km-cs-cytat footer{font-family:Inter,system-ui,sans-serif;font-size:14px;line-height:21px;letter-spacing:0;text-transform:none;color:#3A3D52;margin-top:10px}
+/* wykres słupkowy i obrazy (działają też w artykułach) */
+.km-wykres,.km-fig,.km-figs{box-sizing:border-box;width:100%;max-width:100%;margin:6px 0;font-family:Inter,system-ui,sans-serif}
+.km-wykres{padding:20px 22px;border:1px solid #E3E1EC}
+.km-wykres figcaption{margin-bottom:14px;font-size:15px;line-height:22px;font-weight:600;color:#15172C}
+.km-wykres ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.km-wykres li{display:grid;grid-template-columns:1fr 64px;align-items:center;gap:4px 12px}
+.km-wykres-l{grid-column:1/-1;font-size:14px;line-height:20px;color:#3A3D52}
+.km-wykres-b{display:block;height:14px;background:#ECEAF7}
+.km-wykres-b i{display:block;height:100%;background:#5205E7}
+.km-wykres-v{font-family:Nexa,system-ui,sans-serif;font-weight:700;font-size:18px;line-height:20px;color:#15172C;text-align:right;white-space:nowrap}
+.km-wykres .km-wykres-zr{margin:14px 0 0;font-size:12px;line-height:18px;color:#6B6F82}
+.km-fig img{display:block;width:100%;height:auto;border:1px solid #E3E1EC;box-sizing:border-box}
+.km-fig figcaption{margin-top:8px;font-size:13px;line-height:19px;color:#6B6F82}
+.km-figs{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
+.km-figs .km-fig{margin:0}
+.km-figs-3{grid-template-columns:repeat(3,1fr)}
+/* karta projektu i spis treści: domyślnie wąski pasek pod wstępem */
+.km-cs-karta{gap:2px 32px;padding:14px 0;border-top:1px solid #E3E1EC;border-bottom:1px solid #E3E1EC;justify-content:start}
+.km-cs-karta dt{font-family:"Geist Mono",ui-monospace,monospace;font-size:11px;line-height:16px;letter-spacing:1px;text-transform:uppercase;color:#6B6F82}
+.km-cs-karta dd{font-size:15px;line-height:22px;font-weight:600;color:#15172C}
+.km-cs-karta{display:grid;grid-auto-flow:column;grid-auto-columns:max-content;grid-template-rows:auto auto}
+.km-cs-toc{display:none}
+@media (min-width:1180px){
+  body:not(.km-mob) [data-pencil-name="Artykuł Header"].km-cs,body:not(.km-mob) [data-pencil-name="Artykuł Body"].km-cs{padding-left:calc((100% - 1040px) / 2)!important;padding-right:calc((100% - 1040px) / 2 + 320px)!important}
+  body:not(.km-mob) [data-pencil-name="Artykuł Body"].km-cs>.km-cs-bok{position:absolute;top:16px;bottom:56px;right:calc((100% - 1040px) / 2);width:260px}
+  body:not(.km-mob) .km-cs-bok-in{position:sticky;top:calc(108px*var(--km-z,1) + 24px);display:flex;flex-direction:column;gap:22px}
+  body:not(.km-mob) .km-cs-karta{display:block;padding:18px 20px 6px;border:1px solid #E3E1EC}
+  body:not(.km-mob) .km-cs-karta dd{margin-bottom:12px}
+  body:not(.km-mob) .km-cs-toc{display:block}
+  .km-cs-toc p{margin:0 0 8px;font-family:"Geist Mono",ui-monospace,monospace;font-size:11px;line-height:16px;letter-spacing:1px;text-transform:uppercase;color:#6B6F82}
+  .km-cs-toc a{display:block;padding:6px 0 6px 14px;border-left:2px solid #E3E1EC;font-size:14px;line-height:20px;color:#3A3D52;text-decoration:none}
+  .km-cs-toc a:hover{color:#5205E7}
+  .km-cs-toc a.is-on{border-left-color:#5205E7;color:#15172C;font-weight:600}
+}
+/* telefon (tryb km-mob z pen-fx.js) */
+body.km-mob .km-cs-liczby{grid-template-columns:1fr 1fr}
+body.km-mob .km-cs-liczby li{grid-column:auto!important}
+body.km-mob .km-cs-liczby li:last-child:nth-child(odd){grid-column:1/-1!important}
+body.km-mob .km-cs-ogr,body.km-mob .km-cs-efekty,body.km-mob .km-figs{grid-template-columns:1fr}
+body.km-mob .km-cs-pasek{display:none}
+body.km-mob .km-cs-liczby strong{font-size:32px;line-height:36px}
+body.km-mob .km-cs-proces li{gap:14px}
+body.km-mob .km-cs-lekcja,body.km-mob .km-cs-rek{padding:20px 20px 22px}
+body.km-mob .km-cs-cytat p{font-size:17px;line-height:27px}
+body.km-mob .km-wykres{padding:16px}
+/* Szablony artykułu i case study: overflow:hidden z eksportu wyłączał przyklejanie (menu u góry i boczny spis treści).
+   clip tak samo przycina, ale nie tworzy kontenera przewijania. */
+[data-pencil-name^="Podstrona — Artykuł"],[data-pencil-name^="Podstrona — Case study ("]{overflow:clip!important}

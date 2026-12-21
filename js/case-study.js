@@ -64,6 +64,22 @@
   var slug = STATIC || new URLSearchParams(location.search).get("slug") || "";
   if (!slug) { location.replace("case-studies.html"); return; }
 
+  /* Boczny spis treści: zaznacza sekcję, którą właśnie widać */
+  (function () {
+    var links = Array.prototype.slice.call(document.querySelectorAll(".km-cs-toc a"));
+    if (!links.length) return;
+    var heads = links.map(function (a) { return document.getElementById(a.getAttribute("href").slice(1)); });
+    var tick = 0;
+    function mark() {
+      tick = 0;
+      var on = 0, line = window.innerHeight * 0.3;
+      heads.forEach(function (h, i) { if (h && h.getBoundingClientRect().top < line) on = i; });
+      links.forEach(function (a, i) { a.classList.toggle("is-on", i === on); });
+    }
+    window.addEventListener("scroll", function () { if (!tick) tick = requestAnimationFrame(mark); }, { passive: true });
+    mark();
+  })();
+
   fetch(SHEET + "&gid=" + GID_META).then(function (r) { return r.text(); }).then(function (text) {
     var all = toObjects(parseCSV(text)).filter(function (a) { return a.tytul && a.slug; });
     var meta = all.filter(function (a) { return a.slug === slug; })[0];

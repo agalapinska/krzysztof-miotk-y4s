@@ -50,7 +50,14 @@ function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + enc
         el.style.paddingLeft = wide ? "140px" : "100px";
         el.style.paddingRight = wide ? "140px" : "100px";
       });
-      document.body.style.zoom = w / designW;
+      var z = w / designW;
+      document.body.style.zoom = z;
+      /* Artykuły i case studies: tekst w rzeczywistych pikselach (16 px), bez powiększania razem z oknem –
+         na monitorze 1920 px litery rosły do 21 px, na 2560 px do 28 px. Menu i stopka skalują się jak dotąd. */
+      document.documentElement.style.setProperty("--km-z", z);
+      document.querySelectorAll('[data-pencil-name="Artykuł Header"], [data-pencil-name="Artykuł Body"]').forEach(function (el) {
+        el.style.zoom = 1 / z;
+      });
     }
     if (isMob) { kmMobilize(); document.body.classList.add("km-mob"); kmMobilizeWrap(); kmMobileNav(); }
     fit();

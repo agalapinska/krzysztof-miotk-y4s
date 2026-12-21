@@ -1,6 +1,6 @@
 // Generator stron statycznych artykułów i case studies z arkusza CMS.
 // Uruchomienie z katalogu głównego repo:  node narzedzia/strony/generuj.mjs
-// Tworzy: artykul-<slug>.html, case-study-<slug>.html, js/km-strony.js, sitemap.xml.
+// Tworzy: artykul-<slug>.html, case-study-<slug>.html, strony z przekierowaniem (PRZEKIEROWANIA), js/km-strony.js, sitemap.xml.
 // Treść w HTML (widoczna dla botów bez JS); szablon = artykul.html / case-study.html.
 import { readFileSync, writeFileSync, readdirSync, unlinkSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
@@ -46,7 +46,16 @@ const AUTOR_LINKI = [
 // Wideo na końcu treści (było na sztywno w js/case-study.js)
 const KM_VIDEO = {
   "archetypy-behawioralne-olx-segmentacja-klienta": "-c_febSOoNk",
+  // 21.12.2026: dwa case'y OLX połączone w jeden, wystąpienie o segmentacji idzie razem z treścią
+  "olx-segmentacja-klientow": "-c_febSOoNk",
   "zarzadzanie-ux-case-study-start-upu-finansowego": "YdD2xazGUQw",
+};
+// Stare adresy połączonych albo przeniesionych tekstów → nowy slug (a = artykuł, c = case study).
+// Działa dopiero, gdy starego sluga nie ma już w arkuszu, a nowy jest: pod starym adresem zostaje wtedy strona
+// z przekierowaniem (GitHub Pages nie robi 301), a js/km-strony.js przenosi stare adresy ?slug=.
+// Wpisów nie usuwamy: stare linki żyją w mailach kursów i na innych stronach.
+const PRZEKIEROWANIA = {
+  c: { "archetypy-behawioralne-olx-segmentacja-klienta": "olx-segmentacja-klientow" }, // 21.12.2026: ten sam projekt OLX
 };
 const TYPES = [
   { key: "a", gid: "0", tpl: "artykul.html", prefix: "artykul-", list: "artykuly.html", section: "kategoria", label: "Artykuł" },
@@ -94,6 +103,8 @@ function rich(s) {
   s = s.replace(nb, "$1$2 ").replace(nb, "$1$2 ");
   // „~~” tuż przed liczbą to przybliżenie wpisane podwójnie, nie przekreślenie (tego generator i tak nie obsługuje).
   s = s.replace(/~~(?=\d)/g, "~");
+  // „…40%.**.” – kropka w pogrubieniu i druga zaraz za nim (ślad po edycji w Dokumencie) to jedna kropka
+  s = s.replace(/\.\*\*\.(?=\s|$)/g, ".**");
   return esc(s).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>").replace(LINK, (m, t, u) => {
     const ext = /^https?:\/\//.test(u) && !u.startsWith(SITE);
     return `<a href="${u.replace(/"/g, "&quot;")}"${ext ? ' target="_blank" rel="noopener"' : ""}>${t}</a>`;
@@ -107,7 +118,25 @@ const slugOk = (s) => /^[a-z0-9]+(-[a-z0-9]+)*$/.test(s);
 async function load(gid) {
   const r = await fetch(SHEET + gid);
   if (!r.ok) throw new Error(`arkusz gid=${gid}: HTTP ${r.status}`);
-  return toObjects(parseCSV(await r.text())).filter((a) => a.tytul && a.slug);
+  const rows = toObjects(parseCSV(await r.text())).filter((a) => a.tytul && a.slug).map(podglad);
+  // podgląd nowych, jeszcze niewpisanych do arkusza tekstów: <folder>/<slug>.json (pola wiersza + "gid") i <slug>.md
+  const dir = process.env.KM_PODGLAD;
+  if (dir) for (const f of readdirSync(dir).filter((x) => x.endsWith(".json"))) {
+    const m = JSON.parse(readFileSync(join(dir, f), "utf8"));
+    if (String(m.gid) === String(gid) && m.slug && !rows.some((a) => a.slug === m.slug)) rows.push(podglad({ ...m }));
+  }
+  return rows;
+}
+// Podgląd przed publikacją: KM_PODGLAD=<folder> podmienia treść wiersza plikiem <folder>/<slug>.md
+// (tylko lokalnie; automat na GitHubie tej zmiennej nie ustawia, więc bierze treść z arkusza).
+function podglad(a) {
+  const dir = process.env.KM_PODGLAD;
+  if (dir && existsSync(join(dir, a.slug + ".json"))) Object.assign(a, JSON.parse(readFileSync(join(dir, a.slug + ".json"), "utf8")));
+  if (dir && existsSync(join(dir, a.slug + ".md"))) {
+    a.tresc = "https://docs.google.com/document/d/podglad";
+    a.tresc_md = readFileSync(join(dir, a.slug + ".md"), "utf8");
+  }
+  return a;
 }
 
 function build(T, tplHtml, meta) {
@@ -198,22 +227,200 @@ function build(T, tplHtml, meta) {
       mainEntity: faq.filter((x) => x.a.length).map((x) => ({ "@type": "Question", name: x.q, acceptedAnswer: { "@type": "Answer", text: x.a.join(" ") } })) });
     document.head.appendChild(fl);
   }
+  // --- Treść → lista klocków (kolejność i reguły jak dotąd), dopiero potem HTML ---
+  const tokens = [];
   md.split(/\n\s*\n/).forEach((block) => {
     // Linia złożona z samych gwiazdek („****”) to puste pogrubienie z Dokumentu, więc ją pomijamy.
     block = block.split("\n").filter((l) => !/^\s*\*{2,}\s*$/.test(l)).join("\n").trim(); if (!block) return;
-    if (block.indexOf("### ") === 0 && block.indexOf("\n") === -1) { bodyC.appendChild(mk.h3(block.slice(4))); return; }
-    if (block.indexOf("## ") === 0 && block.indexOf("\n") === -1) { bodyC.appendChild(mk.h2(block.slice(3))); return; }
+    if (block.indexOf("### ") === 0 && block.indexOf("\n") === -1) { tokens.push({ t: "h3", x: block.slice(4) }); return; }
+    if (block.indexOf("## ") === 0 && block.indexOf("\n") === -1) { tokens.push({ t: "h2", x: block.slice(3) }); return; }
     const lines = block.split("\n");
-    if (lines.every((l) => /^>/.test(l.trim()))) { bodyC.appendChild(mk.wyr(lines.map((l) => l.trim().replace(/^>\s?/, "")).join(" "))); return; }
-    if (lines.length > 1 && lines.every((l) => /^\|/.test(l.trim()))) { bodyC.appendChild(mk.tab(lines)); return; }
-    if (lines.every((l) => /^- /.test(l.trim()))) { lines.forEach((l) => bodyC.appendChild(mk.li(l.trim().slice(2)))); return; }
+    if (lines.every((l) => /^>/.test(l.trim()))) { tokens.push({ t: "wyr", x: lines.map((l) => l.trim().replace(/^>\s?/, "")).join(" ") }); return; }
+    if (lines.length > 1 && lines.every((l) => /^\|/.test(l.trim()))) { tokens.push({ t: "tab", rows: lines }); return; }
+    if (lines.every((l) => /^- /.test(l.trim()))) { lines.forEach((l) => tokens.push({ t: "li", x: l.trim().slice(2) })); return; }
     lines.forEach((l) => {
-      if (/^### /.test(l)) bodyC.appendChild(mk.h3(l.slice(4)));
-      else if (/^## /.test(l)) bodyC.appendChild(mk.h2(l.slice(3)));
-      else if (/^- /.test(l.trim())) bodyC.appendChild(mk.li(l.trim().slice(2)));
-      else bodyC.appendChild(mk.p(l));
+      if (/^### /.test(l)) tokens.push({ t: "h3", x: l.slice(4) });
+      else if (/^## /.test(l)) tokens.push({ t: "h2", x: l.slice(3) });
+      else if (/^- /.test(l.trim())) tokens.push({ t: "li", x: l.trim().slice(2) });
+      else tokens.push({ t: "p", x: l });
     });
   });
+  // Obrazy i wykresy wpisywane w treści jako zwykłe akapity (da się je wpisać w Dokumencie Google):
+  //   [obraz: plik.png | Podpis pod obrazem]      → plik z assets/tresc/<slug>/ (albo pełna ścieżka / adres)
+  //   [wykres: Tytuł wykresu]                      → kolejne akapity „Etykieta | 82%” to słupki,
+  //   Źródło: …                                     → opcjonalny podpis zaraz pod słupkami
+  const RE_IMG = /^(?:!\[([^\]]*)\]\(([^)\s]+)\)|\[obraz:\s*([^|\]]+?)\s*(?:\|\s*([^\]]*))?\])$/i;
+  const RE_WYK = /^\[wykres(?::\s*([^\]]*))?\]$/i;
+  const RE_SLUPEK = /^(.+?)\s*\|\s*(\d+(?:[.,]\d+)?)\s*([^|]*)$/;
+  const imgSize = (src) => {
+    try {
+      const b = readFileSync(join(ROOT, src));
+      if (b.toString("ascii", 1, 4) === "PNG") return [b.readUInt32BE(16), b.readUInt32BE(20)];
+    } catch { console.warn(`${meta.slug}: brak pliku obrazu ${src}`); }
+    return null;
+  };
+  const toks = [];
+  for (let i = 0; i < tokens.length; i++) {
+    const tk = tokens[i], x = tk.t === "p" ? tk.x.trim() : "";
+    const im = x && RE_IMG.exec(x), wy = x && RE_WYK.exec(x);
+    if (im) {
+      const file = (im[2] || im[3]).trim(), alt = (im[2] ? im[1] : im[4] || "").trim();
+      const src = /^(https?:)?\/\//.test(file) || file.includes("/") ? file : `assets/tresc/${meta.slug}/${file}`;
+      toks.push({ t: "img", src, alt, size: /^(https?:)?\/\//.test(src) ? null : imgSize(src) });
+    } else if (wy) {
+      const w = { t: "wyk", title: (wy[1] || "").trim(), rows: [], src: "" };
+      while (tokens[i + 1] && tokens[i + 1].t === "p" && RE_SLUPEK.test(tokens[i + 1].x.trim())) {
+        const m = RE_SLUPEK.exec(tokens[++i].x.trim());
+        w.rows.push({ l: m[1], v: parseFloat(m[2].replace(",", ".")), txt: m[2] + (m[3] || "").trim().replace(/^(?!%)/, " ").trimEnd(), pct: (m[3] || "").trim() === "%" });
+      }
+      if (tokens[i + 1] && tokens[i + 1].t === "p" && /^(Źródło|Podpis):/i.test(tokens[i + 1].x.trim())) w.src = tokens[++i].x.trim().replace(/^Podpis:\s*/i, "");
+      if (w.rows.length) toks.push(w); else toks.push(tk);
+    } else toks.push(tk);
+  }
+  const node = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
+  const add = (parent, ...els) => { els.flat().forEach((e) => e && parent.appendChild(e)); return parent; };
+  mk.fig = (tk) => {
+    const f = node("figure", "km-fig");
+    f.innerHTML = `<img src="${attr(tk.src)}" alt="${attr(plain(tk.alt))}" loading="lazy"${tk.size ? ` width="${tk.size[0]}" height="${tk.size[1]}"` : ""}>` +
+      (tk.alt ? `<figcaption>${rich(tk.alt)}</figcaption>` : "");
+    return f;
+  };
+  mk.figs = (list) => (list.length === 1 ? mk.fig(list[0]) : add(node("section", "km-figs km-figs-" + Math.min(list.length, 3)), list.map(mk.fig)));
+  mk.wyk = (tk) => {
+    const max = tk.rows.every((r) => r.pct) ? 100 : Math.max(...tk.rows.map((r) => r.v)) || 1;
+    const f = node("figure", "km-wykres");
+    f.innerHTML = (tk.title ? `<figcaption>${rich(tk.title)}</figcaption>` : "") + "<ul>" +
+      tk.rows.map((r) => `<li><span class="km-wykres-l">${rich(r.l)}</span><span class="km-wykres-b"><i style="width:${Math.max(1, Math.round((r.v / max) * 1000) / 10)}%"></i></span><span class="km-wykres-v">${esc(r.txt)}</span></li>`).join("") +
+      "</ul>" + (tk.src ? `<p class="km-wykres-zr">${rich(tk.src)}</p>` : "");
+    return f;
+  };
+  // Zwykły układ (artykuły): klocek po klocku, jak dotąd.
+  const flat = (list) => {
+    for (let i = 0; i < list.length; i++) {
+      const tk = list[i];
+      if (tk.t === "img") { const g = [tk]; while (list[i + 1] && list[i + 1].t === "img") g.push(list[++i]); bodyC.appendChild(mk.figs(g)); }
+      else if (tk.t === "wyk") bodyC.appendChild(mk.wyk(tk));
+      else if (tk.t === "tab") bodyC.appendChild(mk.tab(tk.rows));
+      else bodyC.appendChild(mk[tk.t](tk.x));
+    }
+  };
+  if (T.key !== "c") flat(toks);
+  else {
+    // --- Case study: te same treści, ale sekcje rozpoznane po nazwie dostają formę wizualną ---
+    // (liczby → kafle, proces → oś kroków, ograniczenia i efekty → karty, cytaty → wyróżnione, lekcja → ramka).
+    const kind = (t) => {
+      t = t.trim();
+      if (/^(dodatkowe\s+)?ograniczenia/i.test(t)) return "ogr";
+      if (/^(projekt\s+)?w liczbach/i.test(t)) return "liczby";
+      if (/^(jak wyglądał proces|jak pracowaliśmy|proces)\b/i.test(t)) return "proces";
+      if (/^(efekty|wyniki|rezultaty)\b/i.test(t)) return "efekty";
+      if (/^(co zrobił(a)?bym|czego nauczył|wnioski|lekcj)/i.test(t)) return "lekcja";
+      if (/^(rekomendacja|opinia) klienta/i.test(t)) return "rek";
+      if (/^(problem|wyzwanie)/i.test(t)) return "problem";
+      if (/^(z czym przysz|czego się dowiedzieli|co pokazał|dlaczego|najczęstsze pytania|faq|zobacz|posłuchaj|źródła|o kliencie|o projekcie|metod|zespół|podsumowanie)/i.test(t)) return "txt";
+      return "";
+    };
+    const ids = new Set();
+    const idOf = (t) => { let id = idRaw(t) || "sekcja", n = 2; while (ids.has(id)) id = idRaw(t) + "-" + n++; ids.add(id); return id; };
+    const idRaw = (t) => plain(t).toLowerCase().replace(/ł/g, "l").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+    const secs = [{ kind: "lead", title: "", items: [], tok: [] }];
+    let cur = secs[0];
+    for (const tk of toks) {
+      if (tk.t === "h2" || tk.t === "h3") {
+        const txt = plain(tk.x).trim(), num = /^(\d+)[.)]\s+/.exec(txt), k = kind(txt);
+        if (cur.kind === "proces" && num) { cur.items.push({ n: num[1], title: tk.x.replace(/^\s*\d+[.)]\s+/, ""), tok: [] }); continue; }
+        if (cur.kind === "efekty" && !k && !num) { cur.items.push({ title: tk.x, tok: [] }); continue; }
+        cur = { kind: k || "txt", title: tk.x, items: [], tok: [] }; secs.push(cur); continue;
+      }
+      (cur.items.length ? cur.items[cur.items.length - 1].tok : cur.tok).push(tk);
+    }
+    const RE_CYTAT = /^[„"“]([\s\S]+?)[”"“]\s*(?:\(([^()]+)\))?$/;
+    const stat = (x) => {
+      let m = /^\*\*(.+?)\*\*\s*(.+)$/.exec(x);
+      if (m && m[1].length <= 16) return { n: m[1], l: m[2] };
+      const all = /^\*\*(.+)\*\*$/.exec(x), txt = all ? all[1] : x;
+      m = /^(.*?)\s+((?:~+|ok\.\s|blisko\s|ponad\s)?\d+(?:[.,]\d+)?\s?%)\.?$/.exec(txt);
+      if (m) return { n: m[2], l: m[1].replace(/\s+o$/, "") };
+      m = /^(\d[\d\s.,]*\+?)\s+(.+)$/.exec(txt);
+      if (m && !all) return { n: m[1].trim(), l: m[2] };
+      return { n: "", l: txt };
+    };
+    const lists = {
+      ul: (xs) => add(node("ul", "km-cs-ul"), xs.map((x) => node("li", "", rich(x)))),
+      check: (xs) => add(node("ul", "km-cs-check"), xs.map((x) => node("li", "", rich(x)))),
+      liczby: (xs) => add(node("ul", "km-cs-liczby"), xs.map((x) => {
+        const s = stat(x);
+        return node("li", s.n ? "" : "km-cs-liczby-t", (s.n ? `<strong>${rich(s.n)}</strong>` : "") + `<span>${rich(s.l)}</span>`);
+      })),
+      ogr: (xs) => add(node("ul", "km-cs-ogr"), xs.map((x) => {
+        const m = /^\*\*(.+?)\*\*([:.]?)\s*(.*)$/.exec(x);
+        if (m && m[3] && m[1].length <= 90 && (m[2] || /[.:!?]$/.test(m[1])) && !/\*\*/.test(m[3]))
+          return node("li", "", `<strong>${rich(m[1].replace(/[.:]$/, ""))}</strong><span>${rich(m[3].charAt(0).toUpperCase() + m[3].slice(1))}</span>`);
+        return node("li", "", `<span>${rich(x)}</span>`);
+      })),
+    };
+    // Klocki → elementy; top = bezpośrednio w kolumnie tekstu (akapity w stylu szablonu), inaczej wnętrze karty.
+    const flow = (list, top, li = "ul") => {
+      const out = [];
+      for (let i = 0; i < list.length; i++) {
+        const tk = list[i];
+        if (tk.t === "li") { const xs = [tk.x]; while (list[i + 1] && list[i + 1].t === "li") xs.push(list[++i].x); out.push(lists[li](xs)); }
+        else if (tk.t === "img") { const g = [tk]; while (list[i + 1] && list[i + 1].t === "img") g.push(list[++i]); out.push(mk.figs(g)); }
+        else if (tk.t === "wyk") out.push(mk.wyk(tk));
+        else if (tk.t === "tab") out.push(mk.tab(tk.rows));
+        else if (tk.t === "wyr") out.push(mk.wyr(tk.x));
+        else if (tk.t === "p") {
+          const c = RE_CYTAT.exec(tk.x.trim());
+          if (c) {
+            let kto = c[2] ? esc(c[2]) : "";
+            const nx = list[i + 1];
+            if (!kto && nx && nx.t === "p" && /^\*\*[^*]+\*\*/.test(nx.x.trim()) && nx.x.length < 160) { kto = rich(nx.x.trim()); i++; }
+            out.push(node("blockquote", "km-cs-cytat", `<p>${rich(c[1].trim())}</p>` + (kto ? `<footer>${kto}</footer>` : "")));
+          } else out.push(top ? mk.p(tk.x) : node("p", "", rich(tk.x)));
+        } else out.push(top ? mk[tk.t](tk.x) : node("h4", "", rich(tk.x)));
+      }
+      return out;
+    };
+    const toc = [];
+    const head = (s) => { const h = mk.h2(s.title); h.id = idOf(s.title); toc.push([h.id, plain(s.title)]); return h; };
+    const parts = [];
+    for (const s of secs) {
+      if (s.kind === "lead") { parts.push(...flow(s.tok, true)); parts.push("BOK"); continue; }
+      if (s.kind === "lekcja" || s.kind === "rek") {
+        const h = node("h2", "", rich(s.title)); h.id = idOf(s.title); toc.push([h.id, plain(s.title)]);
+        parts.push(add(node("section", "km-cs-" + s.kind), h, flow(s.tok, false)));
+        continue;
+      }
+      parts.push(head(s));
+      if (s.kind === "proces" && s.items.length > 1) {
+        parts.push(...flow(s.tok, true));
+        parts.push(add(node("ol", "km-cs-pasek"), s.items.map((it, i) =>
+          node("li", "", `<a href="#krok-${i + 1}"><span class="km-cs-nr">${esc(it.n)}</span><span class="km-cs-pasek-t">${rich(it.title)}</span></a>`))));
+        parts.push(add(node("ol", "km-cs-proces"), s.items.map((it, i) => {
+          const li = node("li", "", `<span class="km-cs-nr" aria-hidden="true">${esc(it.n)}</span>`); li.id = `krok-${i + 1}`;
+          return add(li, add(node("section", ""), node("h3", "", rich(it.title)), flow(it.tok, false)));
+        })));
+      } else if (s.kind === "efekty") {
+        parts.push(...flow(s.tok, true, "check"));
+        if (s.items.length) parts.push(add(node("ul", "km-cs-efekty"), s.items.map((it) => add(node("li", ""), node("h3", "", rich(it.title)), flow(it.tok, false)))));
+      } else {
+        parts.push(...flow(s.tok, true, s.kind === "ogr" || s.kind === "liczby" ? s.kind : s.kind === "problem" ? "ogr" : "ul"));
+        // sekcja „Proces” bez numerowanych kroków albo inne podtytuły w zwykłej sekcji
+        s.items.forEach((it) => { parts.push(mk.h3((it.n ? it.n + ". " : "") + it.title)); parts.push(...flow(it.tok, true)); });
+      }
+    }
+    // Boczna karta projektu i spis treści (na szerokim ekranie z prawej, przyklejone; na wąskim krótki pasek pod wstępem).
+    const dane = [["Klient", meta.klient], ["Branża", meta.branza], ["Zakres", meta.zakres], ["Czas trwania", meta.czas_trwania]].filter(([, v]) => v);
+    const bok = node("aside", "km-cs-bok",
+      '<section class="km-cs-bok-in">' +
+      (dane.length ? '<dl class="km-cs-karta">' + dane.map(([k, v]) => `<dt>${k}</dt><dd>${rich(v)}</dd>`).join("") + "</dl>" : "") +
+      (toc.length > 2 ? '<nav class="km-cs-toc" aria-label="W tym case study"><p>W tym case study</p><ol>' +
+        toc.map(([id, t]) => `<li><a href="#${id}">${esc(t)}</a></li>`).join("") + "</ol></nav>" : "") +
+      "</section>");
+    bodyC.classList.add("km-cs");
+    const hdr = q("Artykuł Header"); if (hdr) hdr.classList.add("km-cs");
+    parts.forEach((p) => bodyC.appendChild(p === "BOK" ? bok : p));
+  }
   if (T.key === "c" && KM_VIDEO[meta.slug]) {
     const vw = document.createElement("div");
     vw.setAttribute("style", "position:relative;width:100%;padding-top:56.25%;margin-top:32px;background:#0D0033;");
@@ -231,14 +438,36 @@ function build(T, tplHtml, meta) {
   return withMapa("<!doctype html>\n" + document.documentElement.outerHTML + "\n");
 }
 
+// Strona pod starym adresem: przekierowanie bez JS (meta refresh), z JS (location.replace) i canonical na nowy adres.
+function przekierowanie(T, na, meta) {
+  const href = `${T.prefix}${na}.html`, tytul = esc(plain(meta.tytul));
+  return `<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${tytul} — Krzysztof Miotk</title>
+<link rel="canonical" href="${SITE}${href}">
+<meta http-equiv="refresh" content="0; url=${href}">
+<script>location.replace(${JSON.stringify(href)} + location.hash);</script>
+</head>
+<body>
+<p>Ten tekst jest teraz tutaj: <a href="${href}">${tytul}</a></p>
+</body>
+</html>
+`;
+}
+
 const today = new Date().toISOString().slice(0, 10);
-const manifest = {};
+const manifest = {}, przekierowania = {};
 const urls = STATIC_PAGES.map((p) => ({ loc: SITE + p }));
 for (const T of TYPES) {
   const tpl = readFileSync(join(ROOT, T.tpl), "utf8");
   const rows = (await load(T.gid)).filter((m) => slugOk(m.slug) && pickTresc(m));
   manifest[T.key] = rows.map((m) => m.slug);
-  const keep = new Set(rows.map((m) => `${T.prefix}${m.slug}.html`));
+  const przek = Object.entries(PRZEKIEROWANIA[T.key] || {}).filter(([z, na]) => !manifest[T.key].includes(z) && manifest[T.key].includes(na));
+  if (przek.length) przekierowania[T.key] = Object.fromEntries(przek);
+  const keep = new Set([...rows.map((m) => `${T.prefix}${m.slug}.html`), ...przek.map(([z]) => `${T.prefix}${z}.html`)]);
   for (const f of readdirSync(ROOT)) {
     if (f.startsWith(T.prefix) && f.endsWith(".html") && !keep.has(f)) { unlinkSync(join(ROOT, f)); console.log("usunięto", f); }
   }
@@ -248,6 +477,13 @@ for (const T of TYPES) {
     const old = existsSync(join(ROOT, file)) ? readFileSync(join(ROOT, file), "utf8") : "";
     if (old !== html) { writeFileSync(join(ROOT, file), html); console.log("zapisano", file); }
     urls.push({ loc: SITE + file, lastmod: /^\d{4}-\d{2}-\d{2}$/.test(m.data) ? m.data : today });
+  }
+  // strony z przekierowaniem pod starymi adresami (bez wpisu w sitemap.xml)
+  for (const [z, na] of przek) {
+    const file = `${T.prefix}${z}.html`;
+    const html = przekierowanie(T, na, rows.find((m) => m.slug === na));
+    const old = existsSync(join(ROOT, file)) ? readFileSync(join(ROOT, file), "utf8") : "";
+    if (old !== html) { writeFileSync(join(ROOT, file), html); console.log("zapisano", file, "(przekierowanie na", na + ")"); }
   }
 }
 // Karty „O czym ostatnio pisałem?” na stronach usług: prawdziwe artykuły w HTML (dla botów bez JS).
@@ -446,19 +682,22 @@ for (const page of STATIC_PAGES) {
 writeFileSync(join(ROOT, "js", "km-strony.js"),
 `/* Generowane przez narzedzia/strony/generuj.mjs – nie edytować ręcznie. */
 window.KM_STRONY = ${JSON.stringify(manifest)};
+window.KM_PRZEKIEROWANIA = ${JSON.stringify(przekierowania)};
 window.kmHref = function (typ, slug) {
+  slug = (window.KM_PRZEKIEROWANIA[typ] || {})[slug] || slug;
   var s = window.KM_STRONY[typ] || [];
   if (s.indexOf(slug) > -1) return (typ === "a" ? "artykul-" : "case-study-") + slug + ".html";
   return (typ === "a" ? "artykul.html" : "case-study.html") + "?slug=" + encodeURIComponent(slug);
 };
 window.kmU = function (page, slug) { return window.kmHref(/^artykul/.test(page) ? "a" : "c", slug); };
 (function () {
-  /* stare adresy ?slug= → nowe strony */
+  /* stare adresy ?slug= (także slugi połączonych tekstów) → nowe strony */
   var m = /\\/(artykul|case-study)\\.html$/.exec(location.pathname);
   var slug = new URLSearchParams(location.search).get("slug");
   if (m && slug) {
     var typ = m[1] === "artykul" ? "a" : "c";
-    if ((window.KM_STRONY[typ] || []).indexOf(slug) > -1) location.replace(window.kmHref(typ, slug));
+    var cel = (window.KM_PRZEKIEROWANIA[typ] || {})[slug] || slug;
+    if ((window.KM_STRONY[typ] || []).indexOf(cel) > -1) location.replace(window.kmHref(typ, cel));
   }
 })();
 `);
