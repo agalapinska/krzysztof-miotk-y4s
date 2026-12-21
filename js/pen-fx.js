@@ -646,7 +646,7 @@ function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + enc
       });
       var CS = [
         { t: "Apteka Gemini — Badania RITE", d: "Czyli szybka walidacja 7 koncepcji procesu, aby połączyć ograniczenia prawne, wymogi biznesowe i trendy UX-owe. W 2 tygodnie zbadałem 7 koncepcji designu. Efekty nie wymagają zmian już od kilku lat.", slug: "gemini-badania-rite" },
-        { t: "XTB — Milisekundy = pieniądze", d: "Optymalizacja krytycznych ścieżek na podstawie badań i twardych danych analitycznych. Szybkość interfejsu przełożona wprost na wynik finansowy.", slug: "xtb-optymalizacja-sciezek" },
+        { t: "Marka premium — Audyt UX i 24 wywiady", d: "Audyt UX i wywiady z kupującymi pokazały, dlaczego klienci kupowali tańsze produkty u konkurencji. Nowa komunikacja podniosła konwersję z reklamy na kartę produktu o blisko 40%.", slug: "marka-premium-meble-audyt-ux-i-badania" },
         { t: "OLX — Segmentacja behawioralna", d: "Połączenie danych behawioralnych z wywiadami pogłębionymi w jedną mapę segmentów, która uporządkowała roadmapę zespołu.", slug: "olx-segmentacja-klientow" }
       ];
       var idx = 0;
@@ -852,8 +852,8 @@ function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + enc
           if (in9) { in9.style.width = "100%"; in9.style.justifyContent = "center"; }
         }
       });
-      /* wstawiona karta case XTB w „Poznaj inne historie": pełna szerokość po klamrach */
-      document.querySelectorAll('[onclick*="xtb-optymalizacja"]').forEach(function (xc) {
+      /* wstawiona karta case (do 21.12.2026 XTB, potem marka premium) w „Poznaj inne historie": pełna szerokość po klamrach */
+      document.querySelectorAll('[onclick*="xtb-optymalizacja"], [onclick*="marka-premium-meble"]').forEach(function (xc) {
         xc.style.width = "100%";
         xc.style.maxWidth = "100%";
         if (xc.parentElement) { xc.parentElement.style.width = "100%"; xc.parentElement.style.maxWidth = "100%"; }
@@ -2213,7 +2213,7 @@ function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + enc
       if (!tag && el.children.length === 0 && (t.indexOf("CASE /") === 0 || /\/ CASE STUDY$/.test(t))) tag = el;
       if (el.children.length === 0 && /Dlatego nie dostarczam raportów/.test(t)) paras.push(el);
     });
-    /* na stronach usług karta startowa to inny case (OLX/XTB) — wyznacz title/desc z panelu gradientowego */
+    /* na stronach usług karta startowa to inny case (OLX, marka premium) — wyznacz title/desc z panelu gradientowego */
     if (tag && (!title || !desc)) {
       var lp2 = tag.parentElement;
       while (lp2 && lp2 !== sec && !/linear-gradient/.test(lp2.getAttribute("style") || "")) lp2 = lp2.parentElement;
@@ -2353,7 +2353,7 @@ function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + enc
 
     var CASES = [
       { title: "7 KONCEPCJI\n14 DNI.", desc: "Badania RITE: szybka walidacja siedmiu koncepcji procesu. Efekty nie wymagają zmian od kilku lat.", tag: "APTEKA GEMINI / CASE STUDY", slug: "gemini-badania-rite", right: "Dlatego nie dostarczam raportów do szuflady: pokazuję, gdzie tracisz pieniądze w doświadczeniu klienta i co zrobić, żeby je odzyskać." },
-      { title: "MILISEKUNDY\n= PIENIĄDZE.", desc: "Optymalizacja krytycznych ścieżek na podstawie badań i twardych danych analitycznych.", tag: "XTB / CASE STUDY", slug: "xtb-optymalizacja-sciezek", right: "Szybkość interfejsu przełożona wprost na wynik finansowy — badania wskazały, które ścieżki naprawdę bolą użytkowników." },
+      { title: "24 WYWIADY\n+ AUDYT UX.", desc: "Dlaczego klienci kupowali tańsze produkty u konkurencji? Audyt UX i wywiady z kupującymi pokazały bariery zakupu.", tag: "MARKA PREMIUM / CASE STUDY", slug: "marka-premium-meble-audyt-ux-i-badania", right: "Nowa komunikacja oparta na słowach kupujących podniosła konwersję z reklamy na kartę produktu o blisko 40%." },
       { title: "SEGMENTACJA\nBEHAWIORALNA.", desc: "Połączenie danych behawioralnych z wywiadami pogłębionymi w jedną mapę segmentów.", tag: "OLX / CASE STUDY", slug: "olx-segmentacja-klientow", right: "Segmentacja, która uporządkowała roadmapę: zespół skupił się na segmentach o największym potencjale wzrostu." }
     ];
     var idx = 0;

@@ -51,11 +51,15 @@ const KM_VIDEO = {
   "zarzadzanie-ux-case-study-start-upu-finansowego": "YdD2xazGUQw",
 };
 // Stare adresy połączonych albo przeniesionych tekstów → nowy slug (a = artykuł, c = case study).
-// Działa dopiero, gdy starego sluga nie ma już w arkuszu, a nowy jest: pod starym adresem zostaje wtedy strona
+// Cel w tym samym typie to sam slug; cel w drugim typie ma przedrostek „a:” albo „c:” (tekst przeniesiony między kartami arkusza).
+// Działa dopiero, gdy starego sluga nie ma już w swojej karcie arkusza, a cel jest: pod starym adresem zostaje wtedy strona
 // z przekierowaniem (GitHub Pages nie robi 301), a js/km-strony.js przenosi stare adresy ?slug=.
 // Wpisów nie usuwamy: stare linki żyją w mailach kursów i na innych stronach.
 const PRZEKIEROWANIA = {
-  c: { "archetypy-behawioralne-olx-segmentacja-klienta": "olx-segmentacja-klientow" }, // 21.12.2026: ten sam projekt OLX
+  c: {
+    "archetypy-behawioralne-olx-segmentacja-klienta": "olx-segmentacja-klientow", // 21.12.2026: ten sam projekt OLX
+    "xtb-optymalizacja-sciezek": "a:xtb-optymalizacja-sciezek", // 21.12.2026: XTB to artykuł, nie case study (Krzysztof)
+  },
 };
 const TYPES = [
   { key: "a", gid: "0", tpl: "artykul.html", prefix: "artykul-", list: "artykuly.html", section: "kategoria", label: "Artykuł" },
@@ -455,8 +459,8 @@ function build(T, tplHtml, meta) {
 }
 
 // Strona pod starym adresem: przekierowanie bez JS (meta refresh), z JS (location.replace) i canonical na nowy adres.
-function przekierowanie(T, na, meta) {
-  const href = `${T.prefix}${na}.html`, tytul = esc(plain(meta.tytul));
+function przekierowanie(href, meta) {
+  const tytul = esc(plain(meta.tytul));
   return `<!doctype html>
 <html lang="pl">
 <head>
@@ -477,11 +481,18 @@ function przekierowanie(T, na, meta) {
 const today = new Date().toISOString().slice(0, 10);
 const manifest = {}, przekierowania = {};
 const urls = STATIC_PAGES.map((p) => ({ loc: SITE + p }));
+// Wiersze obu kart naraz: przekierowanie może prowadzić z case study do artykułu i odwrotnie.
+const WIERSZE = {};
+for (const T of TYPES) WIERSZE[T.key] = (await load(T.gid)).filter((m) => slugOk(m.slug) && pickTresc(m));
+const celP = (typ, na) => (/^[ac]:/.test(na) ? { typ: na[0], slug: na.slice(2) } : { typ, slug: na });
 for (const T of TYPES) {
   const tpl = readFileSync(join(ROOT, T.tpl), "utf8");
-  const rows = (await load(T.gid)).filter((m) => slugOk(m.slug) && pickTresc(m));
+  const rows = WIERSZE[T.key];
   manifest[T.key] = rows.map((m) => m.slug);
-  const przek = Object.entries(PRZEKIEROWANIA[T.key] || {}).filter(([z, na]) => !manifest[T.key].includes(z) && manifest[T.key].includes(na));
+  const przek = Object.entries(PRZEKIEROWANIA[T.key] || {}).filter(([z, na]) => {
+    const c = celP(T.key, na);
+    return !manifest[T.key].includes(z) && WIERSZE[c.typ].some((m) => m.slug === c.slug);
+  });
   if (przek.length) przekierowania[T.key] = Object.fromEntries(przek);
   const keep = new Set([...rows.map((m) => `${T.prefix}${m.slug}.html`), ...przek.map(([z]) => `${T.prefix}${z}.html`)]);
   for (const f of readdirSync(ROOT)) {
@@ -497,7 +508,8 @@ for (const T of TYPES) {
   // strony z przekierowaniem pod starymi adresami (bez wpisu w sitemap.xml)
   for (const [z, na] of przek) {
     const file = `${T.prefix}${z}.html`;
-    const html = przekierowanie(T, na, rows.find((m) => m.slug === na));
+    const c = celP(T.key, na), TT = TYPES.find((t) => t.key === c.typ);
+    const html = przekierowanie(`${TT.prefix}${c.slug}.html`, WIERSZE[c.typ].find((m) => m.slug === c.slug));
     const old = existsSync(join(ROOT, file)) ? readFileSync(join(ROOT, file), "utf8") : "";
     if (old !== html) { writeFileSync(join(ROOT, file), html); console.log("zapisano", file, "(przekierowanie na", na + ")"); }
   }
@@ -699,8 +711,15 @@ writeFileSync(join(ROOT, "js", "km-strony.js"),
 `/* Generowane przez narzedzia/strony/generuj.mjs – nie edytować ręcznie. */
 window.KM_STRONY = ${JSON.stringify(manifest)};
 window.KM_PRZEKIEROWANIA = ${JSON.stringify(przekierowania)};
+/* dokąd prowadzi stary slug: [typ, slug]; cel z przedrostkiem „a:”/„c:” to tekst przeniesiony do drugiej karty */
+window.kmCel = function (typ, slug) {
+  var p = (window.KM_PRZEKIEROWANIA[typ] || {})[slug];
+  if (!p) return [typ, slug];
+  return /^[ac]:/.test(p) ? [p.charAt(0), p.slice(2)] : [typ, p];
+};
 window.kmHref = function (typ, slug) {
-  slug = (window.KM_PRZEKIEROWANIA[typ] || {})[slug] || slug;
+  var c = window.kmCel(typ, slug);
+  typ = c[0]; slug = c[1];
   var s = window.KM_STRONY[typ] || [];
   if (s.indexOf(slug) > -1) return (typ === "a" ? "artykul-" : "case-study-") + slug + ".html";
   return (typ === "a" ? "artykul.html" : "case-study.html") + "?slug=" + encodeURIComponent(slug);
@@ -712,8 +731,8 @@ window.kmU = function (page, slug) { return window.kmHref(/^artykul/.test(page) 
   var slug = new URLSearchParams(location.search).get("slug");
   if (m && slug) {
     var typ = m[1] === "artykul" ? "a" : "c";
-    var cel = (window.KM_PRZEKIEROWANIA[typ] || {})[slug] || slug;
-    if ((window.KM_STRONY[typ] || []).indexOf(cel) > -1) location.replace(window.kmHref(typ, cel));
+    var cel = window.kmCel(typ, slug);
+    if ((window.KM_STRONY[cel[0]] || []).indexOf(cel[1]) > -1) location.replace(window.kmHref(cel[0], cel[1]));
   }
 })();
 `);
