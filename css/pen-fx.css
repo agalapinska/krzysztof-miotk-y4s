@@ -441,6 +441,34 @@ body.km-mob [data-pencil-name="Wiersz cennika"] > div:last-child { font-size: 20
 [data-pencil-name="Frame 690"]{max-width:100%}
 /* „Dlaczego warto…”: bez tego ostatnie słowo („mną?”) zostaje samo w drugim wierszu */
 .km-dlaczego{text-wrap:balance}
+/* Telefon, góra stron usług i Kontaktu (wg projektu mobile): okruszki do lewej, przyciski na pełną szerokość.
+   Grupa była środkowana, a przyciski w niej dosunięte do lewej, więc każda strona miała je w innym miejscu. */
+body.km-mob [data-pencil-name="Frame 690"]{align-self:flex-start!important}
+/* Tablet: sekcje na całą szerokość; tła kończyły się tam, gdzie treść, i z prawej zostawał biały pas („Jak wygląda współpraca?”, newsletter, kontakt) */
+body.km-mob>[data-pencil-name]>*,body.km-mob [data-pencil-name="main"]>*{align-self:stretch}
+body.km-mob :is([data-pencil-name="NL Panel"],[data-pencil-name="Frame 661"],[data-pencil-name="Frame 661"]>*,[data-pencil-name="Frame 691"],[data-pencil-name="Frame 691"]>*,[data-pencil-name="div"]:has(>[data-pencil-name="Frame 691"]),[data-pencil-name="form"]){align-self:stretch}
+/* Tablet: zdanie pod tytułem miało sztywną wysokość dwóch wierszy, a zajmuje trzy, więc przyciski kleiły się do tekstu */
+body.km-mob [data-pencil-name^="Od pojedynczych badań, przez audyty"]{height:auto!important}
+body.km-mob [data-pencil-name="Frame 690"] *{font-size:14px!important;line-height:20px!important}
+body.km-mob [data-pencil-name="div"]:has(>[data-pencil-name="Lub"]){align-self:stretch!important;gap:12px!important}
+body.km-mob [data-pencil-name="div"]:has(>[data-pencil-name="Lub"])>:not([data-pencil-name="Lub"]){width:100%!important;align-items:center!important;justify-content:center!important}
+body.km-mob [data-pencil-name="div"]:has(>[data-pencil-name="Lub"])>.km-splitbtn{align-items:stretch!important}
+body.km-mob [data-pencil-name="div"]:has(>[data-pencil-name="Lub"])>.km-splitbtn>.km-split-main{flex:1 1 auto!important;justify-content:center!important}
+/* Audyt UX: projekt na komputer ma „Pobierz demo”, projekt na telefon „Pobierz Demo Raportu”; stały obok siebie i pobierały ten sam plik */
+body.km-mob [data-pencil-name="Secondary button icon"]:has(~[data-pencil-name="Pobierz Demo Raportu"]){display:none!important}
+body:not(.km-mob) [data-pencil-name="Secondary button icon"]~[data-pencil-name="Pobierz Demo Raportu"]{display:none!important}
+/* Kontakt: na telefonie pola miały szerokość podpowiedzi w środku; na komputerze lista wyboru była o 5 px niższa od pola obok */
+body.km-mob [data-pencil-name="form"] :is([data-pencil-name="div"],[data-pencil-name="Frame 692"],[data-pencil-name="Frame 693"],.km-kbox){width:100%!important;align-self:stretch!important}
+[data-pencil-name="form"] .km-kbox:has(>select){height:56.38px!important}
+/* Telefon: ostatnia karta usług miała przycisk z lewej, pozostałe z prawej; „Potrzebujesz referencji?” jak w projekcie mobile do lewej */
+body.km-mob [data-pencil-name="button-secondary-hover"].km-cardbtn{align-self:flex-end!important}
+body.km-mob [data-pencil-name="Frame 664"]>div:last-child{align-items:flex-start!important}
+/* Stopka: trzy informacje zlewały się w jedno zdanie (w projekcie rozdzielają je spacje, które HTML skraca do jednej) */
+[data-pencil-name="Copyright"]{display:flex!important;flex-wrap:wrap;gap:6px 28px}
+/* Karty pod artykułem i case study: równa wysokość w rzędzie, link na dole karty */
+[data-pencil-name="Artykuł CTA"] [data-pencil-name^="Row"]{align-items:stretch!important}
+[data-pencil-name="Artykuł CTA"] [data-pencil-name^="Row"]>div{height:auto!important}
+[data-pencil-name="Artykuł CTA"] [data-pencil-name^="Row"]>div>[data-pencil-name="CTA"]{margin-top:auto!important}
 /* Ramka autora pod treścią (wzór: Jakub Biel) */
 [data-pencil-name="Artykuł Body"]>.km-autor{width:100%!important}
 .km-autor{box-sizing:border-box;display:flex;gap:28px;align-items:flex-start;margin-top:28px;padding-top:28px;border-top:1px solid #D9D7E3;font-family:Inter,system-ui,sans-serif;color:#23253A}

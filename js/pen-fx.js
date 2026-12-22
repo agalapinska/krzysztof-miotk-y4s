@@ -164,6 +164,17 @@ function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + enc
   var kmCanvases = [];
   function kmMobilize() {
     var MAXW = MBASE, PAD = 20, CONTENT = MAXW - 2 * PAD;
+    /* Łamania wierszy ustawione pod komputer zostawiały na telefonie pojedyncze słowa w wierszu („tracisz”, „uwagę”).
+       Znikają tylko w środku zdania; po kropce, po „·” i przy wersalikach zostają. */
+    document.querySelectorAll("br").forEach(function (br) {
+      var a = br.previousSibling, z = br.nextSibling;
+      if (!a || !z || a.nodeType !== 3 || z.nodeType !== 3 || br.closest('[data-pencil-name="Artykuł Body"]')) return;
+      if (!/[a-ząćęłńóśźż,]\s*$/.test(a.data) || !/^\s*[A-Za-zĄĆĘŁŃÓŚŹŻąćęłńóśźż]/.test(z.data)) return;
+      if (br.closest("h1") && !/,\s*$/.test(a.data)) return; /* hasło na stronie głównej ma łamanie ustawione celowo */
+      if ((a.data + z.data).replace(/\s+/g, " ").trim().length < 40) return; /* „Wystarczy kliknąć / w kalendarz :)” przy strzałce ma zostać w dwóch wierszach */
+      a.data = a.data.replace(/\s*$/, " ");
+      br.style.display = "none";
+    });
     document.querySelectorAll("body div, body h1, body h2").forEach(function (el) {
       if (el.children.length !== 1) return;
       var h = /px/.test(el.style.height || "") ? parseFloat(el.style.height) : 0;
@@ -222,8 +233,10 @@ function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + enc
     function inCanvas(el) {
       return canvases.some(function (c) { return c === el || c.contains(el); });
     }
+    /* na tablecie strona jest szersza niż 430 px, a kolaż demo zostawał w rozmiarze telefonu, węższy od paska pod nim */
+    var SZER = Math.max(CONTENT, window.innerWidth / Math.min(window.innerWidth / MBASE, 1.3) - 2 * PAD);
     canvases.forEach(function (c) {
-      c.style.zoom = Math.min(1, CONTENT / c.offsetWidth);
+      c.style.zoom = Math.min(1, SZER / c.offsetWidth);
     });
     /* Typografia mobile wg projektu Pen (Mobile — Strona główna):
        hero 56→40, nagłówki 40→32, tytuły kart 32→24, kroki 36→28, duże liczby →64 */
@@ -686,6 +699,12 @@ function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + enc
       if (!cards3.length) return;
       var sec = cards3[cards3.length - 1];
       while (sec && sec !== document.body && sec.offsetWidth < document.body.offsetWidth - 8) sec = sec.parentElement;
+      /* tablet: przy wczytywaniu sekcja jest jeszcze węższa od strony, pętla dochodziła do <main> i link lądował na samym dole, na stopce */
+      if (sec && (sec === document.body || sec.parentElement === document.body || sec.getAttribute("data-pencil-name") === "main")) {
+        sec = cards3[cards3.length - 1];
+        while (sec.parentElement && sec.parentElement.getAttribute("data-pencil-name") !== "section") sec = sec.parentElement;
+        if (!sec.parentElement) return;
+      }
       if (!sec || sec === document.body) return;
       var link = document.createElement("div");
       link.textContent = "Zobacz całą ofertę";
@@ -938,7 +957,7 @@ function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + enc
         var chip9, btn9;
         if (b9._kmCsChip) { chip9 = b9._kmCsChip; btn9 = b9._kmCsBtn; }
         else { chip9 = right9.children[0]; btn9 = right9.children[1]; b9._kmCsChip = chip9; b9._kmCsBtn = btn9; }
-        if (chip9) { b9.insertBefore(chip9, left9); chip9.style.alignSelf = "flex-start"; }
+        if (chip9 && !/e-mail/i.test(chip9.textContent || "")) { b9.insertBefore(chip9, left9); chip9.style.alignSelf = "flex-start"; } /* newsletter ma ten sam gradient, a etykieta „Twój e-mail” zostaje nad polem */
         right9.style.width = "100%";
         right9.style.alignItems = "stretch";
         if (btn9) {
@@ -3089,7 +3108,7 @@ function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + enc
       b9.style.flexDirection = "column";
       b9.style.alignItems = "stretch";
       b9.style.gap = "16px";
-      if (chip9) { b9.insertBefore(chip9, left9); chip9.style.alignSelf = "flex-start"; }
+      if (chip9 && !/e-mail/i.test(chip9.textContent || "")) { b9.insertBefore(chip9, left9); chip9.style.alignSelf = "flex-start"; } /* newsletter ma ten sam gradient, a etykieta „Twój e-mail” zostaje nad polem */
       right9.style.width = "100%";
       right9.style.alignItems = "stretch";
       if (btn9) {

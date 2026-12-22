@@ -144,9 +144,16 @@
       return el;
     };
     while (bodyC.firstChild) bodyC.removeChild(bodyC.firstChild);
-    body.split(/\n\s*\n/).forEach(function (block) {
-      block = block.trim();
-      if (!block) return;
+    /* jak w generuj.mjs: tytułu z początku Dokumentu nie powtarzamy pod H1, a długie zdanie w stylu nagłówka jest akapitem */
+    var slowa = function (s) { return (s || "").toLowerCase().match(/[a-ząćęłńóśźż0-9]+/g) || []; };
+    var bloki = body.split(/\n\s*\n/).map(function (b) { return b.trim(); }).filter(Boolean);
+    var m1 = /^#{2,3} (.+)$/.exec(bloki[0] || "");
+    if (m1) {
+      var wa = slowa(m1[1]), wb = slowa(meta.tytul);
+      if (wa.filter(function (w) { return wb.indexOf(w) > -1; }).length / Math.max(wa.length, wb.length, 1) >= 0.8) bloki.shift();
+    }
+    bloki.forEach(function (block) {
+      if (/^#{2,3} [^\n]{120,}\.$/.test(block)) block = block.replace(/^#+ /, "");
       if (block.indexOf("### ") === 0 && block.indexOf("\n") === -1) { bodyC.appendChild(mk.h3(block.slice(4))); return; }
       if (block.indexOf("## ") === 0 && block.indexOf("\n") === -1) { bodyC.appendChild(mk.h2(block.slice(3))); return; }
       var im = /^!\[([^\]]*)\]\(([^)\s]+)\)$/.exec(block);

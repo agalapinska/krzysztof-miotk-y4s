@@ -152,7 +152,7 @@ function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + enc
       grid.forEach(function (card, i) {
         var a = i < PAGE ? list[state.page * PAGE + i] : null;
         if (!a) { card.style.display = "none"; card._href = ""; return; }
-        card.style.display = "";
+        card.style.display = "flex"; /* pusty zapis kasował układ karty i odstępy między tekstami */
         var meta = leaf(card, function (t) { return /·/.test(t); });
         var kids = Array.prototype.filter.call(card.children, function (c) { return (c.textContent || "").trim(); });
         if (meta) meta.innerText = (a.kategoria || "").toUpperCase() + "  ·  " + fmtDate(a.data) + "  ·  " + (a.czas_czytania || "") + " MIN";

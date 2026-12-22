@@ -252,6 +252,14 @@ function build(T, tplHtml, meta) {
       else tokens.push({ t: "p", x: l });
     });
   });
+  // Dokument zaczyna się czasem od tytułu, a ten stoi już w H1, więc nagłówka z tytułem nie powtarzamy.
+  // Zdanie zapisane stylem nagłówka (długie, z kropką na końcu) jest akapitem.
+  const slowa = (s) => plain(s).toLowerCase().match(/[a-ząćęłńóśźż0-9]+/g) || [];
+  if (tokens[0] && /^h[23]$/.test(tokens[0].t)) {
+    const a = slowa(tokens[0].x), b = slowa(meta.tytul);
+    if (a.filter((w) => b.includes(w)).length / Math.max(a.length, b.length, 1) >= 0.8) tokens.shift();
+  }
+  tokens.forEach((k) => { if (/^h[23]$/.test(k.t) && k.x.length > 120 && /\.\s*$/.test(k.x)) k.t = "p"; });
   // Obrazy i wykresy wpisywane w treści jako zwykłe akapity (da się je wpisać w Dokumencie Google):
   //   [obraz: plik.png | Podpis pod obrazem]      → plik z assets/tresc/<slug>/ (albo pełna ścieżka / adres)
   //   [wykres: Tytuł wykresu]                      → kolejne akapity „Etykieta | 82%” to słupki,
