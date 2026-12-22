@@ -1320,7 +1320,7 @@ function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + enc
   function serviceCardTarget(el) {
     var node = el.parentElement;
     for (var i = 0; i < 6 && node; i++) {
-      var txt = node.textContent || "";
+      var txt = (node.textContent || "").replace(/\u00a0/g, " "); /* „Konsultacje i mentoring”: po „i” stoi twarda spacja i bez zamiany karta trafiała do innej usługi */
       for (var j = 0; j < PAGE_NAMES.length; j++) {
         if (txt.indexOf(PAGE_NAMES[j]) !== -1) return PAGES[PAGE_NAMES[j]];
       }
