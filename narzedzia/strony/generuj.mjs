@@ -22,7 +22,7 @@ const AUTHOR = {
 };
 // Widoczna lista linków w stopce każdej strony: prawdziwe <a href> w HTML dla botów bez JavaScriptu
 // (menu i kafelki dostają linki dopiero w przeglądarce, w pen-fx.js). Wstawiana między znacznikami, więc idempotentna.
-const MAPA = [["Strona główna", "/"], ["Usługi", "/uslugi.html"], ["Badania UX", "/badania-ux.html"], ["Audyt UX", "/audyt-ux.html"],
+const MAPA = [["Strona główna", "/"], ["Usługi", "/uslugi.html"], ["Badania UX", "/badania-ux.html"], ["Strategia w biznesie", "/strategia-w-biznesie.html"], ["Audyt UX", "/audyt-ux.html"],
   ["Segmentacja klientów", "/segmentacja-klientow.html"], ["Zewnętrzny dyrektor UX", "/dyrektor-ux.html"],
   ["Konsultacje i mentoring", "/konsultacje-i-mentoring.html"], ["Wystąpienia i szkolenia", "/wystapienia-i-szkolenia.html"],
   ["Artykuły", "/artykuly.html"], ["Case studies", "/case-studies.html"], ["Kontakt", "/kontakt.html"], ["Polityka prywatności", "/polityka-prywatnosci/"]];
@@ -65,7 +65,7 @@ const TYPES = [
   { key: "a", gid: "0", tpl: "artykul.html", prefix: "artykul-", list: "artykuly.html", section: "kategoria", label: "Artykuł" },
   { key: "c", gid: "770001", tpl: "case-study.html", prefix: "case-study-", list: "case-studies.html", section: "branza", label: "Case study" },
 ];
-const STATIC_PAGES = ["", "uslugi.html", "badania-ux.html", "dyrektor-ux.html", "segmentacja-klientow.html", "audyt-ux.html",
+const STATIC_PAGES = ["", "uslugi.html", "badania-ux.html", "strategia-w-biznesie.html", "dyrektor-ux.html", "segmentacja-klientow.html", "audyt-ux.html",
   "konsultacje-i-mentoring.html", "wystapienia-i-szkolenia.html", "artykuly.html", "case-studies.html", "kontakt.html", "polityka-prywatnosci/"];
 
 // --- te same reguły co w js/artykul.js ---
@@ -464,6 +464,17 @@ function build(T, tplHtml, meta) {
     '<p class="km-autor-w">Więcej: ' + AUTOR_LINKI.map(([t, u]) => '<a href="' + u + '" target="_blank" rel="noopener">' + t + '</a>').join(" · ") + '</p>' +
     (T.key === "a" ? '<p class="km-autor-ai">' + AUTOR_NOTA_AI + '</p>' : '') + '</div>';
   bodyC.appendChild(ab);
+  // Karty pod treścią: następne teksty z linkami już w HTML (dla botów bez JS). artykul.js / case-study.js liczą je tak samo.
+  const seq = WIERSZE[T.key].slice().sort((a, b) => (b.data || "").localeCompare(a.data || ""));
+  const ci = seq.findIndex((a) => a.slug === meta.slug);
+  document.querySelectorAll('[data-pencil-name="Kolejne"] [data-pencil-name="Tytuł"]').forEach((t, i) => {
+    const card = t.parentElement, a = i + 1 < seq.length ? seq[(ci + 1 + i) % seq.length] : null;
+    if (!a) { card.remove(); return; }
+    t.innerHTML = `<a href="${T.prefix}${a.slug}.html" style="color: inherit; text-decoration: none">${esc(plain(a.tytul))}</a>`;
+    const z = q("Zajawka", card), m = q("Meta", card);
+    if (z) z.textContent = a.zajawka || "";
+    if (m) m.textContent = `${((T.key === "a" ? a.kategoria : a.branza) || "").toUpperCase()}  ·  ${fmtDate(a.data)}  ·  ${a.czas_czytania || ""} MIN`;
+  });
   return withMapa("<!doctype html>\n" + document.documentElement.outerHTML + "\n");
 }
 
@@ -536,8 +547,8 @@ for (const T of TYPES) {
 {
   const arts = (await load("0")).filter((m) => slugOk(m.slug) && pickTresc(m))
     .sort((a, b) => (b.data || "").localeCompare(a.data || ""));
-  const LEAF = /(>\s*)((?:<a [^>]*>)?[^<]*?(?:<\/a>)?)(\s*<\/div>)/g;
-  for (const page of ["index.html", "audyt-ux.html", "badania-ux.html", "dyrektor-ux.html", "konsultacje-i-mentoring.html", "segmentacja-klientow.html", "wystapienia-i-szkolenia.html"]) {
+  const LEAF = /(>\s*)((?:<a [^>]*>)?[^<]*?(?:<\/a>)?)(\s*<\/(?:div|h3)>)/g; // tytuł karty to <h3>, reszta <div>
+  for (const page of ["index.html", "audyt-ux.html", "badania-ux.html", "dyrektor-ux.html", "konsultacje-i-mentoring.html", "segmentacja-klientow.html", "strategia-w-biznesie.html", "wystapienia-i-szkolenia.html"]) {
     const p = join(ROOT, page);
     if (!existsSync(p)) continue;
     const old = readFileSync(p, "utf8");
@@ -582,7 +593,7 @@ for (const T of TYPES) {
     let html = old;
     const swap = (name, nth, inner) => {
       let k = -1;
-      html = html.replace(new RegExp(`(data-pencil-name="${name}"[^>]*>)([\\s\\S]*?)(</div>)`, "g"), (m, a, _b, c) => (++k === nth ? a + inner + c : m));
+      html = html.replace(new RegExp(`(data-pencil-name="${name}"[^>]*>)([\\s\\S]*?)(</(?:div|h[1-6])>)`, "g"), (m, a, _b, c) => (++k === nth ? a + inner + c : m));
     };
     if (fT && featured) {
       swap("FTytuł", 0, fT.innerHTML);
@@ -615,19 +626,19 @@ for (const T of TYPES) {
     const featured = cases.find((a) => /^tak$/i.test(a.wyrozniony || "")) || cases[0];
     const rest = cases.filter((a) => a !== featured);
     const old = readFileSync(lp, "utf8");
-    // [początek, koniec) elementu <div> o danej nazwie Pencil (n-te wystąpienie) – liczenie zagnieżdżeń <div>
+    // [początek, koniec) elementu o danej nazwie Pencil (n-te wystąpienie) – liczenie zagnieżdżeń jego znacznika (<div>, tytuły to <h2>)
     const span = (html, name, nth = 0, from = 0) => {
       let at = from;
       for (let k = 0; k <= nth; k++) { at = html.indexOf(`data-pencil-name="${name}"`, at); if (at < 0) return null; at++; }
-      const start = html.lastIndexOf("<div", at);
-      const re = /<div\b|<\/div>/g; re.lastIndex = start; let depth = 0, m;
-      while ((m = re.exec(html))) { depth += m[0] === "</div>" ? -1 : 1; if (!depth) return [start, re.lastIndex]; }
+      const start = html.lastIndexOf("<", at), tag = /^<([a-z][a-z0-9]*)/i.exec(html.slice(start, start + 12))[1];
+      const re = new RegExp(`<${tag}\\b|</${tag}>`, "g"); re.lastIndex = start; let depth = 0, m;
+      while ((m = re.exec(html))) { depth += m[0][1] === "/" ? -1 : 1; if (!depth) return [start, re.lastIndex]; }
       return null;
     };
     const setLeaf = (frag, name, inner) => {
       const s = span(frag, name); if (!s) return frag;
       const open = frag.indexOf(">", frag.indexOf(`data-pencil-name="${name}"`)) + 1;
-      return frag.slice(0, open) + inner + frag.slice(s[1] - 6);
+      return frag.slice(0, open) + inner + frag.slice(frag.lastIndexOf("</", s[1] - 1));
     };
     const link = (a) => `<a href="case-study-${a.slug}.html" style="color: inherit; text-decoration: none">${esc(plain(a.tytul))}</a>`;
     const meta = (a) => `${(a.branza || "").toUpperCase()}  ·  ${fmtDate(a.data)}  ·  ${a.czas_czytania || ""} MIN`;
@@ -676,7 +687,7 @@ for (const T of TYPES) {
     desc: ((/<meta name="description" content="([^"]*)"/.exec(html) || [])[1] || "").replace(/&quot;/g, '"').replace(/&amp;/g, "&"),
   });
   const crumbs = (...items) => ({ "@type": "BreadcrumbList", itemListElement: items.map(([n, u], i) => ({ "@type": "ListItem", position: i + 1, name: n, item: SITE + u })) });
-  const USLUGI = ["badania-ux.html", "audyt-ux.html", "segmentacja-klientow.html", "dyrektor-ux.html", "konsultacje-i-mentoring.html", "wystapienia-i-szkolenia.html"];
+  const USLUGI = ["badania-ux.html", "strategia-w-biznesie.html", "audyt-ux.html", "segmentacja-klientow.html", "dyrektor-ux.html", "konsultacje-i-mentoring.html", "wystapienia-i-szkolenia.html"];
   const itemList = (urls) => ({ "@type": "ItemList", itemListElement: urls.map(([n, u], i) => ({ "@type": "ListItem", position: i + 1, name: n, url: SITE + u })) });
   const listOf = async (gid, prefix) => (await load(gid)).filter((m) => slugOk(m.slug) && pickTresc(m))
     .sort((a, b) => (b.data || "").localeCompare(a.data || "")).map((m) => [plain(m.tytul), `${prefix}${m.slug}.html`]);

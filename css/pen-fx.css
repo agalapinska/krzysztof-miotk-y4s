@@ -401,6 +401,15 @@ body.km-mob [data-pencil-name="Wiersz cennika"] > div:last-child { font-size: 20
 .km-a { color: inherit; text-decoration: none; font: inherit; letter-spacing: inherit; }
 .km-a:focus-visible, [data-km-kb]:focus-visible { outline: 2px solid #5205E7; outline-offset: 3px; }
 
+/* Skala nagłówków (22.12.2026): jeden poziom = jeden wygląd, bez ścieśniania liter.
+   Strony usług i kontakt (style w HTML): H1 56/60, H2 40/44, H3 24/28; na telefonie 40, 32, 24 (mapa rozmiarów w pen-fx.js).
+   Artykuły i case studies (reguły niżej): H1 36/44, nagłówki pod treścią 28/34, H2 24/31, H3 19/26; na telefonie 28, 24, 22, 18.
+   Strona główna trzyma skalę z projektu: 56, 40, 32 i 28.
+   Nagłówek w kilku wierszach łamie się na równe wiersze, bez jednego słowa na końcu (poza tytułem i treścią artykułu). */
+[data-pencil-name="agalapinska.github.io"] :is(h1,h2,h3),[data-pencil-name^="Podstrona"]:not([data-pencil-name$="(szablon)"]) :is(h1,h2,h3),[data-pencil-name="Artykuł CTA"] :is(h2,h3),[data-pencil-name="Footer"] h2{text-wrap:balance}
+/* Tytuł i śródtytuły tekstu: bez jednego słowa w ostatnim wierszu */
+[data-pencil-name="Artykuł Header"] h1,[data-pencil-name="Artykuł Body"] :is(h2,h3){text-wrap:pretty}
+
 /* Treść artykułu: wyróżnienie (> ) i tabela (| ) z generuj.mjs */
 .km-wyr{box-sizing:border-box;width:760px;max-width:100%;margin:6px 0;padding:20px 24px;border-left:4px solid #5205E7;background:#F3EEFF;color:#15172C;font-family:Inter,system-ui,sans-serif;font-size:20px;line-height:32px;font-weight:500}
 .km-tab{box-sizing:border-box;width:760px;max-width:100%;overflow-x:auto;margin:6px 0}
@@ -435,10 +444,39 @@ body.km-mob [data-pencil-name="Wiersz cennika"] > div:last-child { font-size: 20
   [data-pencil-name="Artykuł Body"]>.km-wyr{font-size:16px;line-height:26px}
   [data-pencil-name="Artykuł Header"] [data-pencil-name="H1"]{font-size:28px!important;line-height:34px!important}
 }
-/* Opinie na stronach usług: pasek kart miał szerokość wszystkich opinii (1685 px), więc przycisk „Napisz o referencje” wychodził poza ekran */
-[data-pencil-name="Frame 664"]{max-width:100%}
+/* Nagłówki pod treścią (CTA, kolejne teksty, stopka) stoją niżej niż tytuł, więc nie mogą być od niego większe.
+   Tytuł i treść są w rzeczywistych pikselach, a ta część strony rośnie razem z oknem; dzielenie przez --km-z
+   (pen-fx.js, fit) daje jej nagłówkom tę samą miarę. */
+[data-pencil-name="Artykuł CTA"] [data-pencil-name="CTA H"],[data-pencil-name="Artykuł CTA"] [data-pencil-name="Kolejne H"],
+[data-pencil-name^="Podstrona — Artykuł ("] [data-pencil-name="Footer"] h2,[data-pencil-name^="Podstrona — Case study ("] [data-pencil-name="Footer"] h2{font-size:calc(28px/var(--km-z,1))!important;line-height:calc(34px/var(--km-z,1))!important;letter-spacing:0!important}
+.km-cta-sub,[data-pencil-name^="Podstrona — Artykuł ("] [data-pencil-name="Footer"] h2+div,[data-pencil-name^="Podstrona — Case study ("] [data-pencil-name="Footer"] h2+div{font-size:calc(18px/var(--km-z,1))!important;line-height:calc(28px/var(--km-z,1))!important}
+.km-cta-sub{width:100%;padding:10px 0 18px;font-family:Inter,system-ui,sans-serif;color:#3a3d52}
+body.km-mob [data-pencil-name="Artykuł CTA"] [data-pencil-name="CTA H"],body.km-mob [data-pencil-name="Artykuł CTA"] [data-pencil-name="Kolejne H"],
+body.km-mob [data-pencil-name^="Podstrona — Artykuł ("] [data-pencil-name="Footer"] h2,body.km-mob [data-pencil-name^="Podstrona — Case study ("] [data-pencil-name="Footer"] h2{font-size:24px!important;line-height:30px!important}
+/* Karty kolejnych tekstów: w oknie węższym niż 1440 px nie maleją razem ze stroną (przy 1024 px tytuł miał 13 px, a opis 10 px obok treści 16 px) */
+body:not(.km-mob) [data-pencil-name="Kolejne"] [data-pencil-name="Tytuł"]{font-size:max(19px,calc(19px/var(--km-z,1)))!important;line-height:1.3!important}
+body:not(.km-mob) [data-pencil-name="Kolejne"] :is([data-pencil-name="Zajawka"],[data-pencil-name="CTA"]){font-size:max(14px,calc(14px/var(--km-z,1)))!important;line-height:1.45!important}
+body:not(.km-mob) [data-pencil-name="Kolejne"] [data-pencil-name="Meta"]{font-size:max(14px,calc(11px/var(--km-z,1)))!important}
+/* Nagłówek z makiety mobilnej, którego nie ma na desktopowej: na komputerze zostaje tylko w strukturze strony (Google, czytniki ekranu) */
+body:not(.km-mob) .km-h-mob{position:absolute!important;width:1px!important;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 /* Okruszki (Start/ Usługi/ …) w jednej linii z tytułem: na oknach od 1480 px marginesy rosną do 140 px, a sztywne 1240 px wychodziło w lewo */
 [data-pencil-name="Frame 690"]{max-width:100%}
+/* Telefon: okruszki od lewej jak tytuł, a para przycisków pod tytułem usługi na pełną szerokość (była wcięta, każdy przycisk innej szerokości) */
+body.km-mob [data-pencil-name="Frame 690"]{width:100%!important}
+body.km-mob div:has(>[data-pencil-name="Primary button"]):has(>[data-pencil-name="Napisz wiadomość"]){width:100%!important;align-items:stretch!important}
+body.km-mob div:has(>[data-pencil-name="Napisz wiadomość"])>:is([data-pencil-name="Primary button"],[data-pencil-name="Napisz wiadomość"],[data-pencil-name="Wyceń projekt"]){width:100%!important;align-items:center!important}
+body.km-mob div:has(>[data-pencil-name="Napisz wiadomość"])>[data-pencil-name="Primary button"]>:first-child{flex:1 1 0!important;justify-content:center!important}
+/* Opinie na stronach usług: pasek kart miał szerokość wszystkich opinii (1685 px), więc przycisk „Napisz o referencje” wychodził poza ekran */
+[data-pencil-name="Frame 664"]{max-width:100%}
+/* Telefon: „Potrzebujesz referencji?” od lewej, jak reszta nagłówków (na komputerze blok stoi po prawej) */
+body.km-mob div:has(>:is(h2,h3,div)+[data-pencil-name="button"]>[data-pencil-name="Prześlij"]){align-items:stretch!important}
+/* Cytat pod nagłówkiem „Moja oferta”: mniejszy niż tytuł strony i nagłówki sekcji, więc nie udaje nagłówka */
+.km-motto{box-sizing:border-box;width:100%;max-width:820px;margin:0;padding:2px 0 2px 24px;border-left:4px solid #5205E7}
+.km-motto p{margin:0;font-family:Nexa,system-ui,sans-serif;font-size:28px;line-height:38px;color:#15172C;text-wrap:balance}
+.km-motto footer{margin-top:10px;font-family:Inter,system-ui,sans-serif;font-size:17px;line-height:26px;color:#585B6E}
+body.km-mob .km-motto{padding-left:18px}
+body.km-mob .km-motto p{font-size:21px;line-height:30px}
+body.km-mob .km-motto footer{font-size:16px;line-height:24px}
 /* „Dlaczego warto…”: bez tego ostatnie słowo („mną?”) zostaje samo w drugim wierszu */
 .km-dlaczego{text-wrap:balance}
 /* Telefon, góra stron usług i Kontaktu (wg projektu mobile): okruszki do lewej, przyciski na pełną szerokość.
@@ -530,7 +568,8 @@ body.km-mob [data-pencil-name="Frame 664"]>div:last-child{align-items:flex-start
 .km-cs-proces>li:last-child{padding-bottom:0}
 .km-cs-proces>li:last-child::before{display:none}
 .km-cs-proces section{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:10px}
-.km-cs-proces h3{font-family:Nexa,system-ui,sans-serif;font-weight:400;font-size:19px;line-height:26px;color:#15172C;padding-top:3px}
+.km-cs-proces h3,.km-cs-efekty h3{font-family:Nexa,system-ui,sans-serif;font-weight:400;font-size:19px;line-height:26px;color:#15172C}
+.km-cs-proces h3{padding-top:3px}
 .km-cs h4{font-size:16px;line-height:24px;font-weight:600;color:#15172C}
 /* cytaty */
 .km-cs-cytat{padding:2px 0 2px 22px;border-left:3px solid #A399FD}
@@ -542,15 +581,13 @@ body.km-mob [data-pencil-name="Frame 664"]>div:last-child{align-items:flex-start
 .km-cs-efekty{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .km-cs-efekty>li{display:flex;flex-direction:column;gap:8px;padding:18px 20px 20px;background:#F3EEFF;border-left:3px solid #5205E7}
 .km-cs-efekty>li:last-child:nth-child(odd){grid-column:1/-1}
-.km-cs-efekty h3{font-size:17px;line-height:24px;font-weight:600;color:#15172C}
 .km-cs-efekty p,.km-cs-efekty .km-cs-ul{font-size:15px;line-height:24px;color:#3A3D52}
 /* lekcja i rekomendacja klienta */
 .km-cs-lekcja,.km-cs-rek{display:flex;flex-direction:column;gap:10px;margin-top:14px;padding:24px 28px 26px}
 .km-cs-lekcja{background:#15172C;color:#E4E2F0}
-.km-cs-lekcja h2,.km-cs-rek h2{margin:0;font-family:Nexa,system-ui,sans-serif;font-weight:400;font-size:22px;line-height:29px}
+.km-cs-lekcja h2,.km-cs-rek h2{margin:0;font-family:Nexa,system-ui,sans-serif;font-weight:400;font-size:24px;line-height:31px;color:#15172C}
 .km-cs-lekcja h2{color:#fff}
 .km-cs-rek{background:#F3EEFF}
-.km-cs-rek h2{font-family:"Geist Mono",ui-monospace,monospace;font-size:12px;line-height:18px;letter-spacing:1px;text-transform:uppercase;color:#5205E7}
 .km-cs-rek .km-cs-cytat{padding-left:0;border-left:0}
 .km-cs-rek .km-cs-cytat footer{font-family:Inter,system-ui,sans-serif;font-size:14px;line-height:21px;letter-spacing:0;text-transform:none;color:#3A3D52;margin-top:10px}
 /* wykres słupkowy i obrazy (działają też w artykułach) */
@@ -587,6 +624,8 @@ body.km-mob [data-pencil-name="Frame 664"]>div:last-child{align-items:flex-start
   .km-cs-toc a:hover{color:#5205E7}
   .km-cs-toc a.is-on{border-left-color:#5205E7;color:#15172C;font-weight:600}
 }
+/* wąski ekran: te same rozmiary co śródtytuły artykułu */
+@media (max-width:640px){.km-cs-lekcja h2,.km-cs-rek h2{font-size:22px;line-height:29px}.km-cs-proces h3,.km-cs-efekty h3{font-size:18px;line-height:25px}}
 /* telefon (tryb km-mob z pen-fx.js) */
 body.km-mob .km-cs-liczby{grid-template-columns:1fr 1fr}
 body.km-mob .km-cs-liczby li{grid-column:auto!important}

@@ -5,6 +5,13 @@ function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + enc
   "use strict";
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  /* Elementy z napisami z eksportu Pencil: bloki i nagłówki. h3 tylko z rozmiarem wpisanym w HTML; śródtytuły z treści
+     artykułów (.km-h3), case studies i FAQ mają własne reguły w CSS, więc skrypt ich nie przestawia. */
+  var TXT = "div, h1, h2, h3[style]:not(.km-h3)";
+  var TXT_B = "body div, body h1, body h2, body h3[style]:not(.km-h3)";
+  /* dziecko, które czyni z elementu kontener (tytuły kart to h3, wcześniej div) */
+  function kmBlok(c) { return c.tagName === "DIV" || c.tagName === "H3"; }
+
   /* --- 0. Pełna szerokość ekranu: skala proporcjonalna + marginesy 140px ≥1480px.
          Poniżej 768px: tryb mobilny — baza 430px + linearyzacja layoutu (0b). --- */
   var MOBILE_BP = 900, MBASE = 430;
@@ -41,7 +48,7 @@ function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + enc
     var padEls = null;
     function collectPads() {
       padEls = [];
-      document.querySelectorAll("div, h1, h2").forEach(function (el) {
+      document.querySelectorAll(TXT).forEach(function (el) {
         if (el.offsetWidth < designW - 200) return;
         var cs = getComputedStyle(el);
         if (cs.paddingLeft === "100px" && cs.paddingRight === "100px") padEls.push(el);
@@ -175,7 +182,7 @@ function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + enc
       a.data = a.data.replace(/\s*$/, " ");
       br.style.display = "none";
     });
-    document.querySelectorAll("body div, body h1, body h2").forEach(function (el) {
+    document.querySelectorAll(TXT_B).forEach(function (el) {
       if (el.children.length !== 1) return;
       var h = /px/.test(el.style.height || "") ? parseFloat(el.style.height) : 0;
       if (!h || h > 100 || getComputedStyle(el).position !== "relative") return;
@@ -190,9 +197,9 @@ function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + enc
       el.style.height = "auto";
       el.style.width = "auto";
     });
-    document.querySelectorAll("body div, body h1, body h2").forEach(function (el) {
+    document.querySelectorAll(TXT_B).forEach(function (el) {
       if (el.offsetWidth < 1200) return;
-      var kids = Array.prototype.filter.call(el.children, function (k) { return k.tagName === "DIV"; });
+      var kids = Array.prototype.filter.call(el.children, kmBlok);
       if (kids.length < 2) return;
       var abs = kids.filter(function (k) { return getComputedStyle(k).position === "absolute"; });
       if (abs.length !== kids.length) return;
@@ -203,13 +210,13 @@ function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + enc
       el.style.padding = "40px 20px";
       kids.forEach(function (k) { k.style.position = "static"; k.style.left = ""; k.style.top = ""; });
     });
-    var divs = Array.prototype.slice.call(document.querySelectorAll("body div, body h1, body h2"));
+    var divs = Array.prototype.slice.call(document.querySelectorAll(TXT_B));
     var meta = [];
     divs.forEach(function (el) {
       var cs = getComputedStyle(el);
       var kids = Array.prototype.filter.call(el.children, function (k) {
         if (/^Wave/.test(k.getAttribute && k.getAttribute("data-pencil-name") || "")) return false;
-        return k.tagName === "DIV" || k.tagName === "H1" || k.tagName === "H2" || k.tagName === "IMG" || k.tagName === "svg";
+        return kmBlok(k) || k.tagName === "H1" || k.tagName === "H2" || k.tagName === "IMG" || k.tagName === "svg";
       });
       meta.push({
         el: el, w: el.offsetWidth, kids: kids,
@@ -240,9 +247,9 @@ function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + enc
     });
     /* Typografia mobile wg projektu Pen (Mobile — Strona główna):
        hero 56→40, nagłówki 40→32, tytuły kart 32→24, kroki 36→28, duże liczby →64 */
-    document.querySelectorAll("body div, body h1, body h2").forEach(function (el) {
+    document.querySelectorAll(TXT_B).forEach(function (el) {
       if (inCanvas(el)) return;
-      if (Array.prototype.some.call(el.children, function (c) { return c.tagName === "DIV"; })) return;
+      if (Array.prototype.some.call(el.children, kmBlok)) return;
       var st = el.getAttribute("style") || "";
       var fm = /font-size:\s*([\d.]+)px/.exec(st);
       if (!fm) return;
@@ -267,7 +274,7 @@ function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + enc
       if (ls) el.style.letterSpacing = (Math.round(parseFloat(ls[1]) * ratio * 100) / 100) + "px";
     });
     /* statystyki (liczba + opis): wiersz z liczbą 28px/120px — wg projektu mobile */
-    document.querySelectorAll("body div, body h1, body h2").forEach(function (el) {
+    document.querySelectorAll(TXT_B).forEach(function (el) {
       if (el.children.length || inCanvas(el)) return;
       var t = (el.textContent || "").replace(/ /g, " ").trim();
       if (!/^#?\d[\d\s]*(?:[–-]\s*\d[\d\s]*)?(?:\+|tyg\.)?$/.test(t)) return;
@@ -332,7 +339,7 @@ function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + enc
       if (im.offsetWidth > CONTENT) { im.style.maxWidth = "100%"; im.style.height = "auto"; }
     });
     /* usztywnione wysokości: tekst po przełamaniu linii rośnie zamiast nachodzić */
-    document.querySelectorAll("body div, body h1, body h2").forEach(function (el) {
+    document.querySelectorAll(TXT_B).forEach(function (el) {
       if (inCanvas(el)) return;
       if (!/height:\s*[\d.]+px/.test(el.getAttribute("style") || "")) return;
       if (getComputedStyle(el).overflow === "hidden") return;
@@ -377,7 +384,7 @@ function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + enc
     var panel = document.createElement("div");
     panel.className = "km-mobnav";
     var PATH9 = location.pathname.split("/").pop() || "index.html";
-    var ACTIVE9 = /^(uslugi|badania-ux|segmentacja-klientow|audyt-ux|dyrektor-ux|konsultacje-i-mentoring|wystapienia-i-szkolenia)\.html$/.test(PATH9) ? "Moja Oferta"
+    var ACTIVE9 = /^(uslugi|badania-ux|strategia-w-biznesie|segmentacja-klientow|audyt-ux|dyrektor-ux|konsultacje-i-mentoring|wystapienia-i-szkolenia)\.html$/.test(PATH9) ? "Moja Oferta"
       : /^case-stud/.test(PATH9) ? "Case Study"
       : /^artykul/.test(PATH9) ? "Artykuły"
       : /^kontakt\.html$/.test(PATH9) ? "Kontakt" : "";
@@ -434,7 +441,7 @@ function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + enc
         var card2 = row.closest(".km-metal-fx") || srow || col;
         if (card2) {
           var kl = null;
-          card2.querySelectorAll("div, h1, h2").forEach(function (d) {
+          card2.querySelectorAll(TXT).forEach(function (d) {
             if (!kl && !textCol.contains(d) && d.children.length === 0 && /^Przykładowi klienci/.test((d.textContent || "").replace(/ /g, " ").trim())) kl = d;
           });
           if (kl) { kl.style.width = "auto"; textCol.appendChild(kl); }
@@ -484,9 +491,9 @@ function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + enc
       [/^Poznaj mnie od innej strony/, "40px 20px", "20px"]
     ].forEach(function (sp) {
       var h = null;
-      document.querySelectorAll("div, h1, h2").forEach(function (d) {
+      document.querySelectorAll(TXT).forEach(function (d) {
         if (h) return;
-        if (Array.prototype.some.call(d.children, function (c) { return c.tagName === "DIV"; })) return;
+        if (Array.prototype.some.call(d.children, kmBlok)) return;
         if (sp[0].test(NRM(d.textContent))) h = d;
       });
       if (!h) return;
@@ -505,7 +512,7 @@ function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + enc
     /* sekcja „Od pytania biznesowego…" wg HOOxu: teksty 18/27, ikony 34 */
     (function () {
       var h8 = null;
-      document.querySelectorAll("div, h1, h2").forEach(function (d) {
+      document.querySelectorAll(TXT).forEach(function (d) {
         if (!h8 && /^Od pytania biznesowego/.test((d.textContent || "").replace(/\u00A0/g, " ").trim()) && !d.querySelector("div")) h8 = d;
       });
       if (!h8) return;
@@ -525,7 +532,7 @@ function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + enc
     /* demo raportu: button „Pobierz Demo Raportu" pod kolażem (wg projektu mobile) */
     (function () {
       var dl = null;
-      document.querySelectorAll("div, h1, h2").forEach(function (d) {
+      document.querySelectorAll(TXT).forEach(function (d) {
         if (!dl && d.offsetHeight > 30 && d.offsetHeight < 90 && d.querySelector("svg") && /background-color/.test(d.getAttribute("style") || "") && /^Pobierz Demo Raportu/.test((d.textContent || "").replace(/ /g, " ").trim())) dl = d;
       });
       var anim = document.querySelector('[data-pencil-name="animation"]');
@@ -544,7 +551,7 @@ function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + enc
     /* newsletter „Raporty i artykuły": ciasny panel, input nad buttonem (wg projektu mobile) */
     (function () {
       var t = null;
-      document.querySelectorAll("div, h1, h2").forEach(function (d) {
+      document.querySelectorAll(TXT).forEach(function (d) {
         if (!t && d.children.length === 0 && /^Raporty i artykuły$/.test((d.textContent || "").replace(/ /g, " ").trim())) t = d;
       });
       if (!t) return;
@@ -554,7 +561,7 @@ function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + enc
       panel.style.padding = "40px 20px";
       panel.style.width = "100%";
       var zap = null;
-      panel.querySelectorAll("div, h1, h2").forEach(function (d) {
+      panel.querySelectorAll(TXT).forEach(function (d) {
         if (!zap && /^Zapisz się$/.test((d.textContent || "").replace(/ /g, " ").trim()) && d.children.length <= 1) zap = d;
       });
       var btn = zap && zap.closest('div[style*="background-color"]') !== zap ? zap.parentElement : zap;
@@ -581,13 +588,13 @@ function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + enc
     /* karuzela case: ciaśniejsze karty, strzałki ciemne/na środku/120%, 40px do końca sekcji */
     (function () {
       var h = null;
-      document.querySelectorAll("div, h1, h2").forEach(function (d) {
+      document.querySelectorAll(TXT).forEach(function (d) {
         if (!h && d.children.length === 0 && /^Kilka historii/.test((d.textContent || "").replace(/ /g, " ").trim())) h = d;
       });
       if (!h) return;
       var sec = h.parentElement;
       sec.style.paddingBottom = "40px";
-      sec.querySelectorAll("div, h1, h2").forEach(function (d) {
+      sec.querySelectorAll(TXT).forEach(function (d) {
         var cs = getComputedStyle(d);
         var pl = parseFloat(cs.paddingLeft) || 0, pt = parseFloat(cs.paddingTop) || 0;
         if (pl >= 36 && d.offsetWidth < 420 && d !== sec) {
@@ -650,9 +657,9 @@ function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + enc
     })();
     /* podstrony usług (template TxBlS): stat „Ponad X…" jako wiersz liczba+opis */
     var kmStatDone = false;
-    document.querySelectorAll("div, h2").forEach(function (el) {
+    document.querySelectorAll(TXT).forEach(function (el) {
       if (kmStatDone || el._kmStat) return;
-      if (Array.prototype.some.call(el.children, function (c) { return c.tagName === "DIV"; })) return;
+      if (Array.prototype.some.call(el.children, kmBlok)) return;
       var t = (el.textContent || "").replace(/ /g, " ").trim();
       var m = /^Ponad\s+([\d\s]+?)\s+(\D.{8,})$/.exec(t);
       if (!m) return;
@@ -756,9 +763,9 @@ function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + enc
         if (t.length > 60 && parseFloat(getComputedStyle(d).fontSize) >= 16) desc = d;
       });
       var CS = [
-        { t: "Apteka Gemini — Badania RITE", d: "Czyli szybka walidacja 7 koncepcji procesu, aby połączyć ograniczenia prawne, wymogi biznesowe i trendy UX-owe. W 2 tygodnie zbadałem 7 koncepcji designu. Efekty nie wymagają zmian już od kilku lat.", slug: "gemini-badania-rite" },
-        { t: "Marka premium — Audyt UX i 24 wywiady", d: "Audyt UX i wywiady z kupującymi pokazały, dlaczego klienci kupowali tańsze produkty u konkurencji. Nowa komunikacja podniosła konwersję z reklamy na kartę produktu o blisko 40%.", slug: "marka-premium-meble-audyt-ux-i-badania" },
-        { t: "OLX — Segmentacja behawioralna", d: "Połączenie danych behawioralnych z wywiadami pogłębionymi w jedną mapę segmentów, która uporządkowała roadmapę zespołu.", slug: "olx-segmentacja-klientow" }
+        { t: "Apteka Gemini: 7\u00a0koncepcji w\u00a014\u00a0dni", d: "Plan zakładał 3\u00a0koncepcje w\u00a0miesiąc. Metodą RITE przebadaliśmy 7\u00a0w\u00a02\u00a0tygodnie, a\u00a0wybrana działa bez zmian od ponad 2\u00a0lat.", slug: "gemini-badania-rite" },
+        { t: "Marka premium: audyt UX i 24 wywiady", d: "Audyt UX i wywiady z kupującymi pokazały, dlaczego klienci kupowali tańsze produkty u konkurencji. Nowa komunikacja podniosła konwersję z reklamy na kartę produktu o blisko 40%.", slug: "marka-premium-meble-audyt-ux-i-badania" },
+        { t: "OLX: segmentacja behawioralna", d: "Połączenie danych behawioralnych z wywiadami pogłębionymi w jedną mapę segmentów, która uporządkowała roadmapę zespołu.", slug: "olx-segmentacja-klientow" }
       ];
       var idx = 0;
       var btnWrap = csLeaf.parentElement;
@@ -825,7 +832,7 @@ function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + enc
       });
     }
     /* stopka: dolny pasek (logo + copyright) w kolumnę, bez nachodzenia */
-    document.querySelectorAll("div, h1, h2").forEach(function (bar) {
+    document.querySelectorAll(TXT).forEach(function (bar) {
       var st = bar.getAttribute("style") || "";
       if (!/background-color:\s*(#1D0055|rgb\(29,\s*0,\s*85\))/i.test(st)) return;
       if (!/polityka prywatno/i.test(bar.textContent || "")) return;
@@ -1050,7 +1057,7 @@ function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + enc
   }
 
   function kmMobilizeWrap() {
-    document.querySelectorAll("body div, body h1, body h2").forEach(function (el) {
+    document.querySelectorAll(TXT_B).forEach(function (el) {
       if (el.closest && el.closest(".km-logos-vp, .km-op-scroll")) return;
       if (el.classList && el.classList.contains("km-svc-fix")) return;
       if (kmCanvases.some(function (c) { return c === el || c.contains(el); })) return;
@@ -1128,14 +1135,14 @@ function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + enc
   (function () {
     if (reduced && isMob) return;
     var label = null;
-    document.querySelectorAll("div, h1, h2").forEach(function (el) {
+    document.querySelectorAll(TXT).forEach(function (el) {
       if (!label && el.children.length === 0 && /^PRACOWAŁEM Z:/.test((el.textContent || "").trim())) label = el;
     });
     if (!label) return;
     var wrapRow = label.parentElement;
     var row = null;
     Array.prototype.forEach.call(wrapRow.children, function (el) {
-      if (el !== label && el.querySelectorAll("div, h1, h2").length >= 5) row = el;
+      if (el !== label && el.querySelectorAll(TXT).length >= 5) row = el;
     });
     if (!row) return;
     var gap = getComputedStyle(row).columnGap || "32px";
@@ -1242,7 +1249,7 @@ function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + enc
   /* --- 1d. Statystyki: liczby kalkulują się przy wejściu w widok --- */
   (function () {
     var items = [];
-    document.querySelectorAll("div, h1, h2").forEach(function (el) {
+    document.querySelectorAll(TXT).forEach(function (el) {
       if (el.children.length) return;
       var t = (el.textContent || "").trim();
       if (!/^#?\d[\d\s\u00A0]*(?:[–-]\s*\d[\d\s\u00A0]*)?(?:\+|tyg\.)?$/.test(t)) return;
@@ -1332,6 +1339,7 @@ function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + enc
   var KM_FORMS_WEBHOOK = "https://script.google.com/macros/s/AKfycbyaLTAImbAVU8t_alB7832lxvfyyHyWY7ec-jVk94cI54ocN2x7XpyJCHm0JguSYRSYag/exec";
   var PAGES = {
     "Badania UX": "badania-ux.html",
+    "Strategia w biznesie": "strategia-w-biznesie.html",
     "Zewnętrzny Dyrektor UX": "dyrektor-ux.html",
     "Segmentacja klientów": "segmentacja-klientow.html",
     "Audyt UX": "audyt-ux.html",
@@ -1390,7 +1398,7 @@ function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + enc
   });
 
   /* --- 3e. Przyciski na jasnym tle — hover z gradientem sekcji usług --- */
-  document.querySelectorAll("div, h1, h2").forEach(function (el) {
+  document.querySelectorAll(TXT).forEach(function (el) {
     var st = el.getAttribute("style") || "";
     if (!/background-color:\s*#f2f2f7/i.test(st)) return;
     if (el.offsetHeight < 30 || el.offsetHeight > 90) return;
@@ -1433,6 +1441,7 @@ function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + enc
   var page = location.pathname.split("/").pop() || "index.html";
   var navMap = {
     "Badania UX": PAGES["Badania UX"],
+    "Strategia w biznesie": PAGES["Strategia w biznesie"],
     "Segmentacja klientów": PAGES["Segmentacja klientów"],
     "Audyt UX": PAGES["Audyt UX"],
     "Konsultacje": PAGES["Konsultacje i mentoring"],
@@ -1445,7 +1454,7 @@ function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + enc
     "Case studies": CASESTUDIES, "Case studies/": CASESTUDIES,
     "Moja Oferta": SERVICES, "Case Study": CASESTUDIES
   };
-  document.querySelectorAll("div, h1, h2, span, p").forEach(function (el) {
+  document.querySelectorAll(TXT + ", span, p").forEach(function (el) {
     if (el.children.length > 0) return;
     var t = (el.textContent || "").replace(/ /g, " ").trim();
     if (/^Zobacz wszystkie artyku/i.test(t)) {
@@ -1481,7 +1490,7 @@ function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + enc
   });
 
   /* --- 3b. Split buttony (primary): równe segmenty + drift + rolka strzałki --- */
-  document.querySelectorAll("div, h1, h2").forEach(function (el) {
+  document.querySelectorAll(TXT).forEach(function (el) {
     if (el.children.length !== 2) return;
     var main = el.children[0], arrow = el.children[1];
     if (!(arrow.children.length === 1 && arrow.querySelector('svg[data-icon-name="arrow-right"], svg[data-icon-name="arrow_right_alt"]'))) return;
@@ -1544,13 +1553,14 @@ function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + enc
     nav.style.backgroundColor = "transparent"; /* szkło daje .km-nav-wrap (backdrop-filter) */
     var ITEMS = [
       ["Badania UX", "Pozyskaj wiedzę o użytkownikach i przekuj ją w biznes z moją pomocą."],
+      ["Strategia w biznesie", "Lojalizacja i strategia całej ścieżki klienta dla Twojego produktu (od fizycznego po cyfrowy)."],
       ["Zewnętrzny Dyrektor UX", "Oddeleguj zarządzanie doświadczeniami Twoich klientów bez kosztów etatu."],
       ["Segmentacja klientów", "Zrozum, którzy klienci przynoszą największy zysk i jak o nich zadbać."],
       ["Audyt UX", "Zacznij od przeglądu UX w Twoim produkcie na bazie mojej wiedzy i analityki."],
       ["Konsultacje i mentoring", "Indywidualnie przedyskutuj rzeczy lub podnieś swoje kompetencje w UX."],
       ["Wystąpienia i szkolenia", "Zaproś mnie na konferencję lub podnieś kompetencje swojego zespołu."]
     ];
-    var rows = [ITEMS.slice(0, 3), ITEMS.slice(3)];
+    var rows = [ITEMS.slice(0, 3), ITEMS.slice(3, 6), ITEMS.slice(6)];
     var ARROW9 = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>';
     function mkMega(label, title, allTxt, allHref) {
       var m = document.createElement("div");
@@ -1754,7 +1764,7 @@ function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + enc
 
     function armFill(scope) {
       var track = null, fill = null;
-      Array.prototype.forEach.call(scope.querySelectorAll("div, h1, h2"), function (el) {
+      Array.prototype.forEach.call(scope.querySelectorAll(TXT), function (el) {
         var cs = getComputedStyle(el);
         if (!track && cs.backgroundColor === "rgb(233, 233, 247)" && el.offsetHeight <= 16) track = el;
         if (!fill && cs.backgroundColor === "rgb(82, 5, 231)" && el.offsetHeight <= 16) fill = el;
@@ -1972,7 +1982,7 @@ function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + enc
     window.addEventListener("load", sync);
 
     var ctaPanel = null;
-    Array.prototype.forEach.call(section.querySelectorAll("div, h1, h2"), function (el) {
+    Array.prototype.forEach.call(section.querySelectorAll(TXT), function (el) {
       if (!ctaPanel && /^#14053333$/i.test(((el.getAttribute("style") || "").match(/background-color:\s*(#[0-9a-f]{8})/i) || [])[1] || "")) ctaPanel = el;
     });
     if (ctaPanel) { ctaPanel.classList.add("km-proc-cta"); ctaPanel.classList.add("km-metal-fx"); }
@@ -2089,8 +2099,14 @@ function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + enc
     ];
     /* na stronie wystąpień tylko opinie o wystąpieniach, bez opinii biznesowych */
     if (/wystapienia-i-szkolenia/.test(location.pathname)) OPS = OPS_SCENA;
+    /* na stronie strategii najpierw opinie o decyzjach, partnerstwie i warsztatach; reszta w stałej kolejności */
+    if (/strategia-w-biznesie/.test(location.pathname)) {
+      var pierwsze = ["Jan Wyrwiński", "Jarek Piotrowski", "Sylwia Polańska"];
+      OPS = pierwsze.map(function (n) { return OPS.filter(function (o) { return o.name === n; })[0]; }).filter(Boolean)
+        .concat(OPS.filter(function (o) { return pierwsze.indexOf(o.name) < 0; }));
+    }
     var head = null;
-    document.querySelectorAll("div, h1, h2").forEach(function (el) {
+    document.querySelectorAll(TXT).forEach(function (el) {
       if (!head && el.children.length === 0 && (el.textContent || "").trim() === "Co mówią klienci") head = el;
     });
     if (!head) return;
@@ -2136,7 +2152,7 @@ function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + enc
          wyrównana do nagłówka, z prawej wystaje brzeg następnej --- */
   (function () {
     var head = null;
-    document.querySelectorAll("div, h1, h2").forEach(function (el) {
+    document.querySelectorAll(TXT).forEach(function (el) {
       if (!head && el.children.length === 0 && (el.textContent || "").trim() === "Co mówią klienci") head = el;
     });
     if (!head) return;
@@ -2203,7 +2219,7 @@ function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + enc
       if (col) { col.style.height = "100%"; }
       var author = c.querySelector('[data-pencil-name="Frame 722"]');
       if (author) author.style.marginTop = "auto";
-      c.querySelectorAll("div, h1, h2").forEach(function (d) {
+      c.querySelectorAll(TXT).forEach(function (d) {
         var m = (d.getAttribute("style") || "").match(/width:\s*([\d.]+)px/);
         if (m && parseFloat(m[1]) > CW - 50) { d.style.width = "auto"; d.style.maxWidth = "100%"; }
         if (getComputedStyle(d).whiteSpace === "nowrap" && d.scrollWidth > CW - 50) d.style.whiteSpace = "normal";
@@ -2281,7 +2297,7 @@ function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + enc
   (function () {
     if (isMob) return;
     var btns = [];
-    document.querySelectorAll("div, h1, h2").forEach(function (el) {
+    document.querySelectorAll(TXT).forEach(function (el) {
       if (el.children.length !== 0 || !/^pobierz demo raportu$/i.test((el.textContent || "").trim())) return;
       var b = el;
       for (var i = 0; i < 4 && b; i++) {
@@ -2311,7 +2327,7 @@ function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + enc
   (function () {
     if (isMob) return;
     var head = null;
-    document.querySelectorAll("div, h1, h2").forEach(function (el) {
+    document.querySelectorAll(TXT).forEach(function (el) {
       if (!head && el.children.length === 0 && /^Wybierz termin w kalendarzu/.test((el.textContent || "").replace(/ /g, " ").trim())) head = el;
     });
     if (!head) return;
@@ -2353,7 +2369,7 @@ function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + enc
 
   /* --- 4h. Newsletter: działający input + zapis --- */
   (function () {
-    document.querySelectorAll("div, h1, h2").forEach(function (el) {
+    document.querySelectorAll(TXT).forEach(function (el) {
       if (el.children.length !== 0 || (el.textContent || "").trim() !== "Wpisz swój adres e-mail") return;
       var box = el.parentElement;
       var input = document.createElement("input");
@@ -2423,7 +2439,7 @@ function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + enc
   /* --- 4i. Historie klientów: karuzela case study + gradientowe przejęcie sekcji --- */
   (function () {
     var head = null;
-    document.querySelectorAll("div, h1, h2").forEach(function (el) {
+    document.querySelectorAll(TXT).forEach(function (el) {
       if (!head && el.children.length === 0 && (el.textContent || "").trim() === "Kilka historii moich klientów") head = el;
     });
     if (!head) return;
@@ -2438,7 +2454,7 @@ function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + enc
     sec = secBg;
     if (!sec) return;
     var title = null, desc = null, tag = null, paras = [];
-    sec.querySelectorAll("div, h1, h2").forEach(function (el) {
+    sec.querySelectorAll(TXT).forEach(function (el) {
       var t = (el.textContent || "").trim();
       if (t.indexOf("7 KONCEPCJI") === 0 && !el.querySelector("div")) title = el;
       if (!desc && el.children.length === 0 && /Badania RITE/.test(t)) desc = el;
@@ -2451,7 +2467,7 @@ function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + enc
       while (lp2 && lp2 !== sec && !/linear-gradient/.test(lp2.getAttribute("style") || "")) lp2 = lp2.parentElement;
       if (lp2 && lp2 !== sec) {
         var best = null, bestSz = 0;
-        lp2.querySelectorAll("div, h1, h2").forEach(function (el) {
+        lp2.querySelectorAll(TXT).forEach(function (el) {
           if (el === tag || el.querySelector("div")) return;
           var t = (el.textContent || "").trim();
           if (!t) return;
@@ -2460,7 +2476,7 @@ function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + enc
         });
         if (!title && best && bestSz >= 28) title = best;
         if (!desc && title) {
-          lp2.querySelectorAll("div, h1, h2").forEach(function (el) {
+          lp2.querySelectorAll(TXT).forEach(function (el) {
             if (desc || el === tag || el === title || el.querySelector("div")) return;
             if (((el.textContent || "").trim()).length > 40) desc = el;
           });
@@ -2497,7 +2513,7 @@ function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + enc
       rightPanel.style.height = "auto";
       rightPanel.style.justifyContent = "space-between";
       var linkWrap = null;
-      rightPanel.querySelectorAll("div, h1, h2").forEach(function (el) {
+      rightPanel.querySelectorAll(TXT).forEach(function (el) {
         if (!linkWrap && /Przeczytaj historię projektu/.test(el.textContent || "")) {
           var w = el;
           while (w.parentElement !== rightPanel) w = w.parentElement;
@@ -2660,7 +2676,7 @@ function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + enc
 
   /* --- 4j. „Poznaj mnie od innej strony": logo UX w Lesie + widget Spotify --- */
   (function () {
-    document.querySelectorAll("div, h1, h2").forEach(function (el) {
+    document.querySelectorAll(TXT).forEach(function (el) {
       if (el.children.length) return;
       var t = (el.textContent || "").replace(/\u00A0/g, " ").trim();
       if (t === "UX w Lesie") {
@@ -2705,6 +2721,7 @@ function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + enc
       if (cards.length < 4) return;
       var LINKS7 = {
         "Badania UX": "badania-ux.html",
+        "Strategia w biznesie": "strategia-w-biznesie.html",
         "Dyrektor UX": "dyrektor-ux.html",
         "Zewnętrzny Dyrektor UX": "dyrektor-ux.html",
         "Segmentacja klientów": "segmentacja-klientow.html",
@@ -2717,7 +2734,7 @@ function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + enc
         card.classList.add("km-tile", "km-metal-fx", "km-metal-violet");
         card.style.position = "relative";
         var t7 = null;
-        card.querySelectorAll("div").forEach(function (d) {
+        card.querySelectorAll(TXT).forEach(function (d) {
           if (!t7 && d.children.length === 0 && LINKS7[N2(d.textContent)]) t7 = N2(d.textContent);
         });
         /* mobile: ikona po lewej, treść w kolumnie (jak karty na stronie głównej) */
@@ -2790,7 +2807,7 @@ function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + enc
     /* Karty usług — hover podkreśla tytuł, cała karta klika do podstrony */
     var SVC_LINKS = {
       "Badania UX": "badania-ux.html",
-      "Strategia w biznesie": "uslugi.html",
+      "Strategia w biznesie": "strategia-w-biznesie.html",
       "Dyrektor UX": "dyrektor-ux.html",
       "Segmentacja klientów": "segmentacja-klientow.html",
       "Audyt UX": "audyt-ux.html",
@@ -2802,7 +2819,7 @@ function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + enc
       var cst = card.getAttribute("style") || "";
       if (!/backdrop-filter/.test(cst) || !(/#1c00544d/i.test(cst) || /rgba\(28,\s*0,\s*84/.test(cst))) return;
       var title = null;
-      card.querySelectorAll("div, h1, h2").forEach(function (d) {
+      card.querySelectorAll(TXT).forEach(function (d) {
         if (title || d.children.length) return;
         var st = d.getAttribute("style") || "";
         if (/Nexa/.test(st) && /font-size:\s*(2[4-9]|[34][0-9])px/.test(st)) title = d;
@@ -2869,7 +2886,7 @@ function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + enc
         .catch(function (e) { console.warn("Karty artykułów: brak linków —", e.message || e); });
     }
     /* „Zobacz wszystkie artykuły" — szerokość hug, do lewej */
-    document.querySelectorAll("div, h1, h2").forEach(function (el) {
+    document.querySelectorAll(TXT).forEach(function (el) {
       if (el.children.length) return;
       if (!/^Zobacz wszystkie artyku/i.test((el.textContent || "").trim())) return;
       var btn = el.parentElement;
@@ -2884,7 +2901,7 @@ function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + enc
   (function () {
     var CAL_URL = "https://calendly.com/krzysiek-quale/15min?hide_gdpr_banner=1";
     var targets = [];
-    document.querySelectorAll("div, h1, h2").forEach(function (el) {
+    document.querySelectorAll(TXT).forEach(function (el) {
       if (el.children.length) return;
       if (/Tu pojawi się (widżet|kalendarz) rezerwacji/.test(el.textContent || "")) targets.push(el);
     });
@@ -2994,7 +3011,7 @@ function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + enc
       if (window.Calendly) window.Calendly.initPopupWidget({ url: CAL_URL });
       else window.open(CAL_URL, "_blank");
     }
-    document.querySelectorAll("div, h1, h2").forEach(function (el) {
+    document.querySelectorAll(TXT).forEach(function (el) {
       if (el.children.length) return;
       var t = (el.textContent || "").replace(/ /g, " ").trim();
       if (t !== "Umów videorozmowę") return;
@@ -3056,14 +3073,11 @@ function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + enc
       if (h9) {
         h9.style.whiteSpace = "normal";
         h9.style.color = "#15172C";
-        h9.style.fontSize = "32px";
-        h9.style.lineHeight = "36px";
-        h9.style.letterSpacing = "-1.5px";
-        h9.style.width = "100%";
+        h9.style.width = "100%"; /* rozmiar: pen-fx.css, „Nagłówki pod treścią” */
         wrap9.appendChild(h9);
         var sub9 = document.createElement("div");
+        sub9.className = "km-cta-sub";
         sub9.textContent = "Wolisz napisać od razu? Odpowiadam na każdą wiadomość.";
-        sub9.setAttribute("style", "font-family: Inter, system-ui, sans-serif; font-size: 18px; line-height: 28px; color: #3a3d52; width: 100%; padding: 10px 0 18px;");
         wrap9.appendChild(sub9);
       }
       wrap9.appendChild(ctaP);
@@ -3226,9 +3240,9 @@ function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + enc
           var meta = document.createElement("div");
           meta.textContent = (a.kategoria || "").toUpperCase() + "  ·  " + fmt(a.data) + "  ·  " + (a.czas_czytania || "5") + " MIN";
           meta.setAttribute("style", "font-family:'Geist Mono',ui-monospace,monospace;font-size:11.5px;letter-spacing:1px;color:#9094A6;");
-          var tt = document.createElement("div");
+          var tt = document.createElement("h3");
           tt.textContent = a.tytul || "";
-          tt.setAttribute("style", "font-family:Nexa,system-ui,sans-serif;font-size:19px;line-height:1.3;color:#15172C;");
+          tt.setAttribute("style", "margin:0;font-family:Nexa,system-ui,sans-serif;font-weight:400;font-size:" + (document.body.classList.contains("km-mob") ? 18 : 19) + "px;line-height:1.3;color:#15172C;");
           var zaj = document.createElement("div");
           zaj.textContent = kmNbsp(a.zajawka || "");
           zaj.setAttribute("style", "font-family:Inter,system-ui,sans-serif;font-size:14.5px;line-height:1.45;color:#585B6E;");
@@ -3503,7 +3517,7 @@ function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + enc
       if (form._km) return;
       form._km = 1;
       var fields = [];
-      form.querySelectorAll("div, h1, h2").forEach(function (box) {
+      form.querySelectorAll(TXT).forEach(function (box) {
         var st = box.getAttribute("style") || "";
         if (!/border: 1px solid (#d0d0d9|rgb\(208,\s*208,\s*217\))/i.test(st)) return;
         var group = box.parentElement;
@@ -3709,7 +3723,7 @@ function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + enc
     panels.forEach(function (panel) {
       var pBoxes = Array.prototype.slice.call(panel.querySelectorAll('[data-pencil-name="Input"]'));
       var btnLeaf = null;
-      Array.prototype.forEach.call(panel.querySelectorAll("div, h1, h2"), function (el) {
+      Array.prototype.forEach.call(panel.querySelectorAll(TXT), function (el) {
         if (!btnLeaf && el.children.length === 0 && /^(Zadaj mi pytanie|Wyślij wiadomość|Wyślij)$/i.test((el.textContent || "").replace(/\u00A0/g, " ").trim())) btnLeaf = el;
       });
       var clickable = btnLeaf ? btnLeaf.parentElement : null;
@@ -3779,7 +3793,7 @@ function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + enc
 
   /* --- 4c. Dryfujący akcent na stronach usług: button „Umów się na rozmowę" → kontakt #kalendarz --- */
   (function () {
-    var OFFER_PAGE = /(^|\/)(badania-ux|segmentacja-klientow|audyt-ux|konsultacje-i-mentoring|dyrektor-ux|wystapienia-i-szkolenia)\.html$/;
+    var OFFER_PAGE = /(^|\/)(badania-ux|strategia-w-biznesie|segmentacja-klientow|audyt-ux|konsultacje-i-mentoring|dyrektor-ux|wystapienia-i-szkolenia)\.html$/;
     var existing = document.querySelector('[data-pencil-name="div - float"]');
     if (existing) existing.style.display = "none";
     if (isMob || !OFFER_PAGE.test(location.pathname)) return;
@@ -3791,7 +3805,7 @@ function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + enc
     float.addEventListener("click", function () { window.location.href = CONTACT + "#kalendarz"; });
 
     var target = null;
-    document.querySelectorAll("div, h1, h2").forEach(function (el) {
+    document.querySelectorAll(TXT).forEach(function (el) {
       if (!target && el.children.length === 0 && (el.textContent || "").trim() === "Co mówią klienci") target = el;
     });
     if (target) {

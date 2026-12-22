@@ -16,7 +16,7 @@ const LINK = /\[([^\]\n]+)\]\(((?:https?:\/\/)[^)\s]+|[a-z0-9][a-z0-9-]*\.html(?
 function rich(s) {
   const nb = /(^|[\s („>])([aiouwzAIOUWZ]) /g;
   s = s.replace(nb, "$1$2\u00a0").replace(nb, "$1$2\u00a0");
-  s = s.replace(/(\d) (h|zł|tys\.)(?![\p{L}])/gu, "$1\u00a0$2"); // liczba nie odrywa się od jednostki
+  s = s.replace(/(\d) (?=\d{3}(?!\d))/g, "$1\u00a0").replace(/(\d) (h|zł|tys\.|mln|dni|tygodnie|tygodni|miesiące|miesięcy)(?![\p{L}])/gu, "$1\u00a0$2"); // liczba nie odrywa się od jednostki
   return esc(s).replace(/\u00a0/g, "&nbsp;").replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>").replace(LINK, (m, t, u) => {
     const wew = u.startsWith(SITE) || !/^https?:/.test(u);
     const href = u.startsWith(SITE) ? u.slice(SITE.length) || "./" : u;
@@ -26,7 +26,7 @@ function rich(s) {
 const plain = (s) => s.replace(/\*\*/g, "").replace(LINK, "$1").replace(/\s+/g, " ").trim();
 
 // --- markdown → klocki ---
-const H2 = 'margin: 0; box-sizing: border-box; color: #15172c; font-family: Nexa, system-ui, sans-serif; font-size: 40px; font-style: normal; font-weight: 500; letter-spacing: -1.68px; line-height: 44px; text-align: left; width: 100%';
+const H2 = 'margin: 0; box-sizing: border-box; color: #15172c; font-family: Nexa, system-ui, sans-serif; font-size: 40px; font-style: normal; font-weight: 400; letter-spacing: 0px; line-height: 44px; text-align: left; width: 100%';
 const html = [], pytania = [];
 let q = null, ostatniH2 = "", nrPytania = 0;
 const zamknij = () => { if (q) { html.push(`      <details class="km-faq-q"${++nrPytania === 1 ? " open" : ""}>\n        <summary><h3>${rich(q.q)}</h3></summary>\n        <div class="km-faq-a">\n${q.html.join("\n")}\n        </div>\n      </details>`); q = null; } };
@@ -71,8 +71,8 @@ const css = `<!--km-faq-css--><style>
 .km-faq-q summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:24px 0}
 .km-faq-q summary::-webkit-details-marker{display:none}
 .km-faq-q summary:focus-visible{outline:2px solid #5205E7;outline-offset:4px}
-.km-faq-q summary h3{margin:0;font-family:Nexa,system-ui,sans-serif;font-size:24px;font-weight:400;letter-spacing:-.55px;line-height:30px;color:#15172c}
-.km-faq-q summary::after{content:"+";flex-shrink:0;width:32px;text-align:center;font-family:Inter,system-ui,sans-serif;font-size:32px;font-weight:300;line-height:30px;color:#5205E7}
+.km-faq-q summary h3{margin:0;font-family:Nexa,system-ui,sans-serif;font-size:24px;font-weight:400;line-height:28px;color:#15172c}
+.km-faq-q summary::after{content:"+";flex-shrink:0;width:32px;text-align:center;font-family:Inter,system-ui,sans-serif;font-size:32px;font-weight:300;line-height:28px;color:#5205E7}
 .km-faq-q[open] summary::after{content:"\\2212"}
 .km-faq-q summary:hover h3{color:#5205E7}
 .km-faq-a{padding:0 56px 28px 0}
@@ -90,7 +90,6 @@ const css = `<!--km-faq-css--><style>
 .km-mob .km-faq-tab td{border:0;padding:4px 0;white-space:normal}
 .km-mob .km-faq-tab td::before{content:attr(data-k);display:block;font-size:13px;line-height:18px;font-weight:600;color:#5205E7;text-transform:uppercase;letter-spacing:.04em}
 .km-mob .km-faq-q summary{padding:20px 0;gap:16px;align-items:flex-start}
-.km-mob .km-faq-q summary h3{font-size:22px;line-height:28px}
 .km-mob .km-faq-a{padding:0 0 24px}
 .km-mob .km-faq-a p,.km-mob .km-faq-p,.km-mob .km-faq-cyt{font-size:18px;line-height:29px}
 </style><!--/km-faq-css-->`;
