@@ -615,66 +615,53 @@ for (const T of TYPES) {
     if (html !== old) { writeFileSync(lp, html); console.log("zapisano artykuly.html (lista artykułów)"); }
   }
 }
-// Lista case studies (case-studies.html): wyróżniony + karty WSZYSTKICH case studies z linkami w HTML (dla botów bez JS).
-// Szablon karty = pierwsza karta w „Artykuły Grid”; karty po 3 w rzędzie. js/case-studies.js w przeglądarce
-// i tak przerysowuje karty i paginację (toleruje link w tytule).
+// Lista case studies (case-studies.html): karty WSZYSTKICH case studies z linkami w HTML, między znacznikami <!--km-lista-->.
+// Wynik, cele i kolejność: lista-case-studies.json; reszta z arkusza. Filtruje js/case-studies.js, wygląd: css/lista-case-studies.css.
 {
+  const IKONY = {
+    "E-commerce": '<circle cx="9" cy="20" r="1.3"/><circle cx="18" cy="20" r="1.3"/><path d="M2 3h3l2.6 12h11L21 7H6"/>',
+    "Marketplace": '<path d="M4 10v10h16V10M3 9l2-5h14l2 5a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0M10 20v-5h4v5"/>',
+    "Ubezpieczenia": '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.500-1-8-4-8-9V6zM8.500 12l2.500 2.500 4.500-5"/>',
+    "Fintech": '<path d="M3 17l6-6 4 4 8-9M15 6h6v6"/>',
+    "Sektor publiczny": '<path d="M3 9l9-6 9 6zM5 20h14M3 21.500h18M6 10v8M10 10v8M14 10v8M18 10v8"/>',
+    "Zdrowie": '<path d="M12 20s-8-5-8-11a4.500 4.500 0 0 1 8-2.500A4.500 4.500 0 0 1 20 9c0 6-8 11-8 11zM6 12h3l1.500-3 2.500 5 1.500-2H18"/>',
+  };
   const lp = join(ROOT, "case-studies.html");
-  if (existsSync(lp)) {
+  const old = existsSync(lp) ? readFileSync(lp, "utf8") : "";
+  if (/<!--km-lista-->[\s\S]*?<!--\/km-lista-->/.test(old)) {
+    const L = JSON.parse(readFileSync(join(ROOT, "narzedzia/strony/lista-case-studies.json"), "utf8"));
+    const wpis = (slug) => L.projekty.findIndex((p) => p.slug === slug);
     const cases = (await load("770001")).filter((m) => slugOk(m.slug) && pickTresc(m))
-      .sort((a, b) => (b.data || "").localeCompare(a.data || ""));
-    const featured = cases.find((a) => /^tak$/i.test(a.wyrozniony || "")) || cases[0];
-    const rest = cases.filter((a) => a !== featured);
-    const old = readFileSync(lp, "utf8");
-    // [początek, koniec) elementu o danej nazwie Pencil (n-te wystąpienie) – liczenie zagnieżdżeń jego znacznika (<div>, tytuły to <h2>)
-    const span = (html, name, nth = 0, from = 0) => {
-      let at = from;
-      for (let k = 0; k <= nth; k++) { at = html.indexOf(`data-pencil-name="${name}"`, at); if (at < 0) return null; at++; }
-      const start = html.lastIndexOf("<", at), tag = /^<([a-z][a-z0-9]*)/i.exec(html.slice(start, start + 12))[1];
-      const re = new RegExp(`<${tag}\\b|</${tag}>`, "g"); re.lastIndex = start; let depth = 0, m;
-      while ((m = re.exec(html))) { depth += m[0][1] === "/" ? -1 : 1; if (!depth) return [start, re.lastIndex]; }
-      return null;
-    };
-    const setLeaf = (frag, name, inner) => {
-      const s = span(frag, name); if (!s) return frag;
-      const open = frag.indexOf(">", frag.indexOf(`data-pencil-name="${name}"`)) + 1;
-      return frag.slice(0, open) + inner + frag.slice(frag.lastIndexOf("</", s[1] - 1));
-    };
-    const link = (a) => `<a href="case-study-${a.slug}.html" style="color: inherit; text-decoration: none">${esc(plain(a.tytul))}</a>`;
-    const meta = (a) => `${(a.branza || "").toUpperCase()}  ·  ${fmtDate(a.data)}  ·  ${a.czas_czytania || ""} MIN`;
-    let html = old;
-    const fs0 = span(html, "Featured");
-    if (fs0 && featured) {
-      let f = html.slice(fs0[0], fs0[1]);
-      f = setLeaf(f, "FTytuł", link(featured));
-      f = setLeaf(f, "FZajawka", esc(featured.zajawka || ""));
-      f = setLeaf(f, "KatT", esc((featured.branza || "").toUpperCase()));
-      f = setLeaf(f, "Data", esc(`${fmtDate(featured.data)}  ·  ${featured.czas_czytania || ""} MIN CZYTANIA`));
-      html = html.slice(0, fs0[0]) + f + html.slice(fs0[1]);
-    }
-    const g = span(html, "Artykuły Grid");
-    if (g && rest.length && /data-pencil-name="Row 1"/.test(html.slice(g[0], g[1])) && /data-pencil-name="Case:/.test(html.slice(g[0], g[1]))) {
-      const grid = html.slice(g[0], g[1]);
-      // brak rzędu albo karty-wzoru (zmiana w projekcie Pencil) → lista zostaje bez zmian, reszta generatora działa dalej
-      const r1 = span(grid, "Row 1"); const row = r1 ? grid.slice(r1[0], r1[1]) : "";
-      const rowOpen = row.slice(0, row.indexOf(">") + 1);
-      const cardName = (row.match(/data-pencil-name="(Case:[^"]*)"/) || [])[1];
-      const c1 = cardName && span(row, cardName); const tpl = c1 ? row.slice(c1[0], c1[1]) : "";
-      if (!tpl) console.warn("case-studies.html: nie znalazłem karty-wzoru – lista bez zmian");
-      const card = (a) => {
-        let c = tpl.replace(/data-pencil-name="Case:[^"]*"/, `data-pencil-name="Case: ${attr(a.slug)}"`);
-        c = setLeaf(c, "Meta", esc(meta(a)));
-        c = setLeaf(c, "Tytuł", link(a));
-        return setLeaf(c, "Zajawka", esc(a.zajawka || ""));
-      };
-      const rows = [];
-      for (let i = 0; i < rest.length; i += 3) rows.push(rowOpen.replace(/data-pencil-name="Row \d+"/, `data-pencil-name="Row ${rows.length + 1}"`) + "\n" +
-        rest.slice(i, i + 3).map(card).join("\n") + "\n</div>");
-      const gOpen = grid.slice(0, grid.indexOf(">") + 1);
-      html = html.slice(0, g[0]) + gOpen + "\n" + rows.join("\n") + "\n</div>" + html.slice(g[1]);
-    }
+      .sort((a, b) => (b.data || "").localeCompare(a.data || ""))
+      .map((m) => {
+        const i = wpis(m.slug), p = L.projekty[i] || {};
+        if (i < 0) console.warn(`case-studies.html: „${m.slug}” nie ma wpisu w lista-case-studies.json – karta z tytułem i zajawką`);
+        for (const c of p.cele || []) if (!L.cele[c]) throw new Error(`lista-case-studies.json: nieznany cel „${c}” (${m.slug})`);
+        return { slug: m.slug, klient: p.klient || m.klient || "", znana: !!p.znana_firma, cele: p.cele || [], branze: p.branze || [m.branza].filter(Boolean),
+          wynik: p.wynik, dopisek: p.dopisek, tytul: p.tytul || plain(m.tytul), wyzwanie: p.wyzwanie || m.zajawka || "", nr: i < 0 ? Infinity : i };
+      })
+      .sort((a, b) => b.znana - a.znana || (a.nr === b.nr ? 0 : a.nr - b.nr));
+    const t = (s) => rich(s || "");
+    const slowo = (n) => (n === 1 ? "projekt" : n % 10 > 1 && n % 10 < 5 && (n % 100 < 10 || n % 100 > 20) ? "projekty" : "projektów");
+    const karta = (c, i) => `<a class="cs-card${c.znana ? " cs-name" : ""}${i === 0 && cases.length % 2 ? " cs-wide" : ""}" href="case-study-${c.slug}.html" data-cele="${attr(c.cele.join("|"))}" data-branze="${attr(c.branze.join("|"))}">` +
+      `<div class="cs-who"><b>${!c.znana && IKONY[c.branze[0]] ? `<svg viewBox="0 0 24 24" aria-hidden="true">${IKONY[c.branze[0]]}</svg>` : ""}${esc(c.klient)}</b><span>${esc(c.branze[0] || "")}</span></div>` +
+      `<div class="cs-body">${c.wynik ? `<div><p class="cs-res">${t(c.wynik)}</p>${c.dopisek ? `<p class="cs-sub">${t(c.dopisek)}</p>` : ""}</div>` : ""}` +
+      `<div class="cs-txt"><h3>${t(c.tytul)}</h3><p class="cs-why">${t(c.wyzwanie)}</p><span class="cs-go">Zobacz case study →</span></div></div></a>`;
+    const cele = Object.entries(L.cele).map(([k, n]) => [k, n, cases.filter((c) => c.cele.includes(k)).length]).filter(([, , n]) => n);
+    // branża spoza listy w pliku też dostaje przycisk, a branża bez projektów znika
+    const branze = [...new Set([...L.branze, ...cases.flatMap((c) => c.branze)])].filter((b) => cases.some((c) => c.branze.includes(b)));
+    const blok = `<!--km-lista--><section class="cs" aria-label="Lista case studies">
+<h2>Co chcesz osiągnąć?</h2>
+<div class="cs-goals" role="group" aria-label="Cel">${cele.map(([k, n, ile]) => `<button type="button" value="${attr(k)}" aria-pressed="false">${t(n)}<small>${ile} ${slowo(ile)}</small></button>`).join("")}</div>
+<div class="cs-chips" role="group" aria-label="Branża"><button type="button" value="" aria-pressed="true">Wszystkie</button>${branze.map((b) => `<button type="button" value="${attr(b)}" aria-pressed="false">${esc(b)}</button>`).join("")}</div>
+<div class="cs-count"><span aria-live="polite">${cases.length} ${slowo(cases.length)}</span><button type="button" hidden>Pokaż wszystkie</button></div>
+<div class="cs-grid">
+${cases.map(karta).join("\n")}
+</div>
+</section><!--/km-lista-->`;
+    const html = old.replace(/<!--km-lista-->[\s\S]*?<!--\/km-lista-->/, () => blok);
     if (html !== old) { writeFileSync(lp, html); console.log("zapisano case-studies.html (lista case studies)"); }
-  }
+  } else console.warn("case-studies.html: brak znacznika <!--km-lista--> – lista bez zmian");
 }
 // Dane strukturalne stron stałych (JSON-LD w <head>, między znacznikami <!--km-ld-->, więc idempotentne).
 // Wszystko łączy się przez @id z osobą (PERSON_ID) i z Quale (QUALE_ID) – jak w A3 strategii.

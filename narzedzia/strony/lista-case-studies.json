@@ -1,0 +1,179 @@
+{
+  "_opis": "Karty na case-studies.html. Kolejność w pliku = kolejność na stronie, firmy ze znana_firma zawsze przed anonimowymi. Projekt może mieć kilka celów i kilka branż (bez pola branze: branża z arkusza). Projekt z arkusza, którego tu nie ma, dostaje kartę z tytułem i zajawką.",
+  "cele": {
+    "konwersja": "Zwiększyć konwersję",
+    "nowy-rynek": "Wejść z nowym produktem lub do nowej grupy",
+    "przed-wdrozeniem": "Sprawdzić projekt przed wdrożeniem",
+    "poznac-klientow": "Lepiej poznać klientów"
+  },
+  "branze": [
+    "E-commerce",
+    "Fintech",
+    "Marketplace",
+    "Ubezpieczenia",
+    "Sektor publiczny",
+    "Zdrowie"
+  ],
+  "projekty": [
+    {
+      "slug": "gemini-badania-rite",
+      "klient": "Apteka Gemini",
+      "znana_firma": true,
+      "cele": [
+        "przed-wdrozeniem"
+      ],
+      "wynik": "7 koncepcji w 14 dni",
+      "dopisek": "zamiast 3 koncepcji w miesiąc",
+      "tytul": "Badania RITE dla Apteki Gemini",
+      "wyzwanie": "Zespół UX przyszedł z 3 koncepcjami i planem na miesiąc testów."
+    },
+    {
+      "slug": "erli-customer-journey-map",
+      "klient": "ERLI",
+      "znana_firma": true,
+      "cele": [
+        "konwersja",
+        "poznac-klientow"
+      ],
+      "wynik": "Wzrost konwersji",
+      "dopisek": "po zmianach na ścieżce zakupowej",
+      "tytul": "Customer journey map ERLI",
+      "wyzwanie": "ERLI chciało zmniejszyć ryzyko porzuceń na ścieżce zakupowej."
+    },
+    {
+      "slug": "olx-segmentacja-klientow",
+      "klient": "OLX",
+      "znana_firma": true,
+      "cele": [
+        "poznac-klientow"
+      ],
+      "wynik": "Archetypy w codziennej pracy",
+      "dopisek": "produktowcy wiedzą, na kogo wpłynie eksperyment",
+      "tytul": "Archetypy behawioralne OLX",
+      "wyzwanie": "OLX Group potrzebowało segmentacji opartej na zachowaniach, a nie kolejnych person."
+    },
+    {
+      "slug": "ergo-hestia-samsung-badania-ux",
+      "klient": "ERGO Hestia",
+      "znana_firma": true,
+      "cele": [
+        "konwersja",
+        "przed-wdrozeniem"
+      ],
+      "wynik": "Jedna mapa dla Polski i Korei",
+      "dopisek": "i lista zmian od najważniejszych",
+      "tytul": "Badania dla ERGO Hestii i Samsunga",
+      "wyzwanie": "ERGO Hestia postanowiła sprzedawać ubezpieczenie sprzętu w aplikacji Samsunga."
+    },
+    {
+      "slug": "mobywatel-testy-uzytecznosci-przed-wdrozeniem",
+      "klient": "mObywatel",
+      "znana_firma": true,
+      "cele": [
+        "przed-wdrozeniem"
+      ],
+      "wynik": "Poprawki jeszcze na makietach",
+      "dopisek": "zanim usługa trafiła na produkcję",
+      "tytul": "Badania modułu mObywatel",
+      "wyzwanie": "Zespół chciał wiedzieć, co w usłudze dla firm zostawić, a co poprawić."
+    },
+    {
+      "slug": "zarzadzanie-ux-case-study-start-upu-finansowego",
+      "klient": "Start-up fintech",
+      "cele": [
+        "nowy-rynek",
+        "przed-wdrozeniem",
+        "poznac-klientow"
+      ],
+      "wynik": "54 mln zł finansowania",
+      "dopisek": "rok po współpracy",
+      "tytul": "Zarządzanie UX w start-upie fintech",
+      "wyzwanie": "Start-up potrzebował przejść od pomysłu do MVP w 3 miesiące."
+    },
+    {
+      "slug": "badania-ux-prywatna-klinika",
+      "klient": "Prywatna klinika",
+      "cele": [
+        "poznac-klientow"
+      ],
+      "wynik": "Niższy koszt pozyskania pacjenta",
+      "dopisek": "i pełny kalendarz bez prowizji dla portalu",
+      "tytul": "Badania UX w prywatnej klinice",
+      "wyzwanie": "Klinika chciała mieć więcej nowych pacjentów i niższy koszt obsługi."
+    },
+    {
+      "slug": "ubezpieczenie-w-aplikacji-banku",
+      "klient": "Duży bank",
+      "cele": [
+        "konwersja"
+      ],
+      "branze": [
+        "Ubezpieczenia",
+        "Fintech"
+      ],
+      "wynik": "Wzrost konwersji ubezpieczeń",
+      "dopisek": "jeszcze przed końcem projektu",
+      "tytul": "Ubezpieczenie w aplikacji banku",
+      "wyzwanie": "Najwięcej osób odpadało na pierwszym ekranie zakupu ubezpieczenia."
+    },
+    {
+      "slug": "marka-premium-meble-audyt-ux-i-badania",
+      "klient": "Marka premium z meblami",
+      "cele": [
+        "konwersja",
+        "poznac-klientow"
+      ],
+      "wynik": "Wzrost konwersji z reklam",
+      "dopisek": "o kilkadziesiąt procent",
+      "tytul": "Audyt UX i 24 wywiady z kupującymi",
+      "wyzwanie": "Marka miała lepszy produkt niż konkurencja, a klienci i tak kupowali gdzie indziej."
+    },
+    {
+      "slug": "marketplace-badania-usa-i-europa",
+      "klient": "Globalny marketplace",
+      "cele": [
+        "przed-wdrozeniem"
+      ],
+      "wynik": "Ponad 90% rekomendacji",
+      "dopisek": "wdrożonych, a strona działa na produkcji",
+      "tytul": "Nowa strona główna po badaniach w USA i Europie",
+      "wyzwanie": "Marketplace chciał sprawdzić nową stronę główną, zanim zobaczą ją klienci na całym świecie."
+    },
+    {
+      "slug": "segmentacja-nowego-produktu-ubezpieczeniowego",
+      "klient": "Towarzystwo ubezpieczeniowe",
+      "cele": [
+        "nowy-rynek",
+        "poznac-klientow"
+      ],
+      "wynik": "Nowy produkt na rynku",
+      "dopisek": "oparty na wypracowanych segmentach",
+      "tytul": "Segmentacja nowej linii ubezpieczeń",
+      "wyzwanie": "Firma miała nową linię produktową, ale ani jednego klienta."
+    },
+    {
+      "slug": "globalny-marketplace-ekspansja",
+      "klient": "Globalny marketplace",
+      "cele": [
+        "nowy-rynek",
+        "poznac-klientow"
+      ],
+      "wynik": "Nowa grupa klientów",
+      "dopisek": "kupuje na platformie od kilku lat",
+      "tytul": "Udana ekspansja globalnego marketplace’u",
+      "wyzwanie": "Marketplace chciał wyjść poza swoich dotychczasowych klientów."
+    },
+    {
+      "slug": "badania-ux-ksiegarnia-online",
+      "klient": "Księgarnia online",
+      "cele": [
+        "konwersja",
+        "poznac-klientow"
+      ],
+      "wynik": "Plan poprawek koszyka",
+      "dopisek": "i miejsca, w których warto promować książki",
+      "tytul": "Badania UX dla księgarni online",
+      "wyzwanie": "Księgarnia chciała sprzedawać więcej na telefonie i mniej wydawać na dotarcie do klientów."
+    }
+  ]
+}

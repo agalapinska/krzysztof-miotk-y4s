@@ -1,0 +1,57 @@
+@font-face{font-family:Nexa;src:url("../Nexa-Bold.woff2") format("woff2");font-weight:700;font-display:swap}
+
+/* Lista case studies. Tylko kolory, kroje i rozmiary, które są już na stronie. */
+.cs{box-sizing:border-box;width:100%;padding:0 100px 48px;font-family:Inter,system-ui,sans-serif;color:#15172C}
+.cs *{box-sizing:border-box;min-width:0}
+.cs [hidden]{display:none!important}
+.cs button{font-family:inherit;border-radius:0;cursor:pointer;margin:0}
+.cs :focus-visible{outline:3px solid #5205E7;outline-offset:2px}
+.cs h2{font:400 32px/40px Nexa,system-ui,sans-serif;margin:0 0 20px}
+.cs-goals{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.cs-goals button{display:flex;flex-direction:column;justify-content:space-between;gap:12px;min-height:116px;padding:20px;text-align:left;background:#FFF;border:1px solid #D4D0F8;color:#15172C;font-size:17px;line-height:25px;font-weight:500}
+.cs-goals small{font-size:14px;line-height:20px;font-weight:400;color:#585B6E}
+.cs-goals button:hover,.cs-chips button:hover:enabled{border-color:#5205E7}
+.cs-goals [aria-pressed=true]{background:#5205E7;border-color:#5205E7;color:#FFF}
+.cs-goals [aria-pressed=true] small{color:#FFF}
+.cs-chips{display:flex;flex-wrap:wrap;gap:12px;margin:20px 0 0}
+.cs-chips button{min-height:44px;padding:0 20px;background:#FFF;border:1px solid #D4D0F8;color:#322A68;font-size:15px;white-space:nowrap}
+.cs-chips [aria-pressed=true]{background:#5205E7;border-color:#5205E7;color:#FFF;font-weight:600}
+.cs-chips button:disabled{background:#F2F2F7;border-color:#F2F2F7;color:#83839B;cursor:default}
+.cs-count{display:flex;align-items:center;gap:16px;min-height:44px;margin:28px 0 8px;font-size:17px;color:#585B6E}
+.cs-count button{min-height:44px;padding:0;border:0;background:none;color:#5205E7;font-size:17px;text-decoration:underline}
+.cs-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.cs-card{display:flex;flex-direction:column;background:#FFF;border:1px solid #D4D0F8;color:#15172C;text-decoration:none;transition:border-color .15s}
+.cs-card:hover{border-color:#5205E7}
+.cs-who{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px;padding:12px 28px;background:#F2F2F7}
+.cs-name .cs-who{background:#E9E9F7}
+.cs-who b{display:flex;align-items:center;gap:10px;font-weight:400;font-size:17px;line-height:22px;color:#585B6E}
+.cs-who svg{flex:none;width:24px;height:24px;fill:none;stroke:#5205E7;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.cs-who span{flex:none;font:400 13px/18px "Geist Mono",system-ui,sans-serif;letter-spacing:1px;text-transform:uppercase;color:#1D0055}
+.cs-body{display:flex;flex-direction:column;flex:1;padding:28px}
+.cs-res{margin:0;font:700 32px/36px Nexa,system-ui,sans-serif;color:#5205E7;text-wrap:balance}
+.cs-sub{margin:8px 0 24px;font-size:17px;line-height:26px;font-weight:500;color:#1D0055}
+.cs-txt{display:flex;flex-direction:column;flex:1}
+.cs h3{margin:0 0 8px;font:400 19px/25px Nexa,system-ui,sans-serif;color:#15172C}
+.cs-why{margin:0 0 20px;font-size:16px;line-height:25px;color:#585B6E}
+.cs-go{margin-top:auto;font-size:16px;line-height:26px;font-weight:500;color:#1D0055}
+.cs-card:hover .cs-go{color:#5205E7}
+.cs-wide{grid-column:1/-1}
+.cs-wide .cs-body{display:grid;grid-template-columns:1fr 1fr;column-gap:52px;padding:36px 28px}
+.cs-wide .cs-res{font-size:46px;line-height:50px}
+.cs-wide .cs-sub{margin-bottom:0}
+.cs-wide h3{font-size:24px;line-height:28px}
+@media(max-width:900px){.cs{padding:0 26px 40px}.cs-goals{grid-template-columns:1fr 1fr}.cs-grid{grid-template-columns:minmax(0,1fr)}.cs-wide .cs-res{font-size:40px;line-height:44px}.cs-wide .cs-body{column-gap:32px}}
+@media(max-width:640px){
+.cs{padding:0 18px 32px}
+.cs h2{font-size:24px;line-height:30px;margin-bottom:14px}
+.cs-goals{gap:8px}.cs-goals button{padding:14px;font-size:16px;line-height:22px;min-height:112px}
+.cs-chips{flex-wrap:nowrap;overflow-x:auto;gap:8px;margin:14px -18px 0;padding:4px 18px;scrollbar-width:none}.cs-chips button{flex:none}
+.cs-count{margin:14px 0 4px}
+.cs-grid{grid-template-columns:minmax(0,1fr);gap:16px}
+.cs-who{padding:12px 20px}
+.cs-body,.cs-wide .cs-body{display:flex;padding:20px}
+.cs-res,.cs-wide .cs-res{font-size:28px;line-height:32px}
+.cs-sub,.cs-wide .cs-sub{margin:6px 0 16px}
+.cs h3,.cs-wide h3{font-size:18px;line-height:23px}
+}
+@media(prefers-reduced-motion:reduce){.cs *{transition:none!important}}
