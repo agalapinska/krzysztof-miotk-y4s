@@ -477,7 +477,7 @@ function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + enc
     /* paddingi i gapy sekcji 1:1 z projektem mobile (K4r2oV) */
     var NRM = function (s) { return (s || "").replace(/ /g, " ").trim(); };
     [
-      [/^Zamieniam wiedzę/, "56px 20px", "40px"],
+      [/^Strategia doświadczeń/, "56px 20px", "40px"],
       [/^Zadbaj o strategię/, "64px 20px", "40px"],
       [/^Od pytania biznesowego/, "40px 20px", "24px"],
       [/^Jak wygląda współpraca/, "56px 20px", "70px"],

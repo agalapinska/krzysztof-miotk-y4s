@@ -656,3 +656,16 @@ body.km-mob .km-wykres{padding:16px}
   font-family: Inter, system-ui, sans-serif; font-size: 17px; font-weight: 400; line-height: 22px;
 }
 @keyframes km-brand-run { from { transform: translateX(0); } to { transform: translateX(var(--km-brand-shift, -50%)); } }
+
+/* Strona główna, pierwszy widok: zakreślacz na jednym słowie hasła. Ten sam kształt co w logo (dwa pociągnięcia o nierównych końcach);
+   obejmuje całe małe litery i wychodzi poza słowo, żeby nie wyglądał na przekreślenie. Działa z każdym słowem: <span class="km-h1-marker">…</span> */
+.km-h1-hero { isolation: isolate; line-height: 1.07 !important; }
+.km-h1-marker { position: relative; white-space: nowrap; }
+.km-h1-marker::before {
+  content: ""; position: absolute; z-index: -1; left: -.15em; right: -.24em; top: .425em; height: .84em;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 229.61 37.25' preserveAspectRatio='none'%3E%3Cpath fill='%23A399FD' d='M7.06 37.25l-.96-12.96 7.56-.83-13.03.64L0 11.11 228.59 0l1.02 12.95-37.48 4.1 21.74-.85.51 12.99-207.32 8.06z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
+}
+.km-nolam { white-space: nowrap; }
+/* ciaśniej o ułamek piksela: „oparta na badaniach.” mieści się na telefonie w jednym wierszu bez zmiany rozmiaru H1 (40 px) */
+body.km-mob .km-h1-hero { letter-spacing: -1.5px !important; }
+@media (max-width: 899px) { .km-hero-zdanie { text-wrap: balance; } }
