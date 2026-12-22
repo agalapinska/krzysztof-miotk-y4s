@@ -183,6 +183,7 @@
     var next = [];
     for (var k = 1; k <= seq.length - 1 && next.length < cards.length; k++) {
       var cand = seq[(ci + k + seq.length) % seq.length];
+      if (ci >= 0 && seq[ci].branza && cand.branza === seq[ci].branza) continue; /* projekty z innych branż, tak samo jak w generatorze */
       if (pickTresc(cand) || cand.url) next.push(cand);
     }
     Array.prototype.forEach.call(cards, function (card, i) {

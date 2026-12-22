@@ -467,8 +467,10 @@ function build(T, tplHtml, meta) {
   // Karty pod treścią: następne teksty z linkami już w HTML (dla botów bez JS). artykul.js / case-study.js liczą je tak samo.
   const seq = WIERSZE[T.key].slice().sort((a, b) => (b.data || "").localeCompare(a.data || ""));
   const ci = seq.findIndex((a) => a.slug === meta.slug);
+  // Case studies: czytelnik dostaje projekty z innych branż niż ta, którą właśnie przeczytał
+  const dalej = seq.slice(ci + 1).concat(seq.slice(0, Math.max(ci, 0))).filter((a) => T.key === "a" || !meta.branza || a.branza !== meta.branza);
   document.querySelectorAll('[data-pencil-name="Kolejne"] [data-pencil-name="Tytuł"]').forEach((t, i) => {
-    const card = t.parentElement, a = i + 1 < seq.length ? seq[(ci + 1 + i) % seq.length] : null;
+    const card = t.parentElement, a = dalej[i] || null;
     if (!a) { card.remove(); return; }
     t.innerHTML = `<a href="${T.prefix}${a.slug}.html" style="color: inherit; text-decoration: none">${esc(plain(a.tytul))}</a>`;
     const z = q("Zajawka", card), m = q("Meta", card);
