@@ -2,6 +2,7 @@
 // Użycie: node narzedzia/strony/indexnow.mjs <commit_przed> <commit_po>
 // Klucz leży w pliku /<klucz>.txt w katalogu głównym strony (nie usuwać, inaczej Bing odrzuci zgłoszenia).
 import { execFileSync } from "node:child_process";
+import { existsSync, readFileSync } from "node:fs";
 
 const SITE = "https://krzysztofmiotk.pl/";
 const KEY = "a4946fe980dfbce59806fea27d696e97";
@@ -13,7 +14,9 @@ const names = execFileSync("git", ["diff", "--name-only", base, after], { encodi
   .split("\n").map((s) => s.trim()).filter(Boolean);
 // Szablony (?slug=), 404 i plik weryfikacyjny Google nie są stronami do indeksowania
 const SKIP = /^(404|artykul|case-study|google[0-9a-f]+)\.html$/;
-const urls = [...new Set(names.filter((f) => /\.html$/.test(f) && !f.includes("/") ? !SKIP.test(f) : /^polityka-prywatnosci\/index\.html$/.test(f))
+// strony ukryte (noindex) nie są zgłaszane
+const noindex = (f) => existsSync(f) && /<meta name="robots" content="noindex/.test(readFileSync(f, "utf8"));
+const urls = [...new Set(names.filter((f) => !noindex(f)).filter((f) => /\.html$/.test(f) && !f.includes("/") ? !SKIP.test(f) : /^polityka-prywatnosci\/index\.html$/.test(f))
   .map((f) => SITE + (f === "index.html" ? "" : f.replace(/index\.html$/, ""))))];
 if (!urls.length) { console.log("IndexNow: brak zmienionych stron"); process.exit(0); }
 const send = () => fetch("https://api.indexnow.org/indexnow", {

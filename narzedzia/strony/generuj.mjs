@@ -157,6 +157,7 @@ function build(T, tplHtml, meta) {
   set('meta[property="og:title"]', title);
   set('meta[property="og:description"]', desc);
   set('meta[property="og:url"]', url);
+  if (meta.ukryta) set('meta[name="robots"]', "noindex, nofollow");
   document.querySelector('link[rel="canonical"]').setAttribute("href", url);
   const ld = document.createElement("script");
   ld.setAttribute("type", "application/ld+json");
@@ -357,7 +358,7 @@ function build(T, tplHtml, meta) {
       if (tk.t === "h2" || tk.t === "h3") {
         const txt = plain(tk.x).trim(), num = /^(\d+)[.)]\s+/.exec(txt), k = kind(txt);
         if (cur.kind === "proces" && num) { cur.items.push({ n: num[1], title: tk.x.replace(/^\s*\d+[.)]\s+/, ""), tok: [] }); continue; }
-        if (cur.kind === "efekty" && !k && !num) { cur.items.push({ title: tk.x, tok: [] }); continue; }
+        if (cur.kind === "efekty" && !num && (!k || (k === "txt" && tk.t === "h3"))) { cur.items.push({ title: tk.x, tok: [] }); continue; }
         cur = { kind: k || "txt", title: tk.x, items: [], tok: [] }; secs.push(cur); continue;
       }
       (cur.items.length ? cur.items[cur.items.length - 1].tok : cur.tok).push(tk);
@@ -488,6 +489,13 @@ function przekierowanie(href, meta) {
 
 const today = new Date().toISOString().slice(0, 10);
 const manifest = {}, przekierowania = {};
+// Strony ukryte: narzedzia/strony/ukryte/<slug>.json (pola wiersza + "gid") i <slug>.md. Działają pod swoim adresem
+// (np. do akceptacji klienta), ale mają noindex i nie ma ich na listach ani w sitemap.xml.
+// Publikacja: wiersz w arkuszu z tym samym slugiem (ma pierwszeństwo), potem usunąć oba pliki.
+const UKRYTE_DIR = join(ROOT, "narzedzia", "strony", "ukryte");
+const UKRYTE = existsSync(UKRYTE_DIR) ? readdirSync(UKRYTE_DIR).filter((f) => f.endsWith(".json")).map((f) => ({
+  ...JSON.parse(readFileSync(join(UKRYTE_DIR, f), "utf8")), tresc: readFileSync(join(UKRYTE_DIR, f.replace(/json$/, "md")), "utf8"), ukryta: true,
+})) : [];
 const urls = STATIC_PAGES.map((p) => ({ loc: SITE + p }));
 // Wiersze obu kart naraz: przekierowanie może prowadzić z case study do artykułu i odwrotnie.
 const WIERSZE = {};
@@ -502,16 +510,17 @@ for (const T of TYPES) {
     return !manifest[T.key].includes(z) && WIERSZE[c.typ].some((m) => m.slug === c.slug);
   });
   if (przek.length) przekierowania[T.key] = Object.fromEntries(przek);
-  const keep = new Set([...rows.map((m) => `${T.prefix}${m.slug}.html`), ...przek.map(([z]) => `${T.prefix}${z}.html`)]);
+  const ukryte = UKRYTE.filter((m) => m.gid === T.gid && slugOk(m.slug) && !manifest[T.key].includes(m.slug));
+  const keep = new Set([...rows.map((m) => `${T.prefix}${m.slug}.html`), ...przek.map(([z]) => `${T.prefix}${z}.html`), ...ukryte.map((m) => `${T.prefix}${m.slug}.html`)]);
   for (const f of readdirSync(ROOT)) {
     if (f.startsWith(T.prefix) && f.endsWith(".html") && !keep.has(f)) { unlinkSync(join(ROOT, f)); console.log("usunięto", f); }
   }
-  for (const m of rows) {
+  for (const m of [...rows, ...ukryte]) {
     const file = `${T.prefix}${m.slug}.html`;
     const html = build(T, tpl, m);
     const old = existsSync(join(ROOT, file)) ? readFileSync(join(ROOT, file), "utf8") : "";
     if (old !== html) { writeFileSync(join(ROOT, file), html); console.log("zapisano", file); }
-    urls.push({ loc: SITE + file, lastmod: /^\d{4}-\d{2}-\d{2}$/.test(m.data) ? m.data : today });
+    if (!m.ukryta) urls.push({ loc: SITE + file, lastmod: /^\d{4}-\d{2}-\d{2}$/.test(m.data) ? m.data : today });
   }
   // strony z przekierowaniem pod starymi adresami (bez wpisu w sitemap.xml)
   for (const [z, na] of przek) {
