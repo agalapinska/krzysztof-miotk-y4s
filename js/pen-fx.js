@@ -1107,7 +1107,7 @@ function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + enc
 
   /* --- 1c. Hero: logosy klientów — pozioma taśma (prawo→lewo, hover pauza) --- */
   (function () {
-    if (reduced) return;
+    if (reduced && isMob) return;
     var label = null;
     document.querySelectorAll("div, h1, h2").forEach(function (el) {
       if (!label && el.children.length === 0 && /^PRACOWAŁEM Z:/.test((el.textContent || "").trim())) label = el;
@@ -1138,6 +1138,9 @@ function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + enc
       Array.prototype.forEach.call(row.children, function (c) { c.style.flexShrink = "0"; });
     }
     row.style.flexShrink = "0";
+    /* animacje wyłączone w systemie: ten sam pasek, tylko stoi i daje się przewinąć; bez niego lista marek
+       rozpychała pierwszy ekran i zdjęcie wypadało poza okno */
+    if (reduced) { vp.style.overflowX = "auto"; vp.style.scrollbarWidth = "none"; return; }
     var clone = row.cloneNode(true);
     clone.style.flexShrink = "0";
     track.appendChild(clone);
@@ -1521,7 +1524,7 @@ function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + enc
     wrap.appendChild(nav);
     nav.style.backgroundColor = "transparent"; /* szkło daje .km-nav-wrap (backdrop-filter) */
     var ITEMS = [
-      ["Badania UX", "Pozyskaj wiedzę o użytkownikach i przekuj je w biznes z moją pomocą."],
+      ["Badania UX", "Pozyskaj wiedzę o użytkownikach i przekuj ją w biznes z moją pomocą."],
       ["Zewnętrzny Dyrektor UX", "Oddeleguj zarządzanie doświadczeniami Twoich klientów bez kosztów etatu."],
       ["Segmentacja klientów", "Zrozum, którzy klienci przynoszą największy zysk i jak o nich zadbać."],
       ["Audyt UX", "Zacznij od przeglądu UX w Twoim produkcie na bazie mojej wiedzy i analityki."],
@@ -2164,7 +2167,6 @@ function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + enc
       }
       return;
     }
-    if (reduced) return;
     var W = f663.offsetWidth;
     var vp = document.createElement("div");
     vp.className = "km-logos-vp";
@@ -2189,6 +2191,18 @@ function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + enc
       });
     }
     cards.forEach(function (c) { track.appendChild(c); prepCard(c); });
+    if (reduced) {
+      /* animacje wyłączone w systemie: pasek stoi i przewija się ręcznie; wcześniej 7 opinii ściskało się
+         w wąskie kolumny i wjeżdżało na następną sekcję */
+      f663.remove();
+      vp.style.overflowX = "auto";
+      vp.style.scrollbarWidth = "thin";
+      vp.style.paddingBottom = "16px";
+      vp.tabIndex = 0;
+      vp.setAttribute("role", "region");
+      vp.setAttribute("aria-label", "Opinie klientów");
+      return;
+    }
     cards.forEach(function (c) {
       var k = c.cloneNode(true);
       k.style.flexShrink = "0";
@@ -2853,7 +2867,7 @@ function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + enc
     var targets = [];
     document.querySelectorAll("div, h1, h2").forEach(function (el) {
       if (el.children.length) return;
-      if (/Tu pojawi się widżet rezerwacji/.test(el.textContent || "")) targets.push(el);
+      if (/Tu pojawi się (widżet|kalendarz) rezerwacji/.test(el.textContent || "")) targets.push(el);
     });
     if (!targets.length) return;
     var needScript = false;
@@ -2877,6 +2891,7 @@ function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + enc
           if (box.parentElement) box.parentElement.style.alignItems = "stretch";
           var anc = box.parentElement, guard = 0;
           while (anc && guard++ < 4) {
+            if (anc.querySelector("h2")) break; /* cała sekcja z nagłówkiem, nie pośrednik: zostają jej marginesy (Kontakt) */
             anc.style.width = "100%";
             anc.style.maxWidth = "100%";
             anc.style.paddingLeft = "0";
@@ -3417,7 +3432,7 @@ function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + enc
           if (/(^|\/)kontakt\.html$/.test(location.pathname)) { kmScrollWycena(); }
           else { window.location.href = "kontakt.html#wycena"; }
         }, true);
-      } else if (/^Pobierz Demo Raportu$/.test(t)) {
+      } else if (/^Pobierz demo( raportu)?$/i.test(t)) { /* „Pobierz demo” na Audycie UX otwierało Kontakt zamiast pliku */
         var pd = climb(d, function (x) { return /background-color/.test((x.getAttribute && x.getAttribute("style")) || ""); });
         if (pd._kmDemo) return;
         pd._kmDemo = 1;

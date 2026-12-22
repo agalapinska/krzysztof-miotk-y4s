@@ -435,6 +435,12 @@ body.km-mob [data-pencil-name="Wiersz cennika"] > div:last-child { font-size: 20
   [data-pencil-name="Artykuł Body"]>.km-wyr{font-size:16px;line-height:26px}
   [data-pencil-name="Artykuł Header"] [data-pencil-name="H1"]{font-size:28px!important;line-height:34px!important}
 }
+/* Opinie na stronach usług: pasek kart miał szerokość wszystkich opinii (1685 px), więc przycisk „Napisz o referencje” wychodził poza ekran */
+[data-pencil-name="Frame 664"]{max-width:100%}
+/* Okruszki (Start/ Usługi/ …) w jednej linii z tytułem: na oknach od 1480 px marginesy rosną do 140 px, a sztywne 1240 px wychodziło w lewo */
+[data-pencil-name="Frame 690"]{max-width:100%}
+/* „Dlaczego warto…”: bez tego ostatnie słowo („mną?”) zostaje samo w drugim wierszu */
+.km-dlaczego{text-wrap:balance}
 /* Ramka autora pod treścią (wzór: Jakub Biel) */
 [data-pencil-name="Artykuł Body"]>.km-autor{width:100%!important}
 .km-autor{box-sizing:border-box;display:flex;gap:28px;align-items:flex-start;margin-top:28px;padding-top:28px;border-top:1px solid #D9D7E3;font-family:Inter,system-ui,sans-serif;color:#23253A}
