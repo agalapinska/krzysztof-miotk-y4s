@@ -745,6 +745,7 @@ function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + enc
       var btnWrap = csLeaf.parentElement;
       btnWrap.style.cursor = "pointer";
       btnWrap.addEventListener("click", function (e) {
+        e.preventDefault(); /* w środku jest <a> z 4z, bez tego wygrywał jego adres */
         e.stopPropagation();
         window.location.href = kmUrl("case-study.html", CS[idx].slug);
       }, true);
@@ -753,7 +754,9 @@ function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + enc
         panel.style.transition = "opacity .18s ease";
         panel.style.opacity = "0";
         setTimeout(function () {
-          if (title) title.textContent = CS[idx].t;
+          var url5 = kmUrl("case-study.html", CS[idx].slug), aT = title && title.querySelector("a"), aB = btnWrap.querySelector("a");
+          if (aT) { aT.textContent = CS[idx].t; aT.setAttribute("href", url5); } else if (title) title.textContent = CS[idx].t;
+          if (aB) aB.setAttribute("href", url5);
           if (desc) desc.textContent = kmNbsp(CS[idx].d);
           panel.style.opacity = "1";
         }, 180);
@@ -1430,9 +1433,13 @@ function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + enc
       return;
     }
     if (/^Zobacz case study$/i.test(t) && !/(^|\/)case-studies\.html$/.test(location.pathname)) {
+      /* w panelu z jednym projektem przycisk otwiera ten projekt (adres z tytułu); poza panelem listę wszystkich */
+      var panCs = el.closest('div[style*="-94.58deg"]');
+      var aCs = panCs && panCs.querySelector("h2 a[href]");
+      var celCs = aCs ? aCs.getAttribute("href") : CASESTUDIES;
       el.classList.add("km-link-fx");
-      el._kmNavHref = CASESTUDIES;
-      el.addEventListener("click", function () { window.location.href = CASESTUDIES; });
+      el._kmNavHref = celCs;
+      el.addEventListener("click", function () { window.location.href = celCs; });
       return;
     }
     if (!(t in navMap)) return;
