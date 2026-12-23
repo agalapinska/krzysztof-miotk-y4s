@@ -419,6 +419,7 @@ function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + enc
     Array.prototype.forEach.call(nav.children, function (k) {
       if (!logo || !k.contains(logo)) k.style.display = "none";
     });
+    if (logo) logo.classList.add("km-mob-logo");
     nav.style.display = "flex";
     nav.style.flexDirection = "row";
     nav.style.justifyContent = "space-between";

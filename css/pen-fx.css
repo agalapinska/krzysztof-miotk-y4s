@@ -679,3 +679,13 @@ body.km-mob .km-h1-hero { letter-spacing: -1.5px !important; }
   body.km-mob .km-hero-kolaz-sekcja { position: relative; isolation: isolate; padding-top: 98px !important; }
   body.km-mob .km-hero-kolaz-marki { padding-top: 0 !important; }
 }
+
+/* Telefon i tablet: mniejsze logo w menu (80%), pole dotyku zostaje duże */
+.km-mob-logo { zoom: .8; }
+.km-mob-logo::after { content: ""; position: absolute; inset: -12px -8px; }
+/* Strona główna, telefon i tablet: hasło grubsze i bez zakreślacza (na desktopie bez zmian), zdanie mniejsze od hasła,
+   interlinia nagłówków sekcji większa od liter */
+body.km-mob .km-h1-hero { font-weight: 700 !important; line-height: 1.1 !important; }
+body.km-mob .km-h1-hero .km-h1-marker::before { content: none; }
+body.km-mob .km-hero-zdanie { font-size: 19px !important; line-height: 28px !important; margin-top: 4px; }
+body.km-mob:has(.km-h1-hero) h2 { line-height: 1.15 !important; }
