@@ -158,7 +158,7 @@ function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + enc
       var calTip = document.querySelector('[data-pencil-name="Wystarczy kliknąć w kalendarz"]');
       if (calTip) calTip.style.marginTop = "28px";
     }
-    if (isMob) { kmMobilize(); document.body.classList.add("km-mob"); kmMobilizeWrap(); kmMobileNav(); }
+    if (isMob) { kmMobilize(); document.body.classList.add("km-mob"); kmMobilizeWrap(); kmMobileNav(); if (isHome) kmHeroKolaz(); }
     fit();
     if (isMob) requestAnimationFrame(function () { kmMobilizeWrap(); });
     var t;
@@ -345,6 +345,69 @@ function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + enc
       if (getComputedStyle(el).overflow === "hidden") return;
       if (el.scrollHeight > el.clientHeight + 4) el.style.height = "auto";
     });
+  }
+
+  /* --- 0b2. Strona główna, telefon: trzy karty ze zdjęciami obok słowa „Strategia" ---
+     Tylne karty mają białą poświatę i rozmycie, czas i krzywa ruchu jak w talii na desktopie (heroDeck).
+     Zmiana sama co 3,5 s; stuknięcie zatrzymuje i wznawia. Wymiary w px projektu mobile (szerokość 430). */
+  function kmHeroKolaz() {
+    var h1 = document.querySelector(".km-h1-hero");
+    if (!h1 || !h1.animate) return;
+    var col = h1.parentElement.parentElement, sec = col.parentElement;
+    var marki = Array.prototype.filter.call(col.children, function (e) { return /^PRACOWAŁEM/i.test((e.textContent || "").trim()); })[0];
+    if (!marki) return;
+    /* odstępy i widoczność w pen-fx.css: tylko do 480 px, bo szerzej hasło łamie się na 2 wiersze i karty by na nie weszły */
+    sec.classList.add("km-hero-kolaz-sekcja");
+    marki.classList.add("km-hero-kolaz-marki");
+    var CO = 3500, OPTS = { duration: 1250, easing: "cubic-bezier(.45,.05,.18,1)" };
+    /* lewa, środek, prawa: x, skala, warstwa, poświata, rozmycie; TYL = przejście za plecami środkowej karty */
+    var M = [[-12, 0.74, 1, 0.5, 0.75], [54, 1, 3, 0, 0], [120, 0.74, 1, 0.5, 0.75]], TYL = [54, 0.66, 0, 0.75, 1.2];
+    var box = document.createElement("button");
+    box.type = "button";
+    box.className = "km-hero-kolaz";
+    box.style.cssText = "position:absolute;right:20px;top:12px;width:200px;height:118px;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;";
+    var karty = ["scena", "portret", "kanapa"].map(function (n) {
+      var d = document.createElement("span"), v = document.createElement("span");
+      d.style.cssText = "position:absolute;left:0;top:0;width:92px;height:118px;background:url('assets/img/hero-mobile-" + n + ".webp') center/cover no-repeat;will-change:transform,filter;";
+      v.style.cssText = "position:absolute;inset:0;background:#fff;";
+      d.appendChild(v);
+      d._veil = v;
+      box.appendChild(d);
+      return d;
+    });
+    var krok = 0, stoi = reduced, zegar = 0;
+    function miejsce(i, n) { return M[(i - n % 3 + 3) % 3]; }
+    function kf(m) { return { transform: "translate(" + m[0] + "px,0) scale(" + m[1] + ")", filter: "blur(" + m[4] + "px)" }; }
+    function ustaw() {
+      karty.forEach(function (d, i) {
+        var m = miejsce(i, krok), k = kf(m);
+        d.style.transform = k.transform;
+        d.style.filter = k.filter;
+        d.style.zIndex = m[2];
+        d._veil.style.opacity = m[3];
+      });
+    }
+    function dalej() {
+      if (document.hidden || !box.offsetWidth) return;
+      var bylo = karty.map(function (_, i) { return miejsce(i, krok); });
+      krok++;
+      ustaw();
+      karty.forEach(function (d, i) {
+        var a = bylo[i], b = miejsce(i, krok), droga = a === M[0] ? [a, TYL, b] : [a, b];
+        if (a === M[0]) d.style.zIndex = 0;
+        d.animate(droga.map(kf), OPTS);
+        d._veil.animate(droga.map(function (m) { return { opacity: m[3] }; }), OPTS);
+      });
+    }
+    function start() {
+      clearInterval(zegar);
+      if (!stoi) zegar = setInterval(dalej, CO);
+      box.setAttribute("aria-label", "Zdjęcia Krzysztofa Miotka: " + (stoi ? "wznów" : "zatrzymaj") + " zmianę zdjęć");
+    }
+    box.addEventListener("click", function () { stoi = !stoi; start(); });
+    ustaw();
+    start();
+    sec.appendChild(box);
   }
 
   /* --- 0c. Mobilny nav wg komponentu Pen „Nav-mobile": logo + hamburger, sticky --- */

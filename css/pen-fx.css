@@ -669,3 +669,13 @@ body.km-mob .km-wykres{padding:16px}
 /* ciaśniej o ułamek piksela: „oparta na badaniach.” mieści się na telefonie w jednym wierszu bez zmiany rozmiaru H1 (40 px) */
 body.km-mob .km-h1-hero { letter-spacing: -1.5px !important; }
 @media (max-width: 899px) { .km-hero-zdanie { text-wrap: balance; } }
+
+/* Strona główna, telefon w pionie: trzy karty ze zdjęciami obok słowa „Strategia" (kmHeroKolaz w pen-fx.js).
+   Miejsce nad hasłem jest odzyskane z odstępu nad markami, więc przycisk zostaje na swojej wysokości. */
+.km-hero-kolaz { display: none; }
+.km-hero-kolaz:focus-visible { outline: 3px solid #5205E7; outline-offset: 4px; }
+@media (max-width: 480px) {
+  body.km-mob .km-hero-kolaz { display: block; }
+  body.km-mob .km-hero-kolaz-sekcja { position: relative; isolation: isolate; padding-top: 98px !important; }
+  body.km-mob .km-hero-kolaz-marki { padding-top: 0 !important; }
+}
