@@ -1,5 +1,5 @@
 {
-  "_opis": "Karty na case-studies.html. Kolejność w pliku = kolejność na stronie, firmy ze znana_firma zawsze przed anonimowymi. Projekt może mieć kilka celów i kilka branż (bez pola branze: branża z arkusza). Projekt z arkusza, którego tu nie ma, dostaje kartę z tytułem i zajawką.",
+  "_opis": "Karty na case-studies.html. Kolejność w pliku = kolejność na stronie, firmy ze znana_firma zawsze przed anonimowymi. wyrozniony: ciemny kafelek, miejsce na liście bez zmian. Projekt może mieć kilka celów i kilka branż (bez pola branze: branża z arkusza). Projekt z arkusza, którego tu nie ma, dostaje kartę z tytułem i zajawką.",
   "cele": {
     "konwersja": "Zwiększyć konwersję",
     "nowy-rynek": "Wejść z nowym produktem lub do nowej grupy",
@@ -80,13 +80,14 @@
     {
       "slug": "zarzadzanie-ux-case-study-start-upu-finansowego",
       "klient": "Start-up fintech",
+      "wyrozniony": true,
       "cele": [
         "nowy-rynek",
         "przed-wdrozeniem",
         "poznac-klientow"
       ],
       "wynik": "54 mln zł finansowania",
-      "dopisek": "rok po współpracy",
+      "dopisek": "w ciągu roku od startu współpracy",
       "tytul": "Zarządzanie UX w start-upie fintech",
       "wyzwanie": "Start-up potrzebował przejść od pomysłu do MVP w 3 miesiące."
     },

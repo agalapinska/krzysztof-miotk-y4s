@@ -639,13 +639,13 @@ for (const T of TYPES) {
         const i = wpis(m.slug), p = L.projekty[i] || {};
         if (i < 0) console.warn(`case-studies.html: „${m.slug}” nie ma wpisu w lista-case-studies.json – karta z tytułem i zajawką`);
         for (const c of p.cele || []) if (!L.cele[c]) throw new Error(`lista-case-studies.json: nieznany cel „${c}” (${m.slug})`);
-        return { slug: m.slug, klient: p.klient || m.klient || "", znana: !!p.znana_firma, cele: p.cele || [], branze: p.branze || [m.branza].filter(Boolean),
+        return { slug: m.slug, klient: p.klient || m.klient || "", znana: !!p.znana_firma, wyrozniony: !!p.wyrozniony, cele: p.cele || [], branze: p.branze || [m.branza].filter(Boolean),
           wynik: p.wynik, dopisek: p.dopisek, tytul: p.tytul || plain(m.tytul), wyzwanie: p.wyzwanie || m.zajawka || "", nr: i < 0 ? Infinity : i };
       })
       .sort((a, b) => b.znana - a.znana || (a.nr === b.nr ? 0 : a.nr - b.nr));
     const t = (s) => rich(s || "");
     const slowo = (n) => (n === 1 ? "projekt" : n % 10 > 1 && n % 10 < 5 && (n % 100 < 10 || n % 100 > 20) ? "projekty" : "projektów");
-    const karta = (c, i) => `<a class="cs-card${c.znana ? " cs-name" : ""}${i === 0 && cases.length % 2 ? " cs-wide" : ""}" href="case-study-${c.slug}.html" data-cele="${attr(c.cele.join("|"))}" data-branze="${attr(c.branze.join("|"))}">` +
+    const karta = (c, i) => `<a class="cs-card${c.znana ? " cs-name" : ""}${c.wyrozniony ? " cs-mocny" : ""}${i === 0 && cases.length % 2 ? " cs-wide" : ""}" href="case-study-${c.slug}.html" data-cele="${attr(c.cele.join("|"))}" data-branze="${attr(c.branze.join("|"))}">` +
       `<div class="cs-who"><b>${!c.znana && IKONY[c.branze[0]] ? `<svg viewBox="0 0 24 24" aria-hidden="true">${IKONY[c.branze[0]]}</svg>` : ""}${esc(c.klient)}</b><span>${esc(c.branze[0] || "")}</span></div>` +
       `<div class="cs-body">${c.wynik ? `<div><p class="cs-res">${t(c.wynik)}</p>${c.dopisek ? `<p class="cs-sub">${t(c.dopisek)}</p>` : ""}</div>` : ""}` +
       `<div class="cs-txt"><h3>${t(c.tytul)}</h3><p class="cs-why">${t(c.wyzwanie)}</p><span class="cs-go">Zobacz case study →</span></div></div></a>`;

@@ -35,6 +35,15 @@
 .cs-why{margin:0 0 20px;font-size:16px;line-height:25px;color:#585B6E}
 .cs-go{margin-top:auto;font-size:16px;line-height:26px;font-weight:500;color:#1D0055}
 .cs-card:hover .cs-go{color:#5205E7}
+/* wyróżniony projekt (pole „wyrozniony” w lista-case-studies.json); fiolet jest zajęty przez włączone filtry */
+.cs-mocny{background:#1D0055;border-color:#1D0055;color:#FFF}
+.cs-mocny .cs-who{background:#322A68}
+.cs-mocny .cs-who b,.cs-mocny .cs-who span,.cs-mocny .cs-res,.cs-mocny h3{color:#FFF}
+.cs-mocny .cs-who svg{stroke:#A399FD}
+.cs-mocny .cs-sub,.cs-mocny .cs-go,.cs-mocny:hover .cs-go{color:#D4D0F8}
+.cs-mocny .cs-why{color:#E9E9F7}
+.cs-mocny:hover{border-color:#A399FD}
+.cs-mocny:hover .cs-go{text-decoration:underline}
 .cs-wide{grid-column:1/-1}
 .cs-wide .cs-body{display:grid;grid-template-columns:1fr 1fr;column-gap:52px;padding:36px 28px}
 .cs-wide .cs-res{font-size:46px;line-height:50px}
