@@ -3,7 +3,7 @@
 | Zakres badania | Czas | Koszt netto |
 |---|---|---|
 | Małe badanie na start: test użyteczności z 5 osobami z jednego segmentu | do 2 tygodni | od 20 tys. zł |
-| Typowe badanie: 24 osoby z 2-4 segmentów klientów | 2-4 tygodnie | 40-70 tys. zł |
+| Typowe badanie: 24 osoby z 2-4 segmentów klientów | 2-4 tygodnie | od 40 tys. zł |
 
 ## Pytania przed zamówieniem badań UX
 
@@ -13,7 +13,7 @@ Od bezpłatnej rozmowy o Twoim celu biznesowym albo od briefu, który wyceniam w
 
 ### Od czego zależy cena badania?
 
-Od liczby segmentów klientów, które trzeba zbadać, i od grupy docelowej. **Typowe badanie z 24 osobami kosztuje od 40 do 70 tys. zł netto**, razem z rekrutacją i wynagrodzeniami respondentów. Przy B2B i trudnej próbie rekrutacja i wynagrodzenia kosztują więcej. Małe badanie na start, z grupą docelową, którą łatwo i tanio zrekrutować, kosztuje od 20 tys. zł netto.
+Od liczby segmentów klientów, które trzeba zbadać, i od grupy docelowej. **Typowe badanie z 24 osobami kosztuje od 40 tys. zł netto**, razem z rekrutacją i wynagrodzeniami respondentów. Przy B2B i trudnej próbie rekrutacja i wynagrodzenia kosztują więcej. Małe badanie na start, z grupą docelową, którą łatwo i tanio zrekrutować, kosztuje od 20 tys. zł netto.
 
 ### Kiedy zobaczę pierwsze wyniki?
 
