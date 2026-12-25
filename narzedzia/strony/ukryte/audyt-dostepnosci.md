@@ -54,7 +54,7 @@ Mniejsze firmy często biorą podstawowy ze względu na koszty, a programiści a
 
 **Audyt WCAG kosztuje u mnie od 8 000 zł netto, a cena zależy od wariantu, liczby podstron, komponentów i złożoności interakcji (stan na grudzień 2026).**
 
-Od 8 000 zł zaczyna się pełny audyt głównej ścieżki. Wariant podstawowy to diagnoza z rekomendacjami do błędów. Ponowne sprawdzenie po poprawkach i testy z osobami z niepełnosprawnościami możesz dokupić.
+Pełny audyt głównej ścieżki zaczyna się od tej kwoty. Wariant podstawowy to diagnoza z rekomendacjami do błędów. Ponowne sprawdzenie po poprawkach i testy z osobami z niepełnosprawnościami możesz dokupić.
 
 Wyceniam to osobno od [audytu UX](https://krzysztofmiotk.pl/artykul-ile-kosztuje-audyt-ux.html). Do wyceny przygotuj:
 

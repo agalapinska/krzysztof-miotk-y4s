@@ -33,8 +33,6 @@ Pomaga w tym podział, który stosuję zarówno ja, jak i Jan: badania operacyjn
 
 Stan na grudzień 2026 r. To nie jest porada prawna, więc plan skonsultuj z prawnikiem i inspektorem ochrony danych swojego banku.
 
-Badanie zatwierdza product owner danej części produktu, a czas zależy od banku. Jeden z banków, z którymi współpracuję, potrafi w tydzień wprowadzić najważniejsze poprawki, ale potrzebny jest do tego dobry product owner.
-
 ## Badać na makiecie czy na produkcji?
 
 **Nową funkcję sprawdzisz na makiecie, a istniejący proces czasem trzeba zbadać w prawdziwej aplikacji.**
@@ -74,6 +72,8 @@ Pełniejszy rachunek opisuję w tekście [czy badania UX się opłacają](https:
 
 Żeby zespół wziął wnioski na backlog, musi ufać badaczowi, a pomaga w tym znajomość banku. [Gdybym jako product manager banku usłyszał od badacza pytanie na poziomie „czym jest ROR”](https://krzysztofmiotk.pl/artykul-cele-pytania-hipotezy-badawcze.html), odpuściłbym tego badacza. Bywa też, że inne działy widzą w UX konkurencję. Tak było w banku, w którym pracowałem, w pierwszym roku działu UX: trzeba było pokazać, że kompetencje się zazębiają, i dowozić rzeczy razem.
 
+Badanie zatwierdza product owner danej części produktu, a czas zależy od banku. Jeden z banków, z którymi współpracuję, potrafi w tydzień wprowadzić najważniejsze poprawki, ale potrzebny jest do tego dobry product owner.
+
 ## Najczęstsze pytania o badania UX w banku
 
 ### Czy badania UX w banku trwają dłużej niż w startupie?
@@ -107,4 +107,3 @@ Zależy, na czym testujesz. Makietę można zdalnie, ale prawdziwa aplikacja ban
 - [Scenariusz badania UX: wzór i przykłady](https://krzysztofmiotk.pl/artykul-scenariusz-badania-ux-wzor.html)
 - [Plan badań UX na rok](https://krzysztofmiotk.pl/artykul-plan-badan-ux-na-rok.html)
 - [Czy badania UX się opłacają?](https://krzysztofmiotk.pl/artykul-czy-badania-ux-sie-oplacaja.html)
-

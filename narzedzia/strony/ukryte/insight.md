@@ -47,8 +47,6 @@ W obu historiach łatwo wskazać, co firma wcześniej zakładała. A jak to spra
 
 Nowe i zaskakujące wnioski znalazły się na roadmapie, z którą działy ruszyły już w kolejnym tygodniu. Gdy dwie osoby różnie oznaczą tę samą kartę, uznaj wniosek za nowy, bo ta wiedza nie dotarła jeszcze do wszystkich.
 
-**[DO SPRAWDZENIA: gdy jedna osoba oznaczy kartę „To jest dla mnie nowa wiedza”, a druga „To już wiedziałem(-am)”, zdanie wyżej każe uznać wniosek za nowy. Czy tak robisz? Zdanie jest moją propozycją, w materiałach go nie ma.]**
-
 Test ma słaby punkt: pamięć. Gdy znamy wynik, wydaje nam się, że wiedzieliśmy to od początku. Baruch Fischhoff i Ruth Beyth sprawdzili to w 1972 r. przy okazji podróży prezydenta Nixona do Chin i ZSRR. Przed wyjazdami badani szacowali szanse różnych wydarzeń. Potem [pamiętali swoje typy jako trafniejsze](https://web.archive.org/web/20240411174200/https://apps.dtic.mil/sti/tr/pdf/AD0780971.pdf), niż były, i rzadko mieli wrażenie, że coś ich zaskoczyło.
 
 **Dlatego to, co firma myśli o klientach, spisz przed pierwszym wywiadem.** W jednym z banków projektanci zapisywali, jak ich zdaniem zachowają się użytkownicy, a do raportu dołączaliśmy listę założeń potwierdzonych i obalonych. Wystarczą notatki. Jak sformułować takie założenia, piszę w tekście o [celach, pytaniach badawczych i hipotezach](https://krzysztofmiotk.pl/artykul-cele-pytania-hipotezy-badawcze.html).
@@ -154,4 +152,3 @@ Insight, z którym od razu wiadomo, co zrobić. W praktyce ma rekomendację i os
 
 - [Badania modułu mObywatel](https://krzysztofmiotk.pl/case-study-mobywatel-testy-uzytecznosci-przed-wdrozeniem.html), [Ekspansja globalnego marketplace'u](https://krzysztofmiotk.pl/case-study-globalny-marketplace-ekspansja.html).
 - [Jak zbadać lojalność klientów](https://krzysztofmiotk.pl/artykul-jak-zbadac-lojalnosc-klientow.html), [Raport z badań UX](https://krzysztofmiotk.pl/artykul-raport-z-badan-w-szufladzie.html), [Cel badawczy, pytania badawcze i hipotezy](https://krzysztofmiotk.pl/artykul-cele-pytania-hipotezy-badawcze.html).
-

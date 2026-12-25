@@ -26,13 +26,11 @@ W [badaniu prywatnej kliniki](https://krzysztofmiotk.pl/case-study-badania-ux-pr
 
 ## Gdzie ich znaleźć i jak zaprosić?
 
-**Ankietą rekrutacyjną i w social mediach, a rozpoznasz ich po tym, co i u kogo ostatnio kupili.**
+**W social mediach, za pomocą screenera. Tak szukaliśmy ich w jednym z badań.**
 
-O to pytaj w ankiecie rekrutacyjnej zamiast o sympatię do marki. Rekrutacja spoza Twojej bazy to osobny koszt, więc uwzględnij go w budżecie.
+Rozpoznasz ich po tym, co i u kogo ostatnio kupili, więc o to pytaj w screenerze zamiast o sympatię do marki. Rekrutacja spoza Twojej bazy to osobny koszt, więc uwzględnij go w budżecie.
 
 W zaproszeniu podaj temat bez nazwy marki, najpierw słuchaj o wyborze tej osoby, a swoją stronę pokaż w drugiej części. Gdy administratorem danych jest marka, RODO (art. 13) wymaga jednak podania jej nazwy.
-
-W jednym z badań szukaliśmy klientów konkurencji w social mediach za pomocą screenera.
 
 ## Kogo jeszcze zaprosić?
 
@@ -43,6 +41,8 @@ Bez segmentacji zaczynam od tych dwóch grup. O tym, co to daje, mówiłem w nas
 > „Przy okazji łatwo diagnozujemy zalety i wady zarówno naszego produktu, jak i konkurencji, a na podstawie tego możemy ulepszać produkt, jak i marketing”.
 
 Jeżeli nie masz jeszcze klientów, jak przy [nowej linii ubezpieczeń](https://krzysztofmiotk.pl/case-study-segmentacja-nowego-produktu-ubezpieczeniowego.html), zapraszasz grupę docelową i klientów firm, które sprzedają podobne produkty.
+
+Ilu ich potrzebujesz? Gdy badasz dwie grupy, klienci konkurencji to zwykle połowa uczestników. Przy trzech grupach tworzą osobną, trzecią grupę.
 
 ## O co pytać klientów konkurencji?
 
@@ -92,8 +92,6 @@ Klienci konkurencji potrafią zjechać produkt. Jeżeli przez to małe badanie w
 
 Przy ubezpieczeniach sprawdzałem w wywiadach, jakie warunki musi spełnić oferta, i szukałem grup, do których nie opłaca się jej kierować.
 
-Przy dwóch grupach klienci konkurencji to zwykle połowa próby, a przy trzech tworzą osobną grupę.
-
 ## Najczęstsze pytania o badanie klientów konkurencji
 
 ### Czym to się różni od analizy konkurencji?
@@ -131,4 +129,3 @@ Nie zawsze, i to też jest wynik. O to pytasz w drugiej części rozmowy.
 - [ERLI: customer journey map](https://krzysztofmiotk.pl/case-study-erli-customer-journey-map.html)
 - [Scenariusz badania UX: wzór](https://krzysztofmiotk.pl/artykul-scenariusz-badania-ux-wzor.html)
 - [Czy badania UX się opłacają](https://krzysztofmiotk.pl/artykul-czy-badania-ux-sie-oplacaja.html)
-

@@ -117,7 +117,7 @@ Datę powrotu albo przycisk „powiadom mnie”.
 
 ## Sklepy z tego przeglądu
 
-Arkady, Armoryka, Beck, Bookland, Bosz, Czarne, Dadada, Dedalus, Gandalf, GW Foksal, Helion, Inbook, Jaguar, Jezyki Obce, Kraina Ksiazek, Ksiegarnia PWN, Labotiga, Madbooks, Media Rodzina, Megaksiazki, Muza, Nasza Ksiegarnia, Pascal, Poczytaj, Proszynski, Publio, Rebis, Skupszop, Sonia Draga, Swiat Ksiazki, Tezeusz, Tolle, Vesper, WAM, Woblink, Wydawnictwo Literackie, Wydawnictwo NieZwykle, Wydawnictwo Poznanskie, Zielona Sowa, Znak.
+Arkady, Armoryka, Beck, Bookland, Bosz, Czarne, Dadada, Dedalus, Gandalf, GW Foksal, Helion, Inbook, Jaguar, Języki Obce, Kraina Książek, Księgarnia PWN, Labotiga, Madbooks, Media Rodzina, Megaksiążki, Muza, Nasza Księgarnia, Pascal, Poczytaj, Prószyński, Publio, Rebis, Skupszop, Sonia Draga, Świat Książki, Tezeusz, Tolle, Vesper, WAM, Woblink, Wydawnictwo Literackie, Wydawnictwo NieZwykle, Wydawnictwo Poznańskie, Zielona Sowa, Znak.
 
 ## Źródła
 

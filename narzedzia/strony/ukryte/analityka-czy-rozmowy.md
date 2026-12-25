@@ -92,7 +92,7 @@ Audyt nie wyjaśnił jednak, dlaczego ludzie częściej wybierają tańsze i sł
 
 Marka miała na to odpowiedź: test w domu, jasne zasady zwrotu i długą gwarancję. Tyle że kupujący o tym nie wiedzieli. Firma przebudowała więc reklamy wokół tych obaw i konwersja z reklamy na kartę produktu wzrosła o blisko 40% ([case study marki premium](https://krzysztofmiotk.pl/case-study-marka-premium-meble-audyt-ux-i-badania.html)). Każde źródło wiedzy dało inną poprawkę:
 
-![Grafika: jeden sklep, dwa źródła wiedzy. Audyt i mapy kliknięć pokazały, co się dzieje na ekranie: miejsca, w których strona sama zniechęcała do zakupu. Po poprawkach więcej osób przechodziło z karty produktu do koszyka. Rozmowy pokazały, co klient ma w głowie: „Czy by mi się chciało potem bawić ze zwracaniem […] bo to jednak dużo fatygi z meblami.” Po zmianie reklam konwersja z reklamy na kartę produktu była wyższa o blisko 40%. Przykład: marka premium z meblami, audyt UX i 24 wywiady.](assets/tresc/analityka-czy-rozmowy/nr20-dwa-zrodla.png)
+![Grafika: jeden sklep, dwa źródła wiedzy. Audyt i mapy kliknięć pokazały, co się dzieje na ekranie: miejsca, w których strona sama zniechęcała do zakupu. Po poprawkach więcej osób przechodziło z karty produktu do koszyka. Rozmowy pokazały, co klient ma w głowie: „Czy by mi się chciało potem bawić ze zwracaniem … bo to jednak dużo fatygi z meblami.” Po zmianie reklam konwersja z reklamy na kartę produktu była wyższa o blisko 40%. Przykład: marka premium z meblami, audyt UX i 24 wywiady.](assets/tresc/analityka-czy-rozmowy/nr20-dwa-zrodla.png)
 
 ### O co zapytać klientów?
 
