@@ -82,7 +82,7 @@ Najgłośniejszy przykład [opisał w 2009 r. Jared Spool](https://articles.cent
 
 > „Nie jestem tu po to, żeby wchodzić w związek. Chcę tylko coś kupić.”
 
-W bazie sklepu został ślad tego problemu. O przypomnienie hasła prosiło ok. 160 tys. osób dziennie, a trzy czwarte z nich nie kończyło już zakupu. Sklep zamienił przycisk „Zarejestruj się” na „Kontynuuj”, dopisał, że konto nie jest potrzebne, i kupujących było o 45% więcej. **Ślad był w danych, ale powód ujawniły dopiero testy.** W moim projekcie dla [XTB](https://krzysztofmiotk.pl/artykul-xtb-optymalizacja-sciezek.html) dane też pokazały, gdzie użytkownicy się zatrzymują, a powody wyjaśniły wywiady i testy.
+W bazie sklepu został ślad tego problemu. O przypomnienie hasła prosiło ok. 160 tys. osób dziennie, a trzy czwarte z nich nie kończyło już zakupu. Sklep zamienił przycisk „Zarejestruj się” na „Kontynuuj”, dopisał, że konto nie jest potrzebne, i kupujących było o 45% więcej. **Ślad był w danych, ale powód ujawniły dopiero testy.**
 
 Podobnie było u marki premium z meblami. Najpierw zrobiłem audyt i każdą obserwację sprawdziłem w mapach kliknięć i przewijania. Tak znalazłem miejsca, w których strona sama zniechęcała do zakupu. Firma zaczęła od krytycznych i po poprawkach więcej osób przechodziło z karty produktu do koszyka.
 
@@ -176,5 +176,5 @@ Zwykle wystarcza 15-30 osób. U mnie to najczęściej ok. 24, bo badam kilka gru
 ### Case studies i artykuły
 
 - [Marka premium z meblami: audyt UX i 24 wywiady z kupującymi](https://krzysztofmiotk.pl/case-study-marka-premium-meble-audyt-ux-i-badania.html).
-- [Optymalizacja krytycznych ścieżek w XTB](https://krzysztofmiotk.pl/artykul-xtb-optymalizacja-sciezek.html), [Audyt UX: człowiek czy AI](https://krzysztofmiotk.pl/artykul-audyt-ux-czlowiek-czy-ai.html), [Ile kosztuje audyt UX](https://krzysztofmiotk.pl/artykul-ile-kosztuje-audyt-ux.html), [Cel badawczy, pytania badawcze i hipotezy](https://krzysztofmiotk.pl/artykul-cele-pytania-hipotezy-badawcze.html), [Jak zbadać lojalność klientów](https://krzysztofmiotk.pl/artykul-jak-zbadac-lojalnosc-klientow.html), [Jak zaplanować badania UX](https://krzysztofmiotk.pl/artykul-jak-zaplanowac-badania-ux.html).
+- [Audyt UX: człowiek czy AI](https://krzysztofmiotk.pl/artykul-audyt-ux-czlowiek-czy-ai.html), [Ile kosztuje audyt UX](https://krzysztofmiotk.pl/artykul-ile-kosztuje-audyt-ux.html), [Cel badawczy, pytania badawcze i hipotezy](https://krzysztofmiotk.pl/artykul-cele-pytania-hipotezy-badawcze.html), [Jak zbadać lojalność klientów](https://krzysztofmiotk.pl/artykul-jak-zbadac-lojalnosc-klientow.html), [Jak zaplanować badania UX](https://krzysztofmiotk.pl/artykul-jak-zaplanowac-badania-ux.html).
 

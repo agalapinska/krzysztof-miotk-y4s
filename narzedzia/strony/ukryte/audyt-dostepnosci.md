@@ -29,9 +29,9 @@ W3C ma metodykę [WCAG-EM 2.0](https://www.w3.org/TR/wcag-em-2/) z 2026 roku: za
 
 ## Czy wystarczy test automatyczny?
 
-**Nie, bo automat wykrywa tylko część błędów i nie sprawdzi, czy ktoś przejdzie serwis z czytnikiem ekranu.**
+**Nie, bo automat wykrywa tylko część błędów i nie sprawdzi, czy ktoś naprawdę przejdzie przez serwis.**
 
-Irmina Sadecka wymieniała, czego automat nie oceni: czy ktoś z czytnikiem ekranu odnajdzie się w serwisie, czy formularz ma sens dla osoby z trudnościami poznawczymi i czy komunikaty są jasne. Brytyjscy urzędnicy w 2017 roku sprawdzili [10 narzędzi na stronie testowej ze 143 celowo wstawionymi błędami](https://accessibility.blog.gov.uk/2017/02/24/what-we-found-when-we-tested-tools-on-the-worlds-least-accessible-webpage/). Z tych błędów 29% nie wykryło żadne narzędzie, a najlepsze znalazło 37%. Deque, twórca popularnego silnika testującego, podaje, że w [danych z pierwszych audytów u swoich klientów](https://www.deque.com/automated-accessibility-coverage-report/) automat wychwycił 57% problemów. Urzędnicy liczyli błędy na jednej stronie testowej, a Deque wystąpienia problemów u klientów, ale obie liczby zostawiają człowiekowi dużo pracy.
+Irmina Sadecka wymieniała, czego automat nie oceni: czy osoba niewidoma odnajdzie się w serwisie, czy formularz ma sens dla osoby z trudnościami poznawczymi i czy komunikaty są jasne. Brytyjscy urzędnicy w 2017 roku sprawdzili [10 narzędzi na stronie testowej ze 143 celowo wstawionymi błędami](https://accessibility.blog.gov.uk/2017/02/24/what-we-found-when-we-tested-tools-on-the-worlds-least-accessible-webpage/). Z tych błędów 29% nie wykryło żadne narzędzie, a najlepsze znalazło 37%. Deque, twórca popularnego silnika testującego, podaje, że w [danych z pierwszych audytów u swoich klientów](https://www.deque.com/automated-accessibility-coverage-report/) automat wychwycił 57% problemów. Urzędnicy liczyli błędy na jednej stronie testowej, a Deque wystąpienia problemów u klientów, ale obie liczby zostawiają człowiekowi dużo pracy.
 
 „Automat pokazał już 300 błędów, po co szukać kolejnych?” Częściowo słusznie, bo od nich można zacząć, ale automat nie powie, czy klient dokończy zakup, a to sprawdzają testy ręczne.
 
@@ -70,7 +70,7 @@ Wyceniam to osobno od [audytu UX](https://krzysztofmiotk.pl/artykul-ile-kosztuje
 
 | Zapytaj | Dlaczego |
 |---|---|
-| Czy są testy ręczne, także z czytnikiem ekranu? | automat pomija część błędów |
+| Czy są testy ręczne? | automat pomija część błędów |
 | Według której wersji i poziomu WCAG? | od tego zależy, co jest błędem; aktualna to 2.2, a pytaj o poziom AA |
 | Które ścieżki i widoki trafią do próbki? | rejestracja, zakup i formularze muszą w niej być |
 | Jak wygląda raport i skala wag? | programiści muszą wiedzieć, co poprawić najpierw |
@@ -92,9 +92,9 @@ Ten sam błąd często się powtarza, więc z 300 pozycji może zostać na przyk
 
 ## Co z aplikacją mobilną?
 
-**Sprawdza się komponenty i to, co odczytuje czytnik ekranu, a do tego wygodę obsługi.**
+**Sprawdza się komponenty, czytelność treści i komunikatów oraz wygodę obsługi.**
 
-Audytor patrzy na komponenty design systemu: wielkość przycisków, kontrast i fonty. Ręcznie sprawdza, czy czytnik ekranu (na iPhonie VoiceOver) odczytuje treści i komunikaty. Sprawdzamy też obsługę jedną ręką i akcje bez gestów, a przy złożonych gestach WCAG wymaga [prostszego zamiennika](https://www.w3.org/TR/WCAG22/#pointer-gestures), na przykład przycisku. Część testów [da się zautomatyzować](https://www.gov.pl/web/dostepnosc-cyfrowa/jak-automatycznie-testowac-dostepnosc-cyfrowa-aplikacji-mobilnych), ale nie całość.
+Audytor patrzy na komponenty design systemu: wielkość przycisków, kontrast i fonty. Ręcznie sprawdza treści i komunikaty. Sprawdzamy też obsługę jedną ręką i akcje bez gestów, a przy złożonych gestach WCAG wymaga [prostszego zamiennika](https://www.w3.org/TR/WCAG22/#pointer-gestures), na przykład przycisku. Część testów [da się zautomatyzować](https://www.gov.pl/web/dostepnosc-cyfrowa/jak-automatycznie-testowac-dostepnosc-cyfrowa-aplikacji-mobilnych), ale nie całość.
 
 ## Czy potrzebne są testy z osobami z niepełnosprawnościami?
 
