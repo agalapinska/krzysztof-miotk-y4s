@@ -59,7 +59,7 @@ Unijne [rozporządzenie o składzie ubrań (1007/2011)](https://eur-lex.europa.e
 
 Można zapytać, po co skład na widoku, skoro ubrania wracają głównie przez rozmiar. Z moich badań wynika, że zwłaszcza kobiety zwracają uwagę na skład ubrań, które noszą: czy to sam poliester, czy materiały wygodniejsze dla ciała. Dlatego nie chowałbym składu nawet przy bieliźnie.
 
-W 6 sklepach z przeglądu skład siedział w zwiniętej zakładce razem z opisem, a na widoku nie było ani zdania o samej rzeczy. Nie oceniam, czy to zgodne z przepisem, ale klient musi tam najpierw znaleźć skład. W jednym sklepie nazwa mówiła o skórze. Dopiero w części o materiale było napisane, że to skóra ekologiczna, a materiał wierzchni to w 100% poliester.
+W 6 sklepach z przeglądu skład siedział w zwiniętej zakładce razem z opisem, a na widoku nie było ani zdania o samej rzeczy. Nie oceniam, czy to zgodne z przepisem, ale klient musi tam najpierw znaleźć skład. Nazwa też ma się zgadzać ze składem. Jeżeli to nie jest skóra naturalna, napisz to już w nazwie, a nie dopiero w części o materiale.
 
 ## Jak sprawdzić swoją kartę produktu?
 
@@ -96,6 +96,8 @@ Przy zakupie przez internet ustawa daje klientowi co do zasady 14 dni na odstąp
 
 ## Sklepy z tego przeglądu
 
+Poniżej wszystkie 32 sklepy z modą, żeby każdy z nich mógł sam zajrzeć na swoją kartę produktu. Lista nie przypisuje żadnemu z nich konkretnego błędu z tego tekstu.
+
 Alpinus, Batycki, Bialcon, Bizuu, Brubeck, Butsklep, Carpatree, Denley, Esotiq, Filippo, Gaia, Gatta, Gym Glamour, Kazar, Kinga, Kubota, Lavard, Maciejka, Molton, Mr Gugu, Muuv, Nescior, NOQ, Obsessive, Ochnik, Ombre, Pako Lorente, Patrizia Aryton, Pawo, Recman, Self, Top Secret.
 
 ## Źródła
@@ -115,4 +117,3 @@ Alpinus, Batycki, Bialcon, Bizuu, Brubeck, Butsklep, Carpatree, Denley, Esotiq, 
 - [Scenariusz badania UX: wzór](https://krzysztofmiotk.pl/artykul-scenariusz-badania-ux-wzor.html)
 - [Audyt UX czy testy z użytkownikami](https://krzysztofmiotk.pl/artykul-audyt-ux-czy-testy-z-uzytkownikami.html)
 - [Audyt UX: usługa](https://krzysztofmiotk.pl/audyt-ux.html)
-

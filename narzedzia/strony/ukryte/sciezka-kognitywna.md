@@ -103,6 +103,4 @@ Tak, ale swój sklep znasz na pamięć. Poproś kogoś spoza zespołu, żeby prz
 
 - [Ile kosztuje audyt UX](https://krzysztofmiotk.pl/artykul-ile-kosztuje-audyt-ux.html)
 - [Audyt UX czy testy z użytkownikami?](https://krzysztofmiotk.pl/artykul-audyt-ux-czy-testy-z-uzytkownikami.html)
-- [Marka premium z meblami: audyt UX i 24 wywiady z kupującymi](https://krzysztofmiotk.pl/case-study-marka-premium-meble-audyt-ux-i-badania.html)
 - [Badanie ścieżki klienta w czasach AI](https://krzysztofmiotk.pl/artykul-badanie-sciezki-klienta-w-czasach-ai.html)
-

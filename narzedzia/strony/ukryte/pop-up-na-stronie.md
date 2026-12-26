@@ -12,7 +12,7 @@ Pop-up to okienko, które wyskakuje nad treścią strony. Według Google natręt
 
 **W 29 z 87 polskich sklepów pop-up, czat albo widżet trafił na listę najważniejszych błędów karty produktu.**
 
-W listopadzie 2026 roku przejrzeliśmy po jednej karcie produktu w każdym sklepie, na telefonie i komputerze. Były to głównie sklepy z książkami, modą i wyposażeniem domu. To ocena ekspercka: dla każdego sklepu wybraliśmy kilka najważniejszych błędów, więc sklepów z nakładką mogło być więcej. W 8 sklepach okno z newsletterem albo kodem zakrywało całą kartę, a w 3 z nich nawet po kliknięciu „Do koszyka”.
+Na przełomie 2026 i 2027 roku przejrzeliśmy po jednej karcie produktu w każdym sklepie, na telefonie i komputerze. Były to głównie sklepy z książkami, modą i wyposażeniem domu. To ocena ekspercka: dla każdego sklepu wybraliśmy kilka najważniejszych błędów, więc sklepów z nakładką mogło być więcej. W 8 sklepach okno z newsletterem albo kodem zakrywało całą kartę, a w 3 z nich nawet po kliknięciu „Do koszyka”.
 
 ## Co okienka zasłaniają i kiedy wyskakują?
 
@@ -96,6 +96,18 @@ To moment, w którym klient zbiera się do wyjścia. Okno pokazane wtedy bywa le
 
 Samego banera nie liczymy. Ikonę cookies zgłaszamy, gdy zasłania cenę albo nazwę produktu.
 
+## Które sklepy przejrzeliśmy?
+
+Poniżej wszystkie 87 sklepów z przeglądu, żeby każdy z nich mógł sam zajrzeć na swoją kartę produktu. Lista nie przypisuje żadnemu z nich konkretnego błędu z tego tekstu.
+
+**Księgarnie (40):** Arkady, Armoryka, Beck, Bookland, Bosz, Czarne, Dadada, Dedalus, Gandalf, GW Foksal, Helion, Inbook, Jaguar, Języki Obce, Kraina Książek, Księgarnia PWN, Labotiga, Madbooks, Media Rodzina, Megaksiążki, Muza, Nasza Księgarnia, Pascal, Poczytaj, Prószyński, Publio, Rebis, Skupszop, Sonia Draga, Świat Książki, Tezeusz, Tolle, Vesper, WAM, Woblink, Wydawnictwo Literackie, Wydawnictwo NieZwykłe, Wydawnictwo Poznańskie, Zielona Sowa, Znak.
+
+**Moda (32):** Alpinus, Batycki, Bialcon, Bizuu, Brubeck, Butsklep, Carpatree, Denley, Esotiq, Filippo, Gaia, Gatta, Gym Glamour, Kazar, Kinga, Kubota, Lavard, Maciejka, Molton, Mr Gugu, Muuv, Nescior, NOQ, Obsessive, Ochnik, Ombre, Pako Lorente, Patrizia Aryton, Pawo, Recman, Self, Top Secret.
+
+**Dom i sen (12):** 4wall, Bimago, Customform, Deep Sleep System, Dekoria, Janpol, Le Pukka, Meblobranie, MK Foam, Nobonobo, Saketos, Signal Meble.
+
+**Inne branże (3):** apteka.online, Erospace, Lomiya.
+
 ## Źródła
 
 ### Zasady i badania
@@ -112,4 +124,3 @@ Samego banera nie liczymy. Ikonę cookies zgłaszamy, gdy zasłania cenę albo n
 ### Na mojej stronie
 
 - [Audyt UX](https://krzysztofmiotk.pl/audyt-ux.html)
-

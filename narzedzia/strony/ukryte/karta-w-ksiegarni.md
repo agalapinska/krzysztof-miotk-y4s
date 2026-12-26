@@ -117,7 +117,9 @@ Datę powrotu albo przycisk „powiadom mnie”.
 
 ## Sklepy z tego przeglądu
 
-Arkady, Armoryka, Beck, Bookland, Bosz, Czarne, Dadada, Dedalus, Gandalf, GW Foksal, Helion, Inbook, Jaguar, Języki Obce, Kraina Książek, Księgarnia PWN, Labotiga, Madbooks, Media Rodzina, Megaksiążki, Muza, Nasza Księgarnia, Pascal, Poczytaj, Prószyński, Publio, Rebis, Skupszop, Sonia Draga, Świat Książki, Tezeusz, Tolle, Vesper, WAM, Woblink, Wydawnictwo Literackie, Wydawnictwo NieZwykle, Wydawnictwo Poznańskie, Zielona Sowa, Znak.
+Poniżej wszystkie 40 sklepów z książkami, żeby każdy z nich mógł sam zajrzeć na swoją kartę produktu. Lista nie przypisuje żadnemu z nich konkretnego błędu z tego tekstu.
+
+Arkady, Armoryka, Beck, Bookland, Bosz, Czarne, Dadada, Dedalus, Gandalf, GW Foksal, Helion, Inbook, Jaguar, Języki Obce, Kraina Książek, Księgarnia PWN, Labotiga, Madbooks, Media Rodzina, Megaksiążki, Muza, Nasza Księgarnia, Pascal, Poczytaj, Prószyński, Publio, Rebis, Skupszop, Sonia Draga, Świat Książki, Tezeusz, Tolle, Vesper, WAM, Woblink, Wydawnictwo Literackie, Wydawnictwo NieZwykłe, Wydawnictwo Poznańskie, Zielona Sowa, Znak.
 
 ## Źródła
 
@@ -132,4 +134,3 @@ Arkady, Armoryka, Beck, Bookland, Bosz, Czarne, Dadada, Dedalus, Gandalf, GW Fok
 - [Audyt UX czy testy z użytkownikami](https://krzysztofmiotk.pl/artykul-audyt-ux-czy-testy-z-uzytkownikami.html)
 - [Ile kosztuje audyt UX](https://krzysztofmiotk.pl/artykul-ile-kosztuje-audyt-ux.html)
 - [Audyt UX: usługa](https://krzysztofmiotk.pl/audyt-ux.html)
-

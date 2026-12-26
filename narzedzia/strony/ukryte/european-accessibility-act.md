@@ -110,7 +110,7 @@ Rok 2030 z ustawy dotyczy innych rzeczy (art. 85):
 
 **Sklepy i aplikacje nadzoruje minister właściwy ds. informatyzacji, czyli dziś Ministerstwo Cyfryzacji. A zawiadomienie o niedostępności każdy może złożyć do Prezesa PFRON.**
 
-Jeżeli kontrola znajdzie niezgodność, firma dostaje wezwanie do naprawy z terminem najwyżej 120 dni. W grę wchodzi też zakaz świadczenia usługi na maksymalnie 180 dni (art. 62-65). Kara pieniężna dla sklepu to najwyżej 10-krotność przeciętnego miesięcznego wynagrodzenia w gospodarce narodowej, ale nie więcej niż 10% obrotu z poprzedniego roku (art. 73). W 2026 r. ten sufit to ok. 89 tys. zł, bo [przeciętne wynagrodzenie za 2025 r.](https://api.sejm.gov.pl/eli/acts/MP/2026/192/text.pdf) wyniosło 8903,56 zł. W 2027 r. kwota będzie inna, bo liczy się ją od płacy za 2026 r.
+Jeżeli kontrola znajdzie niezgodność, firma dostaje wezwanie do naprawy z terminem najwyżej 120 dni. Urząd może też zakazać świadczenia usługi: najpierw na maksymalnie 180 dni, z możliwością przedłużenia, a potem w decyzji kończącej postępowanie (art. 62-65). Kara pieniężna dla sklepu to najwyżej 10-krotność przeciętnego miesięcznego wynagrodzenia w gospodarce narodowej, ale nie więcej niż 10% obrotu z poprzedniego roku (art. 73). W 2026 r. ten sufit to ok. 89 tys. zł, bo [przeciętne wynagrodzenie za 2025 r.](https://api.sejm.gov.pl/eli/acts/MP/2026/192/text.pdf) wyniosło 8903,56 zł. W 2027 r. kwota będzie inna, bo liczy się ją od płacy za 2026 r.
 
 ## Co zrobić, gdy klient złoży skargę?
 
@@ -183,4 +183,3 @@ Nie. Ustawa wymaga też między innymi oceny zgodności, informacji w regulamini
 - „UX po Godzinach”, sezon 4, odcinek 8 (rozmowa z Tomaszem Palakiem)
 - „UX po Godzinach”, sezon 4, odcinek 10 (rozmowa z Irminą Sadecką)
 - [Case study: testy użyteczności mObywatela](https://krzysztofmiotk.pl/case-study-mobywatel-testy-uzytecznosci-przed-wdrozeniem.html)
-
