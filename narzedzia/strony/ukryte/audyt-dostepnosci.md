@@ -54,7 +54,7 @@ Mniejsze firmy często biorą podstawowy ze względu na koszty, a programiści a
 
 **Audyt WCAG kosztuje u mnie od 8 000 zł netto, a cena zależy od wariantu, liczby podstron, komponentów i złożoności interakcji (stan na grudzień 2026).**
 
-Pełny audyt głównej ścieżki zaczyna się od tej kwoty. Wariant podstawowy to diagnoza z rekomendacjami do błędów. Ponowne sprawdzenie po poprawkach i testy z osobami z niepełnosprawnościami możesz dokupić.
+Od tej kwoty zaczyna się pełny audyt głównej ścieżki, a wariant podstawowy to diagnoza z rekomendacjami do błędów.
 
 Wyceniam to osobno od [audytu UX](https://krzysztofmiotk.pl/artykul-ile-kosztuje-audyt-ux.html). Do wyceny przygotuj:
 
@@ -101,6 +101,8 @@ Audytor patrzy na komponenty design systemu: wielkość przycisków, kontrast i 
 **Tak, jeżeli chcesz wiedzieć, jak produkt działa w codziennym życiu, bo [sama ocena zgodności tego nie pokaże](https://www.w3.org/WAI/test-evaluate/involving-users/).**
 
 Kiedyś badaliśmy cyfrowe usługi komunikacji miejskiej, od rozkładów po bilety, także w aplikacji. Kobieta na wózku opowiadała, jak radziła sobie, zanim pojawiła się aplikacja: dopiero na przystanku widziała, czy autobus ma rampę. Gdy jej nie miał, wracała do domu i przyjeżdżała za godzinę. Dodaliśmy do aplikacji ikony, które pokazują, że przyjedzie autobus dostosowany. Koszt był groszowy w porównaniu z resztą produktu, a jej życie trochę się zmieniło. Takie badanie nie zastępuje audytu, a audyt nie zastępuje takiego badania.
+
+Testy z osobami z niepełnosprawnościami możesz dokupić, tak samo jak ponowne sprawdzenie po poprawkach.
 
 ## Czy audyt wystarczy zrobić raz?
 
@@ -149,4 +151,3 @@ Zacznij od automatu takiego jak WAVE, ale nie kończ na wklejeniu adresu. Poznaj
 
 - [mObywatel: testy użyteczności przed wdrożeniem](https://krzysztofmiotk.pl/case-study-mobywatel-testy-uzytecznosci-przed-wdrozeniem.html)
 - [Ile kosztuje audyt UX](https://krzysztofmiotk.pl/artykul-ile-kosztuje-audyt-ux.html)
-

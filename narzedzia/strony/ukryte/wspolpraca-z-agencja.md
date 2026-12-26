@@ -76,7 +76,7 @@ Projektanci i zespół produktowy, czyli ci, którzy będą wdrażać zmiany.
 
 ### Czy można dodać pytania w trakcie badania?
 
-Dopytania na czacie w trakcie sesji są w porządku. Większe zmiany ustal z badaczem, bo mogą wydłużyć sesje.
+Dopytania na czacie w trakcie sesji są w porządku. Nowe pytania mieszczą się w zakresie, gdy dotyczą tych samych osób i nie wydłużają sesji, a reszta to kolejna runda z osobną wyceną. Większe zmiany ustal z badaczem.
 
 ### Czy agencja sama znajdzie uczestników?
 
@@ -103,4 +103,3 @@ Pełne wyniki typowego badania są po 2-4 tygodniach od startu, zależnie od gru
 - [Cele, pytania i hipotezy badawcze](https://krzysztofmiotk.pl/artykul-cele-pytania-hipotezy-badawcze.html)
 - [Raport z badań w szufladzie](https://krzysztofmiotk.pl/artykul-raport-z-badan-w-szufladzie.html)
 - [Badania UX: usługa](https://krzysztofmiotk.pl/badania-ux.html)
-

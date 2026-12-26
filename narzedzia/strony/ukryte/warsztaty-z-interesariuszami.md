@@ -33,7 +33,7 @@ Czasem na któreś pytanie odpowie dopiero badanie ilościowe po warsztacie i wt
 | Marketing | Sięga tam, gdzie UX już nie, czyli do kampanii i komunikacji |
 | Odbiorca usługi | Nie zawsze; zapraszamy, gdy chcemy mniej zgadywać, co czuje użytkownik |
 
-Co, gdy decydent nie przyjdzie? Reszta dyrektorów albo przekłada warsztat, albo podejmuje decyzję za niego i mu ją przekazuje. Zdarza się jedno i drugie, zależy to od kultury organizacji.
+Co, gdy decydent nie przyjdzie? Reszta dyrektorów albo przekłada warsztat, albo podejmuje decyzję za niego, np. za prezesa, i mu ją przekazuje. Zdarza się jedno i drugie, zależy to od kultury organizacji.
 
 ## Jak ułożyć agendę warsztatu?
 

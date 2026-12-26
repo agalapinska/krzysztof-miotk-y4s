@@ -20,7 +20,7 @@ Lo-fi może być też z papieru i ta technika ma długą tradycję. Marc Rettig 
 
 **Dziś zwykle prototyp hi-fi, bo robi się go szybko, a zbyt uboga makieta potrafi zafałszować wynik.**
 
-NN/g uznaje krótsze przygotowanie za zaletę lo-fi. Ja widzę to dziś inaczej, bo dopracowaną makietę [robi się chyba szybciej niż lo-fi](https://krzysztofmiotk.pl/artykul-rite-w-praktyce.html). Zostają dwie inne zalety: łatwiejsze zmiany i mniejsza presja na badanych.
+NN/g uznaje krótsze przygotowanie za zaletę lo-fi. Ja widzę to dziś inaczej, bo dopracowaną makietę [robi się chyba szybciej niż lo-fi](https://krzysztofmiotk.pl/artykul-rite-w-praktyce.html). Zostają dwie inne zalety: łatwiejsze zmiany i mniejsza presja na badanych. Lo-fi wybieram wtedy, gdy sprawdzam sam pomysł i kolejność kroków, a projekt może się jeszcze cały zmienić.
 
 ![Schemat: co dają na teście prototyp lo-fi i hi-fi, od łatwych zmian po to, czy coś widać i da się przeczytać](assets/tresc/prototyp-lo-fi-hi-fi/nr57-lo-fi-hi-fi.png)
 
@@ -103,4 +103,3 @@ W teście użyteczności zwykle wystarcza [5 osób z jednego segmentu](https://w
 - [Scenariusz badania UX: wzór](https://krzysztofmiotk.pl/artykul-scenariusz-badania-ux-wzor.html)
 - [Nowa strona główna marketplace’u po badaniach](https://krzysztofmiotk.pl/case-study-marketplace-badania-usa-i-europa.html)
 - [ERGO Hestia i Samsung: badania UX](https://krzysztofmiotk.pl/case-study-ergo-hestia-samsung-badania-ux.html)
-

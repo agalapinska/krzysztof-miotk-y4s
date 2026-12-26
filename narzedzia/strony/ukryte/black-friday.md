@@ -52,7 +52,7 @@ Firma, której odradzałem segmentację w Black Friday, korzystała z RFM, czyli
 
 Możesz powiedzieć: „W listopadzie mam przecież najwięcej danych”. Częściowo masz rację, ale **najwięcej danych to jeszcze nie najlepsze dane**, bo widać w nich nietypowe zachowania. Odradzam badanie, na którym budujesz strategię, a nie zwykły podział listy do wysyłki.
 
-Klientów, którzy kupują tylko w listopadzie i grudniu, analizuj osobno.
+Gdy od stycznia siadasz do segmentacji, klientów, którzy kupują tylko w listopadzie i grudniu, analizuj osobno.
 
 ## Jakie badania w listopadzie, grudniu i od stycznia?
 
@@ -103,4 +103,3 @@ Od nowego roku, a sposób badania i budżet można ustalić w przerwie świątec
 - [Plan badań UX na rok](https://krzysztofmiotk.pl/artykul-plan-badan-ux-na-rok.html)
 - [RITE w praktyce](https://krzysztofmiotk.pl/artykul-rite-w-praktyce.html)
 - [Audyt UX: usługa](https://krzysztofmiotk.pl/audyt-ux.html)
-

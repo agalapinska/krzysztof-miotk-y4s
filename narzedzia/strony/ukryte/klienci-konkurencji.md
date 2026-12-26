@@ -26,11 +26,11 @@ W [badaniu prywatnej kliniki](https://krzysztofmiotk.pl/case-study-badania-ux-pr
 
 ## Gdzie ich znaleźć i jak zaprosić?
 
-**W social mediach, za pomocą screenera. Tak szukaliśmy ich w jednym z badań.**
+**Ankietą rekrutacyjną i w social mediach, a rozpoznasz ich po tym, co i u kogo ostatnio kupili.**
 
-Rozpoznasz ich po tym, co i u kogo ostatnio kupili, więc o to pytaj w screenerze zamiast o sympatię do marki. Rekrutacja spoza Twojej bazy to osobny koszt, więc uwzględnij go w budżecie.
+O to pytaj w ankiecie rekrutacyjnej zamiast o sympatię do marki. W jednym z moich projektów znaleźliśmy ich w social mediach, a kandydatów przesiewał screener. Rekrutacja spoza Twojej bazy to osobny koszt, więc uwzględnij go w budżecie.
 
-W zaproszeniu podaj temat bez nazwy marki, najpierw słuchaj o wyborze tej osoby, a swoją stronę pokaż w drugiej części. Gdy administratorem danych jest marka, RODO (art. 13) wymaga jednak podania jej nazwy.
+W zaproszeniu podaj temat bez nazwy marki, na spotkaniu najpierw słuchaj o wyborze tej osoby, a swoją stronę pokaż w drugiej części. Gdy administratorem danych jest marka, RODO (art. 13) wymaga jednak podania jej nazwy. To nie porada prawna, więc informację dla uczestników skonsultuj z prawnikiem.
 
 ## Kogo jeszcze zaprosić?
 

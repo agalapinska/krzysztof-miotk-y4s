@@ -49,7 +49,7 @@ Wybór dotyczy też tego, od kogo zaczniesz. W ERLI na warsztacie kick-off wybra
 
 Trzeba też powiedzieć, w co nie inwestujesz: część klientów obsługujesz porządnie, ale przewagę budujesz dla innych.
 
-Klinika, z którą pracowałem, świadomie zrezygnowała z płatnego portalu.
+Klinika z początku tekstu świadomie zrezygnowała z płatnego portalu z lekarzami.
 
 Dr Aga Szóstek (projektantka strategiczna) opisała to prościej, jako trzy kierunki: obniżanie cen, cięcie kosztów i postawienie na doświadczenie. Radziła wybrać świadomie, a posłuchać jej możesz w odcinku, który prowadził Szymon Trzepla (sezon 3, odcinek 6).
 
@@ -85,7 +85,7 @@ Klinika po zmianach pozyskuje nowych pacjentów taniej, a obecni częściej zost
 
 **Każde działanie musi mieć właściciela, a ktoś musi pilnować spójności całej drogi.**
 
-Według mnie zarząd wybiera klientów i obietnicę, każde działanie ma właściciela, a spójności pilnuje jedna osoba, na etacie albo zewnętrzny dyrektor UX.
+Według mnie zarząd wybiera klientów i obietnicę, a spójności pilnuje jedna osoba, na etacie albo zewnętrzny dyrektor UX.
 
 Jeżeli chcesz ułożyć to w strategię opartą na badaniach, opisuję, [jak to robię](https://krzysztofmiotk.pl/strategia-w-biznesie.html).
 
@@ -132,4 +132,3 @@ Liczbami, które zarząd już ma: kosztem pozyskania klienta, odejściami i rekl
 - [ERLI: customer journey map](https://krzysztofmiotk.pl/case-study-erli-customer-journey-map.html)
 - [Jak badać ścieżkę klienta](https://krzysztofmiotk.pl/artykul-badanie-sciezki-klienta-w-czasach-ai.html)
 - [Czy badania UX się opłacają](https://krzysztofmiotk.pl/artykul-czy-badania-ux-sie-oplacaja.html)
-

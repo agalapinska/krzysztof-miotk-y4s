@@ -69,6 +69,8 @@ W grze trudność bywa częścią zabawy, w produkcie zwykle chodzi o łatwość
 
 Druga sprawa to uczestnicy. Na wczesnym etapie, zwłaszcza w preprodukcji, testują też inni pracownicy studia, a w mniejszych studiach często znajomi i rodzina. Dzieje się tak, bo gra bywa niestabilna i ma zostać w tajemnicy. Michał zaznaczał jednak, że w rekrutacji i tak szuka się konkretnego profilu graczy.
 
+W produkcie test na pracownikach klienta albo znajomych dopuszczam tylko do wyłapania grubych błędów, nie zamiast użytkowników.
+
 W [badaniach UX](https://krzysztofmiotk.pl/badania-ux.html) idziemy od celu i hipotez do decyzji, co poprawić.
 
 ## Najczęstsze pytania o playtesty
@@ -107,4 +109,3 @@ Games user researcher, czyli badacz gier, zaprasza graczy przed premierą, patrz
 - [Cele, pytania i hipotezy badawcze](https://krzysztofmiotk.pl/artykul-cele-pytania-hipotezy-badawcze.html)
 - [Scenariusz badania UX: wzór](https://krzysztofmiotk.pl/artykul-scenariusz-badania-ux-wzor.html)
 - [Badania UX: usługa](https://krzysztofmiotk.pl/badania-ux.html)
-

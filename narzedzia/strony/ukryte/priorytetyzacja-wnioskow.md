@@ -67,7 +67,7 @@ Także [Confidence Meter Itamara Gilada](https://itamargilad.com/the-tool-that-w
 
 Wniosek B dotyka więcej osób, ale pierwszy idzie A, bo ma większy wpływ, stoi na mocniejszych danych i kosztuje mniej.
 
-Gdy masz tylko wywiady, zasięg weź z segmentacji, analityki albo badania ilościowego, zależnie od etapu, na którym jest firma.
+Gdy masz tylko wywiady, zasięg weź z segmentacji, analityki albo badania ilościowego, zależnie od tego, na jakim etapie jest firma.
 
 ## Czy wynik RICE decyduje o kolejności?
 
@@ -118,4 +118,3 @@ Tak, arkusz, który opisaliśmy w podcaście, można [pobrać przez formularz](h
 **Podcast „UX po Godzinach”**
 - [Sezon 5, odcinek 2: Jak wdrożyć badania UX w dużej firmie bez działu badawczego?](https://podcasters.spotify.com/pod/show/ux-po-godzinach/episodes/Jak-wdroy-badania-UX-w-duej-firmie-bez-dziau-badawczego--Case-Study-ERLI-Marketplace---Maciej-Godek-x-Krzysztof-Miotk-e3knacm) (rozmowa z Maciejem Godkiem)
 - [Sezon 3, odcinek 1: Jak współpracuje badacz i projektant UX](https://podcasters.spotify.com/pod/show/ux-po-godzinach/episodes/Jak-wsppracuje-badacz-i-projektant-UX--Szymon-Trzepla-i-Krzysztof-Miotk-e1dhds9) (z Szymonem Trzeplą)
-

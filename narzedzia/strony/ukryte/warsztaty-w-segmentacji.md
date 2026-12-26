@@ -40,7 +40,7 @@ Gdy zespół ma mocne założenia o klientach, nie trzeba ich rozstrzygać na wa
 
 „Szkoda dnia dyrektorów”? Częściowo masz rację: warsztat bez celu lepiej odpuścić. Ale gdy projekt jest długi albo czekają decyzje, brak warsztatu zazwyczaj kosztuje więcej, niż pozwala zaoszczędzić. Na warsztacie odpowiedzialność za zmianę kierunku biorą dyrektorzy razem, a nie jedna osoba.
 
-Można go pominąć, gdy projekt trwa krócej niż 3 miesiące i nie wymaga dużych zmian, np. przy segmentacji nowego produktu. Zostają wtedy kick-off i warsztat wdrożeniowy, który może się rozrosnąć do kilku sesji.
+Można go pominąć, gdy projekt trwa krócej niż 3 miesiące i nie wymaga dużych zmian, np. przy segmentacji nowego produktu. Zostają wtedy kick-off i warsztat wdrożeniowy, który może się rozrosnąć do kilku sesji. Przy projekcie na 3 miesiące o warsztacie w środku decyduje to, czy po badaniach jakościowych czekają decyzje do podjęcia.
 
 ## Jak wygląda warsztat decyzyjny?
 
@@ -76,4 +76,3 @@ Nie. W projekcie dla towarzystwa ubezpieczeniowego dwie pierwsze sesje dotyczył
 - [Jak zbadać lojalność klientów](https://krzysztofmiotk.pl/artykul-jak-zbadac-lojalnosc-klientow.html)
 - [Segmentacja nowego produktu ubezpieczeniowego (case study)](https://krzysztofmiotk.pl/case-study-segmentacja-nowego-produktu-ubezpieczeniowego.html)
 - [Archetypy behawioralne OLX (case study)](https://krzysztofmiotk.pl/case-study-olx-segmentacja-klientow.html)
-

@@ -22,6 +22,8 @@ W projekcie dla banku zrobiliśmy przegląd razem z audytem, a potem w sesjach b
 
 NN/g radzi brać zwykle od 2 do 4 konkurentów. Przy dłuższej liście najpierw szybko ją przejrzyj i wybierz tych z podobną ofertą, najlepszym UX albo nietypowymi rozwiązaniami, a także tych, z którymi porównują Cię klienci.
 
+Ja też tak robię: zaczynam od szerokiej listy, a do dokładnego porównania biorę kilku najważniejszych.
+
 ## Co porównać?
 
 **Te same miejsca i zadania na całej ścieżce klienta, od pierwszego ekranu po płatność.**
@@ -135,4 +137,3 @@ U mnie od 5 000 zł netto, osobno od audytu, który kosztuje od 8 000 zł netto 
 - [RITE w praktyce](https://krzysztofmiotk.pl/artykul-rite-w-praktyce.html)
 - [Ile kosztuje audyt UX](https://krzysztofmiotk.pl/artykul-ile-kosztuje-audyt-ux.html)
 - [Audyt UX: usługa](https://krzysztofmiotk.pl/audyt-ux.html)
-

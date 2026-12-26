@@ -57,7 +57,7 @@ W OLX zadziałała mieszanka:
 
 Odpowiedzi zbierałem w repozytorium badawczym, żeby połączyć je z pozostałymi danymi.
 
-W jednym z projektów e-commerce dyrektorom lepiej było zrobić warsztat niż wywiady.
+Dyrektorom czasem lepiej zrobić warsztat niż wywiady. Tak było w jednym z moich projektów e-commerce.
 
 ## Co zrobić z odpowiedziami zespołu?
 
@@ -97,4 +97,3 @@ W OLX dotarcie do ludzi i zebranie odpowiedzi zajęło kilka tygodni.
 **Moje materiały**
 - [Archetypy behawioralne OLX (case study)](https://krzysztofmiotk.pl/case-study-olx-segmentacja-klientow.html)
 - [Segmentacja klientów](https://krzysztofmiotk.pl/segmentacja-klientow.html)
-

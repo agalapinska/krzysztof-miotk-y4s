@@ -6,7 +6,7 @@ Duży e-commerce, dla którego pracowałem, rozpoznawał lojalnych klientów tak
 
 **Insight konsumencki to wniosek z badań, który mówi firmie coś nowego o jej klientach albo przeczy temu, co dotąd o nich myślała.** Nie każdy wniosek jest więc insightem, choć część badaczy używa tych słów zamiennie.
 
-Sam często używam obu słów zamiennie, bo po polsku insight to po prostu wniosek. Dlatego w rozmowie z klientem warto na początku ustalić, którą definicję przyjmuje: każdy wniosek czy tylko duży i zaskakujący.
+Sam często używam obu słów zamiennie, bo w mowie potocznej insight to po prostu wniosek. Dlatego w rozmowie z klientem warto na początku ustalić, którą definicję przyjmuje: każdy wniosek czy tylko duży i zaskakujący.
 
 Jednej definicji nie ma, co przyznawał już [Bullmore](https://web.archive.org/web/20151221144135/http://www.wpp.com/wpp/marketing/marketresearch/why-is-a-good-insight-like-a-refrigerator/). Najczęściej usłyszysz, że dane pokazują „co”, a insight „dlaczego”. Nielsen Norman Group, jedna z najbardziej znanych firm badawczych w UX, [nazywa insightem](https://www.nngroup.com/articles/data-findings-insights-differences/) wynik z wyjaśnieniem, co znaczy dla firmy i jak się ma do innych badań. Radzi każdą analizę doprowadzić do insightu. U mnie w obu przypadkach to dopiero wniosek. Żeby sprawdzić, czy jest insightem, pytam, co firma myślała o klientach wcześniej. Bez tego nie zobaczysz, że coś się zmieniło.
 
@@ -22,12 +22,12 @@ W raportach często zostaje po tym błysku samo słowo. W [przewodniku Polskiego
 
 **Obserwacja mówi, co ktoś zrobił albo powiedział. Wniosek mówi, co to znaczy, a insight, czego firma o klientach nie wiedziała albo co widziała inaczej.** Tak wygląda cała droga w projekcie dla dużego e-commerce, od którego zaczyna się ten tekst:
 
-![Grafika: od założenia firmy do rekomendacji. Dwie obserwacje, „lojalna” klientka, która tanio sprawdza tu styl, a gdy się spodoba, kupuje w marce premium, oraz „nielojalny” klient, dla którego to zawsze pierwszy wybór, prowadzą do wniosku: liczba zakupów nie mówi, kto jest przywiązany do marki. Wniosek zderza się z tym, co firma myślała: kto kupuje często i dużo, jest lojalny. Z tego powstaje insight: myśleliśmy, że wiemy, kto jest lojalny, a wiedzieliśmy tylko, kto dużo kupuje. Rekomendacja: dzielić klientów według tego, co jest dla nich ważne.](assets/tresc/insight/nr23-droga-do-insightu.png)
+![Grafika: od tego, co firma myślała, do rekomendacji. Dwie obserwacje, „lojalna” klientka, która tanio sprawdza tu styl, a gdy się spodoba, kupuje w marce premium, oraz „nielojalny” klient, dla którego to zawsze pierwszy wybór, prowadzą do wniosku: liczba zakupów nie mówi, kto jest przywiązany do marki. Wniosek zderza się z tym, co firma myślała: kto kupuje często i dużo, jest lojalny. Z tego powstaje insight: myśleliśmy, że wiemy, kto jest lojalny, a wiedzieliśmy tylko, kto dużo kupuje. Rekomendacja: dzielić klientów według tego, co jest dla nich ważne.](assets/tresc/insight/nr23-droga-do-insightu.png)
 
 - **Co firma myślała:** kto kupuje często i dużo, jest lojalny.
 - **Obserwacja:** klientka z grupy „lojalnych” powiedziała, że tanio sprawdza tu styl, a gdy jej się spodoba, kupuje w marce premium. Klient z grupy „nielojalnych” mówił, że to zawsze jego pierwszy wybór.
 - **Wniosek:** liczba zakupów nie mówi, kto jest przywiązany do marki.
-- **Insight:** RFM nie oddaje rzeczywistości lojalności klientów tej marki. Myśleliśmy, że wiemy, kto jest lojalny, a wiedzieliśmy tylko, kto dużo kupuje.
+- **Insight:** myśleliśmy, że wiemy, kto jest lojalny, a wiedzieliśmy tylko, kto dużo kupuje.
 - **Rekomendacja:** dzielić klientów według tego, co jest dla nich ważne, a liczbę zakupów zostawić jako jedną z warstw.
 - **Skąd pewność:** ok. 30 wywiadów i ankieta, na którą odpowiedziało blisko 2000 osób.
 
@@ -45,7 +45,7 @@ W obu historiach łatwo wskazać, co firma wcześniej zakładała. A jak to spra
 
 ![Grafika: trzy odpowiedzi na każdy wniosek. „To jest dla mnie nowa wiedza”: insight, zamień w działanie. „To jest zaskakujące, choć można było przewidzieć”: insight, zamień w działanie. „To już wiedziałem(-am)”: potwierdzenie, zespół przestaje zgadywać.](assets/tresc/insight/nr23-trzy-karty.png)
 
-Nowe i zaskakujące wnioski znalazły się na roadmapie, z którą działy ruszyły już w kolejnym tygodniu. Gdy dwie osoby różnie oznaczą tę samą kartę, uznaj wniosek za nowy, bo ta wiedza nie dotarła jeszcze do wszystkich.
+Nowe i zaskakujące wnioski znalazły się na roadmapie, z którą działy ruszyły już w kolejnym tygodniu. Gdy dwie osoby różnie oznaczą tę samą kartę, uznajemy wniosek za nowy, bo dla części osób jest wartościowy.
 
 Test ma słaby punkt: pamięć. Gdy znamy wynik, wydaje nam się, że wiedzieliśmy to od początku. Baruch Fischhoff i Ruth Beyth sprawdzili to w 1972 r. przy okazji podróży prezydenta Nixona do Chin i ZSRR. Przed wyjazdami badani szacowali szanse różnych wydarzeń. Potem [pamiętali swoje typy jako trafniejsze](https://web.archive.org/web/20240411174200/https://apps.dtic.mil/sti/tr/pdf/AD0780971.pdf), niż były, i rzadko mieli wrażenie, że coś ich zaskoczyło.
 

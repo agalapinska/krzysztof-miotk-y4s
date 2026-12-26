@@ -64,6 +64,8 @@ To tylko dwa przykłady. Gdy ryzyko dotyczy ekranów, jak w koszyku, sprawdzisz 
 
 Widzę tu duże pole dla UX. Pre mortem daje zespołowi zadania, które bezpośrednio zmniejszają ryzyko, a badania właśnie do tego służą. Obaj z Michałem tak na nie patrzymy.
 
+Mam na to w głowie prosty obraz. Firma chce przejść z punktu A do B, czyli do czegoś nowego. Bez badań prowadzi klientów po kładce: gdy wejdzie na nią kilkaset osób, część spadnie albo kładka się zerwie i firma do B nie dotrze. Dzięki badaniom, np. testom prototypu, wcześniej poznaje słabe miejsca kładki i zamiast niej stawia stabilny most ze stalowymi linami.
+
 ## Czym pre mortem różni się od badań z klientami?
 
 **Pre mortem mówi, co może się wydarzyć, a badanie pokazuje, co się dzieje naprawdę.**
@@ -140,4 +142,3 @@ Nie. Pre mortem wskazuje, co sprawdzić. Co naprawdę robią klienci, pokazują 
 - [Cel badawczy, pytania badawcze i hipotezy](https://krzysztofmiotk.pl/artykul-cele-pytania-hipotezy-badawcze.html)
 - [RITE w praktyce](https://krzysztofmiotk.pl/artykul-rite-w-praktyce.html)
 - [Jak sprawdzić pomysł na produkt](https://krzysztofmiotk.pl/artykul-pomysl-na-produkt.html)
-

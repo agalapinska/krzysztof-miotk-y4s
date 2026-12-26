@@ -58,7 +58,7 @@ Czasem badanie każe zmienić sam produkt. W start-upie fintech już w pierwszym
 
 Ustalacie to na warsztatach wdrożeniowych, a zespół sam przypisuje zadania. Długa lista zadań to jeszcze nie strategia. Rumelt opisuje plan burmistrza małego miasta: 47 strategii i 178 zadań. Zadanie numer 122 brzmiało: stworzyć plan strategiczny.
 
-Żeby nie zgubić drogi od cytatu do zadania, rozpisz ją na jednej karcie. Tak mogłaby wyglądać w sklepie z karmą dla zwierząt:
+Żeby nie zgubić drogi od cytatu do zadania, rozpisz ją na jednej karcie. Tak mogłaby wyglądać przykładowa karta dla sklepu z karmą dla zwierząt:
 
 | Pole | Przykład | Kiedy wypełniasz |
 |---|---|---|
@@ -68,8 +68,6 @@ Ustalacie to na warsztatach wdrożeniowych, a zespół sam przypisuje zadania. D
 | Powtarzający się powód | „Zamawiam, gdy karma się kończy, boję się, że nie zdąży dojść, i wtedy kupuję w sklepie obok” | po wywiadach |
 | Skala | Odsetek stałych klientów, którzy zamawiają dopiero, gdy karma się kończy | po badaniu ilościowym |
 | Działanie, właściciel, termin, wskaźnik | Subskrypcja z przypomnieniami, product manager, do końca czerwca, odsetek stałych klientów zamawiających co miesiąc | warsztaty wdrożeniowe |
-
-Ten przykład z karmą wymyśliłem jako ilustrację.
 
 ## Co zrobić, żeby strategia nie została na slajdach?
 
@@ -130,4 +128,3 @@ Nie. Gdy żaden wynik nie zmieni tego, co zrobicie, można od razu działać.
 - [Cel badawczy, pytania badawcze i hipotezy](https://krzysztofmiotk.pl/artykul-cele-pytania-hipotezy-badawcze.html)
 - [Case study: segmentacja klientów OLX](https://krzysztofmiotk.pl/case-study-olx-segmentacja-klientow.html)
 - [Case study: zarządzanie UX w start-upie fintech](https://krzysztofmiotk.pl/case-study-zarzadzanie-ux-case-study-start-upu-finansowego.html)
-

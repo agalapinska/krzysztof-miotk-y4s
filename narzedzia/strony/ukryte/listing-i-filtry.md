@@ -94,9 +94,7 @@ Nie ma jednego dobrego miejsca. Najpierw zadbaj, żeby filtry było widać, a po
 
 ### Ile filtrów to za dużo?
 
-Sztywnego limitu nie ma. Zostaw te, których klienci używają, i dodaj te, których im brakuje.
-
-Filtry biorę z tego, jak klienci wybierają, nazywam je ich słowami i sprawdzam, których używają.
+Sztywnego limitu nie ma. Zostaw te, których klienci używają, i dodaj te, których im brakuje. Filtry biorę z tego, jak klienci wybierają, nazywam je ich słowami i sprawdzam, których używają.
 
 ### Czy klient powinien móc zaznaczyć dwa rozmiary albo kolory naraz?
 
@@ -124,4 +122,3 @@ Pokaże, gdzie klienci wracają z karty na listę, ale nie powie dlaczego. Na to
 - [Audyt UX czy testy z użytkownikami?](https://krzysztofmiotk.pl/artykul-audyt-ux-czy-testy-z-uzytkownikami.html)
 - [Scenariusz badania UX: wzór](https://krzysztofmiotk.pl/artykul-scenariusz-badania-ux-wzor.html)
 - [ERLI: customer journey map](https://krzysztofmiotk.pl/case-study-erli-customer-journey-map.html)
-

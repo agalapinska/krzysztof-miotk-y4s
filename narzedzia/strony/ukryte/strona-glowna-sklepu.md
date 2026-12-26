@@ -54,9 +54,7 @@ Gdy nachodzą na główny przycisk, klient klika przez przypadek w coś innego, 
 
 **Rzadko, więc strona główna ma przede wszystkim prowadzić dalej: do kategorii, wyszukiwarki i porównania.**
 
-Klient częściej się rozgląda i porównuje. Jeżeli klienci porównują produkty, ułatw im to, zamiast stawiać „Dodaj do koszyka” na każdym kafelku. I nie zatrzymuj ich na wejściu. Widziałem sklep, który na telefonie najpierw kazał wybrać: kobieta, mężczyzna czy dziecko, a dopóki klient nie wybrał, nie widział oferty.
-
-W jednym z projektów ze strony głównej prawie nikt nie dodawał do koszyka, a ruch szedł do menu i wyszukiwarki.
+W jednym z projektów ze strony głównej prawie nikt nie dodawał do koszyka, a ruch szedł do menu i wyszukiwarki. Klient częściej się rozgląda i porównuje. Jeżeli klienci porównują produkty, ułatw im to, zamiast stawiać „Dodaj do koszyka” na każdym kafelku. I nie zatrzymuj ich na wejściu. Widziałem sklep, który na telefonie najpierw kazał wybrać: kobieta, mężczyzna czy dziecko, a dopóki klient nie wybrał, nie widział oferty.
 
 ## Jakie błędy naprawić najpierw?
 
@@ -137,4 +135,3 @@ Audyt UX kosztuje od 8 000 zł netto (stan na grudzień 2026) i obejmuje ścież
 - [Audyt UX i badania dla marki premium z meblami](https://krzysztofmiotk.pl/case-study-marka-premium-meble-audyt-ux-i-badania.html)
 - [Audyt UX czy testy z użytkownikami](https://krzysztofmiotk.pl/artykul-audyt-ux-czy-testy-z-uzytkownikami.html)
 - [Ile kosztuje audyt UX](https://krzysztofmiotk.pl/artykul-ile-kosztuje-audyt-ux.html)
-

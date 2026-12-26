@@ -2,7 +2,7 @@ Na pytanie o cenę badania UX łatwo usłyszeć „to zależy”. Od czego dokł
 
 ## Ile kosztują badania UX w 2027 roku?
 
-**Badanie UX z klientami kosztuje u mnie od 20 tys. zł netto, a typowe badanie z 24 osobami od 40 tys. zł netto, razem z rekrutacją i wynagrodzeniami uczestników.** Ceny podaję według stanu na grudzień 2026. W tabeli są też audyty (ocena ekspercka bez rozmów z ludźmi), benchmark, stała współpraca i strategia:
+**Małe badanie UX, czyli test z 5 klientami, kosztuje u mnie od 20 tys. zł netto, a typowe badanie z 24 osobami od 40 tys. zł netto, razem z rekrutacją i wynagrodzeniami uczestników.** Ceny podaję według stanu na grudzień 2026. W tabeli są też ankieta, audyty (ocena ekspercka bez rozmów z ludźmi), benchmark, stała współpraca i strategia:
 
 | Co kupujesz | Cena netto | Czas |
 |---|---|---|
@@ -14,6 +14,8 @@ Na pytanie o cenę badania UX łatwo usłyszeć „to zależy”. Od czego dokł
 | Audyt dostępności | od 8 000 zł | zależy od zakresu |
 | Zewnętrzny dyrektor UX, stała współpraca za ustalony zakres | od 5 000 zł miesięcznie | co miesiąc |
 | [Strategia oparta na badaniach](https://krzysztofmiotk.pl/strategia-w-biznesie.html) | od 100 000 zł | 10 tygodni w mniejszej firmie, 3 miesiące w korporacji |
+
+Małe i typowe badanie kończy się rekomendacjami, czyli tym, co Twoja firma może zrobić z wynikami.
 
 Audyt UX od 8 000 zł to ocena ścieżki od strony głównej po zamówienie, na telefonie i na komputerze. Co dostajesz w środku, rozpisałem w tekście o tym, [ile kosztuje audyt UX](https://krzysztofmiotk.pl/artykul-ile-kosztuje-audyt-ux.html). Przy produktach bardziej złożonych niż sklep cena może być wyższa. Jak prowadzę badania, pokazuję na stronie [Badania UX](https://krzysztofmiotk.pl/badania-ux.html), a o stałej współpracy piszę w tekście [komu zlecić badania UX](https://krzysztofmiotk.pl/artykul-komu-zlecic-badania-ux.html).
 
@@ -86,4 +88,3 @@ Małe do 2 tygodni, typowe od 2 do 4 tygodni. Na umowę przed startem dolicz mni
 - J. Nielsen, [Why You Only Need to Test with 5 Users](https://www.nngroup.com/articles/why-you-only-need-to-test-with-5-users/), Nielsen Norman Group, 2000
 - C. Rohrer, [When to Use Which User-Experience Research Methods](https://www.nngroup.com/articles/which-ux-research-methods/), Nielsen Norman Group, 2022
 - J. Nielsen, [Recruiting Test Participants for Usability Studies](https://www.nngroup.com/articles/recruiting-test-participants-for-usability-studies/), Nielsen Norman Group, 2003
-

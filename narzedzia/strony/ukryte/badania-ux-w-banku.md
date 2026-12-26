@@ -46,9 +46,9 @@ Gdy testujemy makietę aplikacji bankowej, wprowadzenie w scenariuszu układam t
 
 Cały wzór znajdziesz w tekście [scenariusz badania UX](https://krzysztofmiotk.pl/artykul-scenariusz-badania-ux-wzor.html).
 
-W prototypach dane są fikcyjne. Badanie na produkcji robimy na naszej aplikacji, czyli aplikacji moderatora, z naszymi prawdziwymi danymi.
+W prototypach dane są fikcyjne.
 
-Inaczej było przy [ubezpieczeniu samochodu w aplikacji banku](https://krzysztofmiotk.pl/case-study-ubezpieczenie-w-aplikacji-banku.html). Ubezpieczenie należy i do banku, i do towarzystwa ubezpieczeniowego, więc zapadła decyzja o badaniu na produkcji. Przy prawdziwej aplikacji rekrutacja idzie trudniej, a uczestnicy są ostrożniejsi. Aplikacja bankowa nie pozwala udostępnić ekranu, więc zamiast badania zdalnego zrobiliśmy sesje w wynajętej fokusowni. Główne błędy bank dostał w quick reporcie jeszcze w trakcie analizy. Najważniejsze poprawki wprowadził przed raportem końcowym i konwersja wzrosła jeszcze w trakcie projektu.
+Inaczej było przy [ubezpieczeniu samochodu w aplikacji banku](https://krzysztofmiotk.pl/case-study-ubezpieczenie-w-aplikacji-banku.html). Ubezpieczenie należy i do banku, i do towarzystwa ubezpieczeniowego, więc zapadła decyzja o badaniu na produkcji. Na produkcji badamy na aplikacji moderatora, czyli z naszymi prawdziwymi danymi. Przy prawdziwej aplikacji rekrutacja idzie trudniej, a uczestnicy są ostrożniejsi. Aplikacja bankowa nie pozwala udostępnić ekranu, więc zamiast badania zdalnego zrobiliśmy sesje w wynajętej fokusowni. Główne błędy bank dostał w quick reporcie jeszcze w trakcie analizy. Najważniejsze poprawki wprowadził przed raportem końcowym i konwersja wzrosła jeszcze w trakcie projektu.
 
 Jan zwraca uwagę, że testy A/B na produkcji są w bankowości dużym wyzwaniem, a łatwiej o nie przy mniej regulowanym produkcie.
 

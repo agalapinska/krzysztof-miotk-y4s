@@ -1,4 +1,4 @@
-Kiedyś wydawało mi się, że okazja to po prostu dobra cena. Tymczasem w jednym z projektów klienci chętniej kupowali przed weselem przyjaciół albo na początku nowego etapu w pracy, i to w zwykłej cenie. Takich momentów nie widać w arkuszu, ale da się je znaleźć, zanim ogłosisz kolejną promocję.
+Kiedyś wydawało mi się, że okazja to po prostu dobra cena. Tymczasem książka na nagrodę za świadectwo jest potrzebna w czerwcu i nie ma po co czekać z nią na listopadową przecenę. Jak znaleźć takie momenty u swoich klientów, skoro w arkuszu sprzedaży ich nie widać?
 
 Wiele firm wierzy, że bez rabatu nikt nie kupi. I mogą mieć rację, bo same nauczyły tego swoich klientów. Po co płacić więcej w maju, skoro w listopadzie będzie taniej? Trudno mieć do nich pretensje, że czekają. Żeby kupili wcześniej, potrzebują innego powodu niż cena.
 
@@ -12,29 +12,31 @@ Wiele firm wierzy, że bez rabatu nikt nie kupi. I mogą mieć rację, bo same n
 
 Zapalnik może też trafiać w obawę klienta albo w to, kim chce się poczuć (przykłady niżej).
 
-Zapalnikiem nie jest za to licznik „tylko dziś”. Popędza, ale nie mówi, po co akurat tej osobie ten zakup. A jeżeli odlicza od nowa każdego dnia, wprowadza w błąd. W 2025 r. UOKiK nałożył za promocje bez końca [prawie 15 mln zł kary](https://uokik.gov.pl/niekonczace-sie-promocje-decyzja-prezesa-uokik) (w dniu komunikatu decyzja była nieprawomocna).
+Licznik „tylko dziś” to jednak nie zapalnik. Popędza, ale nie mówi, po co akurat tej osobie ten zakup. A jeżeli odlicza od nowa każdego dnia, wprowadza w błąd. W 2025 r. UOKiK nałożył za promocje bez końca [prawie 15 mln zł kary](https://uokik.gov.pl/niekonczace-sie-promocje-decyzja-prezesa-uokik) (w dniu komunikatu decyzja była nieprawomocna).
 
 Możesz teraz pomyśleć: „Ale to w promocji sprzedaję najwięcej”. Masz rację, rabat działa od razu, choć płacisz za niego marżą. Większy kłopot zaczyna się później.
 
 ## Dlaczego klienci kupują tylko na promocji?
 
-**Bo przyzwyczaiła ich do tego firma.** Sprawdzili to w [trzech eksperymentach](https://www.kellogg.northwestern.edu/faculty/anderson_e/htm/personalpage_files/Papers/Long_Run_Effects_of_Promotion_Depth_on_New_versus_Established_Customers.pdf) Eric Anderson (Northwestern University) i Duncan Simester (MIT), a wyniki opisali w 2004 r. Część klientów amerykańskiej firmy wysyłkowej dostała katalog z rabatami ok. 60%, a reszta ok. 30%. Kolejne katalogi były już dla wszystkich takie same. Większy rabat od razu przyniósł więcej zamówień. Przez następne dwa lata nowi klienci nadal zamawiali więcej, ale stali częściej kupowali na przecenie:
+**Bo przyzwyczaiła ich do tego firma.** Eric Anderson (Northwestern University) i Duncan Simester (MIT) sprawdzili to w [trzech eksperymentach](https://www.kellogg.northwestern.edu/faculty/anderson_e/htm/personalpage_files/Papers/Long_Run_Effects_of_Promotion_Depth_on_New_versus_Established_Customers.pdf) z amerykańską firmą wysyłkową, a wyniki opisali w 2004 r. Część klientów dostała katalog z rabatami ok. 60%, a reszta ten sam katalog z rabatami ok. 30%. Potem wszyscy dostawali już jednakowe katalogi, więc dało się sprawdzić, co zmienił ten jeden duży rabat. Od razu przyniósł więcej zamówień. Przez następne dwa lata nowi klienci nadal zamawiali więcej, ale stali częściej kupowali na przecenie:
 
 ![Grafika: jeden duży rabat, dwie grupy klientów. Nowi klienci kupowali potem więcej niż nowi klienci, którzy dostali mniejszy rabat. Stali klienci kupowali potem częściej na przecenie niż stali klienci, którzy dostali mniejszy rabat. Źródło: Anderson i Simester, Marketing Science, 2004.](assets/tresc/zapalniki-akcji/nr21-nowi-i-stali.png)
 
+Stali klienci, którzy kupili z katalogu z większym rabatem, kupowali potem mniej i taniej. Z kolejnych katalogów przynieśli firmie o ok. 20% mniejszy przychód niż stali klienci z mniejszym rabatem.
+
 **Najmocniej zmienili się stali klienci, którzy wcześniej kupowali droższe produkty.** Wybierali potem rzeczy o 10-15% tańsze niż podobne osoby z mniejszym rabatem.
 
-Część stałych klientów zachowywała się jednak jak nowi. Kto wcześniej kupił najwyżej dwa razy, a ostatni raz ponad 5 miesięcy przed rabatem, kupował potem więcej.
+Wyjątkiem byli ci, którzy wcześniej kupili najwyżej dwa razy, a ostatni raz ponad 5 miesięcy przed rabatem. Oni, tak jak nowi, kupowali potem więcej.
 
 Tak działa jeden duży rabat. Co się dzieje, gdy promocje się powtarzają, sprawdzili w 1997 r. Carl Mela, Sunil Gupta i Donald Lehmann. Przeanalizowali ponad 8 lat zakupów jednego z produktów codziennego użytku. Im więcej było promocji, a mniej reklam, tym bardziej klienci [zwracali uwagę na cenę](https://scholars.duke.edu/individual/pub1485948).
 
-Rabat pomaga więc przyciągnąć kogoś nowego, a stałego klienta uczy szukać przecen. Żeby kupił w zwykłej cenie, potrzebuje innego powodu. Jakiego?
+Duży rabat potrafi więc przyciągnąć nową albo uśpioną osobę, ale stałych klientów uczy szukać przecen. Żeby kupowali w zwykłej cenie, potrzebują innego powodu. Jakiego?
 
 ## Co jest okazją dla klienta, jeżeli nie niższa cena?
 
-Wydarzenie, które klient ma w planach, np. urodziny znajomych, nowy etap w pracy albo wesele przyjaciół. Takie okazje wyszły w projekcie z początku tekstu. Gdy dopasowaliśmy do nich zapalniki i mówiliśmy wprost „To idealny produkt na…”, kampanie zrobiły się spójniejsze, a więcej osób kończyło zakupy.
+Wydarzenie, które klient ma w planach, np. urodziny znajomych, nowy etap w pracy albo wesele przyjaciół. W jednym z moich projektów klienci chętniej kupowali przy takich okazjach, i to w zwykłej cenie. Gdy dopasowaliśmy do nich zapalniki i mówiliśmy wprost „To idealny produkt na…”, kampanie zrobiły się spójniejsze, a więcej osób kończyło zakupy.
 
-Podobne momenty znalazłem w [badaniu dla księgarni online](https://krzysztofmiotk.pl/case-study-badania-ux-ksiegarnia-online.html). Z rozmów wyszło, kiedy książka jest dobrym prezentem, więc można ją promować np. na koniec roku szkolnego, jako nagrodę za świadectwo. Nagroda jest potrzebna w czerwcu i nie ma sensu czekać z nią na listopadową przecenę.
+Podobne momenty znalazłem w [badaniu dla księgarni online](https://krzysztofmiotk.pl/case-study-badania-ux-ksiegarnia-online.html). Z rozmów wyszło, kiedy książka jest dobrym prezentem, więc można ją promować np. na koniec roku szkolnego, właśnie jako nagrodę za świadectwo.
 
 W marketingu takie sytuacje mają swoją nazwę: category entry points (dosłownie: punkty wejścia do kategorii). Jenni Romaniuk z Ehrenberg-Bass Institute opisuje je jako [wskazówki, po których kupujący przypomina sobie marki](https://marketingscience.info/news-and-insights/category-entry-points-in-a-business-to-business-b2b-world), gdy czegoś potrzebuje.
 
@@ -71,7 +73,7 @@ Obawę czasem trzeba rozwiać już w reklamie. U [marki premium z meblami](https
 
 Przy marce premium cena rzadko rozstrzyga. Czasem wartością jest nawet brak pewności, co się dostanie, albo trudna dostępność. Trzeba jednak mieć już markę, o którą klienci się starają, i zorganizować to jako wydarzenie, np. dropy. Hermès sprzedawał [pudełko z niespodzianką Petit h](https://www.purseblog.com/hermes/hermes-wants-you-to-buy-a-box-with-a-mystery-product-inside-for-1875/) za 1875 dolarów. Firmie bez takiej marki ten sam pomysł będzie wyglądał na wyprzedaż resztek.
 
-Inaczej jest, gdy klient kupuje też po to, żeby się kimś poczuć. W jednym z badań padło zdanie:
+Bywa też, że klient kupuje po to, żeby się kimś poczuć. W jednym z badań padło zdanie:
 
 > „Podobało mi się podświetlenie RGB produktu i zdecydowanie sprawiło, że poczułem się jak gracz.”
 
@@ -126,4 +128,3 @@ Zwykle wystarcza 15-30, a w mojej praktyce ok. 24, bo badam kilka grup naraz. Ja
 
 - [Badania UX dla księgarni online](https://krzysztofmiotk.pl/case-study-badania-ux-ksiegarnia-online.html), [Marka premium z meblami: audyt UX i 24 wywiady z kupującymi](https://krzysztofmiotk.pl/case-study-marka-premium-meble-audyt-ux-i-badania.html).
 - [Jak zbadać lojalność klientów](https://krzysztofmiotk.pl/artykul-jak-zbadac-lojalnosc-klientow.html), [Scenariusz badania UX](https://krzysztofmiotk.pl/artykul-scenariusz-badania-ux-wzor.html).
-
