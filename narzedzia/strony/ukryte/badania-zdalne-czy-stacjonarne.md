@@ -40,7 +40,7 @@ Główne błędy bank dostał w szybkim raporcie, zanim skończyliśmy analizę.
 
 ## Ile więcej kosztuje badanie stacjonarne?
 
-**W moim wyliczeniu z 2026 r. badanie stacjonarne dla 20 osób kosztuje ok. 20 tys. zł więcej niż zdalne, a w najlepszym wariancie różnicę da się ściąć do ok. 10 tys.** Możesz pomyśleć: po co więc sala, skoro zdalnie jest taniej? Częściowo masz rację, dlatego sala ma sens tylko wtedy, gdy tabela mówi „na miejscu”. Na różnicę składają się wyższe stawki dla uczestników (liczy się też czas dojazdu, przy popularnej grupie ok. 200 zł zamiast 100 zł za godzinę „do ręki”), zwrot za transport i parking oraz sprzęt. Do tego dochodzą fokusownia (ok. 1000-1500 zł netto dziennie) i ok. 10% kwoty badania zdalnego na rekrutację i logistykę. Rozpisałem to w [tekście o testach stacjonarnych](https://witcherux.substack.com/p/stacjonarne-testy-uzytecznosci-jak).
+**Badanie stacjonarne dla 20 osób kosztuje w moim wyliczeniu ok. 20 tys. zł więcej niż zdalne (ceny z 2026 r.), a w najlepszym wariancie różnicę da się ściąć do ok. 10 tys.** Możesz pomyśleć: po co więc sala, skoro zdalnie jest taniej? Częściowo masz rację, dlatego sala ma sens tylko wtedy, gdy tabela mówi „na miejscu”. Na różnicę składają się wyższe stawki dla uczestników (liczy się też czas dojazdu, przy popularnej grupie ok. 200 zł zamiast 100 zł za godzinę „do ręki”), zwrot za transport i parking oraz sprzęt. Do tego dochodzą fokusownia (ok. 1000-1500 zł netto dziennie) i ok. 10% kwoty badania zdalnego na rekrutację i logistykę.
 
 Gdzie tnę koszty:
 
@@ -105,7 +105,6 @@ Mniej, niż się wydaje, ale tracisz część sygnałów niewerbalnych. Przy ses
 - User Interviews, [State of User Research 2023](https://userinterviews.com/state-of-user-research-2023-report)
 
 **Moje materiały**
-- [Zdalne testy to nie błąd, ale są wyjątki](https://witcherux.substack.com/p/stacjonarne-testy-uzytecznosci-jak)
 - [Case study: ubezpieczenie w aplikacji banku](https://krzysztofmiotk.pl/case-study-ubezpieczenie-w-aplikacji-banku.html)
 
 **Podcast „UX po Godzinach”**
@@ -113,4 +112,3 @@ Mniej, niż się wydaje, ale tracisz część sygnałów niewerbalnych. Przy ses
 - Sezon 1, odcinek 6: [testy użyteczności i rekrutacja](https://podcasters.spotify.com/pod/show/ux-po-godzinach/episodes/Testy-uytecznoci-i-rekrutacja--Kiedy-tak--Kiedy-nie---Natalia-Pita-ecuvrf) (Natalia Pięta)
 - Sezon 1, odcinek 7: [dzienniczki i zdalne testy](https://podcasters.spotify.com/pod/show/ux-po-godzinach/episodes/Badania-dzienniczkowe-i-zdalne-testy-uytecznoci--Paulina-Wjciak-edhin9) (Paulina Wójciak)
 - Sezon 3, odcinek 18: [koniec sezonu 3, wnioski i lekcje](https://podcasters.spotify.com/pod/show/ux-po-godzinach/episodes/Koniec-sezonu-3--Nasze-wnioski--lekcje-i-przegld-rynku-UX--Szymon-Trzepla-i-Krzysiek-Miotk-e28qcai)
-

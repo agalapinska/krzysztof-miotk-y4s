@@ -35,6 +35,8 @@ Czasem na któreś pytanie odpowie dopiero badanie ilościowe po warsztacie i wt
 
 Co, gdy decydent nie przyjdzie? Reszta dyrektorów albo przekłada warsztat, albo podejmuje decyzję za niego, np. za prezesa, i mu ją przekazuje. Zdarza się jedno i drugie, zależy to od kultury organizacji.
 
+Gdy decydent jest, ale zdania na sali się różnią, możecie zagłosować naklejkami. Michał Mazur (projektant UX, autor podcastu UXed) opowiadał w naszym podcaście „UX po Godzinach”, że **osoba najbardziej decyzyjna może dostać specjalną naklejkę, która przekreśla pozostałe głosy** (sezon 2, odcinek 1).
+
 ## Jak ułożyć agendę warsztatu?
 
 **Warsztat z dwoma lub trzema celami to zwykle cały dzień, czyli 5-8 godzin z przerwami.** Łatwiej zebrać wszystkich raz na dłużej niż trzy razy na krótko. Możesz pomyśleć, że cały dzień dziesięciu osób to drogo. Częściowo masz rację, dlatego ustal cel, zanim wyślesz zaproszenia. Zadania dobieram i układam według [Double Diamond](https://www.designcouncil.org.uk/resources/framework-for-innovation/), modelu brytyjskiej Design Council z 2004 r. Jego cztery etapy to Discover, Define, Develop i Deliver, a na warsztacie mówię o nich tak:
@@ -130,6 +132,9 @@ Zacznij od celu i dopasuj do niego zadanie z internetu albo wymyśl własne. Nie
 **Praktyka**
 - Nielsen Norman Group, [Stakeholder Interviews 101](https://www.nngroup.com/articles/stakeholder-interviews/), 2022
 - Nielsen Norman Group, [Journey Mapping 101](https://www.nngroup.com/articles/journey-mapping-101/), 2026
+
+**Podcast „UX po Godzinach”**
+- [„Warsztaty jako supermoc UX-owca”](https://podcasters.spotify.com/pod/show/ux-po-godzinach/episodes/Warsztaty-jako-supermoc-UX-owca--Micha-Mazur-er9j6f), z Michałem Mazurem, sezon 2, odcinek 1. Czy każdy głos waży tyle samo: min. 29-31.
 
 **Moje materiały**
 - [Case study: segmentacja nowego produktu ubezpieczeniowego](https://krzysztofmiotk.pl/case-study-segmentacja-nowego-produktu-ubezpieczeniowego.html)

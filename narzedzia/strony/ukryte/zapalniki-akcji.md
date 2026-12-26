@@ -12,7 +12,7 @@ Wiele firm wierzy, że bez rabatu nikt nie kupi. I mogą mieć rację, bo same n
 
 Zapalnik może też trafiać w obawę klienta albo w to, kim chce się poczuć (przykłady niżej).
 
-Licznik „tylko dziś” to jednak nie zapalnik. Popędza, ale nie mówi, po co akurat tej osobie ten zakup. A jeżeli odlicza od nowa każdego dnia, wprowadza w błąd. W 2025 r. UOKiK nałożył za promocje bez końca [prawie 15 mln zł kary](https://uokik.gov.pl/niekonczace-sie-promocje-decyzja-prezesa-uokik) (w dniu komunikatu decyzja była nieprawomocna).
+Licznik „tylko dziś” to jednak nie zapalnik. Popędza, ale nie mówi, po co akurat tej osobie ten zakup. A jeżeli odlicza od nowa każdego dnia, wprowadza w błąd. W 2025 r. UOKiK nałożył za promocje bez końca [prawie 15 mln zł kary](https://uokik.gov.pl/niekonczace-sie-promocje-decyzja-prezesa-uokik) (w dniu komunikatu decyzja była nieprawomocna). To nie jest porada prawna, więc zasady promocji omów z prawnikiem.
 
 Możesz teraz pomyśleć: „Ale to w promocji sprzedaję najwięcej”. Masz rację, rabat działa od razu, choć płacisz za niego marżą. Większy kłopot zaczyna się później.
 
@@ -99,7 +99,7 @@ Jeżeli klienci wracają do Ciebie głównie po zniżki, kłopot bywa głębszy 
 
 Nie z dnia na dzień. Amerykańska sieć J.C. Penney zrezygnowała w 2012 r. z dotychczasowych promocji na rzecz stałych niższych cen. Sprzedaż w porównywalnych sklepach spadła w ciągu roku [o 25,2%](https://www.sec.gov/Archives/edgar/data/1166126/000116612613000016/jcp-20130202x10k.htm). Sieć zmieniała wtedy także sklepy i marki, ale w raporcie sama wiąże spadek z nowymi cenami i marketingiem. Do części promocji wróciła.
 
-Co zrobić, gdy klienci są już przyzwyczajeni do promocji? **Zmienić strategię i poszukać wartości dodanych, za które klienci zapłacą.** Rabatu na pierwszy zakup bym nie dawał, bo wtedy klienci będą zakładać kolejne konta, żeby go dostać. Jeżeli czekają na Black Friday, bo ceny spadały nawet o 40%, ten okres trzeba przeboleć: ludzie będą czekać. Potem warto to ubrać w komunikację: przed Black Friday ogłaszasz, że rabat jest ostatni raz. Na Black Friday klienci widzą, że go nie ma, i rozumieją, że firma poszła w inną stronę.
+Co zrobić, gdy klienci są już przyzwyczajeni do promocji? **Zmienić strategię i poszukać wartości dodanych, za które klienci zapłacą.** Rabatu na pierwszy zakup bym nie dawał, bo wtedy klienci będą zakładać kolejne konta, żeby go dostać. Jeżeli czekają na Black Friday, bo ceny spadały nawet o 40%, ten okres trzeba przeboleć: ludzie będą czekać. Potem ubierz to w komunikację: przed Black Friday ogłaszasz, że rabat jest ostatni raz. Na Black Friday klienci widzą, że go nie ma, i rozumieją, że firma poszła w inną stronę.
 
 ### Co oprócz ceny wpływa na wybór sklepu internetowego?
 
