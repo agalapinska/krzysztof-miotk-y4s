@@ -36,7 +36,7 @@ Mówiłem o tym w solowym odcinku o rekrutacji w naszym podcaście (sezon 4, odc
 
 Inaczej przy bardzo ściśle określonej grupie: osoby z 8 konkretnych zawodów na sesje po 6 godzin rekrutowałem cały tydzień, a ten etap projektu trwał miesiąc.
 
-Gdy firma rekrutuje sama, dolicz czas. Jan Wardecki (menedżer ds. service designu i innowacji w BNP Paribas) mówił w naszej rozmowie (sezon 4, odcinek 7), że w banku sama rekrutacja potrafi zająć 3-4 tygodnie. Nielsen Norman Group [policzyła w 2003 r.](https://www.nngroup.com/articles/recruiting-test-participants-for-usability-studies/), że firmy rekrutujące samodzielnie potrzebowały średnio 1,15 godziny pracy na uczestnika. W tym samym badaniu nie przychodziło średnio 11% umówionych osób.
+Gdy firma rekrutuje sama, dolicz czas. Jan Wardecki (wtedy menedżer ds. service designu i innowacji w BNP Paribas) mówił w naszej rozmowie (sezon 4, odcinek 7), że w banku sama rekrutacja potrafi zająć 3-4 tygodnie. Nielsen Norman Group [policzyła w 2003 r.](https://www.nngroup.com/articles/recruiting-test-participants-for-usability-studies/), że firmy rekrutujące samodzielnie potrzebowały średnio 1,15 godziny pracy na uczestnika. W tym samym badaniu nie przychodziło średnio 11% umówionych osób.
 
 ## Kiedy zobaczysz pierwsze wnioski?
 
@@ -109,7 +109,7 @@ Od dnia decyzji policz wstecz tydzień na umowę i czas badania. O dane z analit
 **Podcast**
 
 - [„UX po Godzinach”, sezon 1, odcinek 9 (analiza i synteza, z Witoldem Nowakiem)](https://open.spotify.com/episode/0hs5IUGVhUGd6LUtYtJE62)
-- „UX po Godzinach”, sezon 4, odcinek 3 (rekrutacja do badań UX)
+- [„UX po Godzinach”, sezon 4, odcinek 3 (rekrutacja do badań UX)](https://podcasters.spotify.com/pod/show/ux-po-godzinach/episodes/Rekrutacja-do-bada-UX--Krzysztof-Miotk-e2gn8q5)
 - [„UX po Godzinach”, sezon 4, odcinek 7 (badania w bankach, z Janem Wardeckim)](https://open.spotify.com/episode/1wkyAGcMCJoOIKSUafU8BQ)
 
 **Badania**
@@ -124,4 +124,3 @@ Od dnia decyzji policz wstecz tydzień na umowę i czas badania. O dane z analit
 - [Audyt UX czy testy z użytkownikami?](https://krzysztofmiotk.pl/artykul-audyt-ux-czy-testy-z-uzytkownikami.html)
 - [Case study: badania RITE dla Apteki Gemini](https://krzysztofmiotk.pl/case-study-gemini-badania-rite.html)
 - [Badania UX: jak pracuję](https://krzysztofmiotk.pl/badania-ux.html)
-

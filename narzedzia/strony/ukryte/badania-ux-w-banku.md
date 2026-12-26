@@ -10,7 +10,7 @@ Jan porównał startup do motorówki, a bank do tankowca:
 
 > „Te duże organizacje są tymi tankowcami. Muszą bacznie patrzeć na ryzyko.”
 
-Startup walczy o przetrwanie, więc chce szybko sprawdzić pomysł. Ma też krótszą drogę komunikacji i mniej etapów zatwierdzania. W banku dochodzą regulacje, podpisywanie dokumentów, ograniczone zasoby, sprinty i matrycowa struktura. A wnioski muszą jeszcze trafić na backlog i doczekać się wdrożenia.
+Startup walczy o przetrwanie, więc chce szybko sprawdzić pomysł. Ma też krótszą drogę komunikacji i mniej etapów zatwierdzania. W banku dochodzą regulacje, podpisywanie dokumentów, ograniczone zasoby, mało czasu w sprincie i matrycowa struktura. Badanie zatwierdza product owner danej części produktu i w jednych bankach idzie to szybciej, w innych wolniej. A wnioski muszą jeszcze trafić na backlog i doczekać się wdrożenia.
 
 Startup i bank zestawiłem na grafice:
 
@@ -22,7 +22,7 @@ Startup i bank zestawiłem na grafice:
 
 **Od miejsc, gdzie potrzeba jest większa i gdzie badanie może mieć większy wpływ.**
 
-Pomaga w tym podział, który stosuję zarówno ja, jak i Jan: badania operacyjne (np. małe testy w sprincie) i strategiczne, przed decyzją o nowym produkcie albo funkcji. Według Jana te drugie mają największy wpływ. O rozłożeniu obu w czasie piszę w tekście [plan badań UX na rok](https://krzysztofmiotk.pl/artykul-plan-badan-ux-na-rok.html).
+Pomaga w tym podział, który stosuję zarówno ja, jak i Jan: badania operacyjne (np. małe testy użyteczności w sprincie) i strategiczne, przed decyzją o nowym produkcie albo funkcji. Według Jana te drugie mają największy wpływ. O rozłożeniu obu w czasie piszę w tekście [plan badań UX na rok](https://krzysztofmiotk.pl/artykul-plan-badan-ux-na-rok.html).
 
 ## Jakie przepisy wpływają na badania w banku?
 
@@ -46,9 +46,7 @@ Gdy testujemy makietę aplikacji bankowej, wprowadzenie w scenariuszu układam t
 
 Cały wzór znajdziesz w tekście [scenariusz badania UX](https://krzysztofmiotk.pl/artykul-scenariusz-badania-ux-wzor.html).
 
-W prototypach dane są fikcyjne.
-
-Inaczej było przy [ubezpieczeniu samochodu w aplikacji banku](https://krzysztofmiotk.pl/case-study-ubezpieczenie-w-aplikacji-banku.html). Ubezpieczenie należy i do banku, i do towarzystwa ubezpieczeniowego, więc zapadła decyzja o badaniu na produkcji. Na produkcji badamy na aplikacji moderatora, czyli z naszymi prawdziwymi danymi. Przy prawdziwej aplikacji rekrutacja idzie trudniej, a uczestnicy są ostrożniejsi. Aplikacja bankowa nie pozwala udostępnić ekranu, więc zamiast badania zdalnego zrobiliśmy sesje w wynajętej fokusowni. Główne błędy bank dostał w quick reporcie jeszcze w trakcie analizy. Najważniejsze poprawki wprowadził przed raportem końcowym i konwersja wzrosła jeszcze w trakcie projektu.
+W prototypach dane są fikcyjne. Inaczej było przy [ubezpieczeniu samochodu w aplikacji banku](https://krzysztofmiotk.pl/case-study-ubezpieczenie-w-aplikacji-banku.html). Ubezpieczenie należy i do banku, i do towarzystwa ubezpieczeniowego, więc zapadła decyzja o badaniu na produkcji. Na produkcji badamy na aplikacji moderatora, czyli z naszymi prawdziwymi danymi. Przy prawdziwej aplikacji rekrutacja idzie trudniej, a uczestnicy są ostrożniejsi. Aplikacja bankowa nie pozwala udostępnić ekranu, więc zamiast badania zdalnego zrobiliśmy sesje w wynajętej fokusowni. Główne błędy bank dostał w quick reporcie jeszcze w trakcie analizy. Najważniejsze poprawki wprowadził przed raportem końcowym i konwersja wzrosła jeszcze w trakcie projektu.
 
 Jan zwraca uwagę, że testy A/B na produkcji są w bankowości dużym wyzwaniem, a łatwiej o nie przy mniej regulowanym produkcie.
 
@@ -70,9 +68,9 @@ Jan radzi tak: **„pomóżmy product ownerowi po prostu zbudować backlog z teg
 
 Pełniejszy rachunek opisuję w tekście [czy badania UX się opłacają](https://krzysztofmiotk.pl/artykul-czy-badania-ux-sie-oplacaja.html).
 
-Żeby zespół wziął wnioski na backlog, musi ufać badaczowi, a pomaga w tym znajomość banku. [Gdybym jako product manager banku usłyszał od badacza pytanie na poziomie „czym jest ROR”](https://krzysztofmiotk.pl/artykul-cele-pytania-hipotezy-badawcze.html), odpuściłbym tego badacza. Bywa też, że inne działy widzą w UX konkurencję. Tak było w banku, w którym pracowałem, w pierwszym roku działu UX: trzeba było pokazać, że kompetencje się zazębiają, i dowozić rzeczy razem.
+Żeby zespół wziął wnioski na backlog, musi ufać badaczowi, a pomaga w tym znajomość banku. Gdybym jako product manager banku usłyszał od badacza pytanie na poziomie „czym jest ROR”, odpuściłbym tego badacza. Bywa też, że inne działy widzą w UX konkurencję. Tak było w banku, w którym pracowałem, w pierwszym roku działu UX: trzeba było pokazać, że kompetencje się zazębiają, i dowozić rzeczy razem.
 
-Badanie zatwierdza product owner danej części produktu, a czas zależy od banku. Jeden z banków, z którymi współpracuję, potrafi w tydzień wprowadzić najważniejsze poprawki, ale potrzebny jest do tego dobry product owner.
+Jeden z banków, z którymi współpracuję, potrafi w tydzień wprowadzić najważniejsze poprawki. Potrzebny jest do tego dobry product owner.
 
 ## Najczęstsze pytania o badania UX w banku
 

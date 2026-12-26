@@ -138,7 +138,7 @@ Przyznaje to nawet Witkowski: dużo ocen skrajnych, 9-10 albo 0-3, coś mówi. P
 - **Pytanie wprost.** Chcesz wiedzieć, czy problem został rozwiązany? Zapytaj właśnie o to.
 - **Fakty o poleceniach:** ilu osobom klient polecił firmę w ostatnim kwartale. Sama odpowiedź na pytanie, czy kiedyś poleci, to tylko deklaracja.
 - **Dane o zachowaniu:** powroty, rezygnacje, porzucone koszyki.
-- **Rozmowy z klientami.** Pokazują, skąd się biorą liczby. Jan Wardecki (menedżer ds. service designu i innowacji w BNP Paribas) mówił w naszej rozmowie (sezon 4, odcinek 7), że z samego NPS trudno wydobyć doświadczenie użytkownika. Więcej w tekście [„Czy badania UX się opłacają?”](https://krzysztofmiotk.pl/artykul-czy-badania-ux-sie-oplacaja.html).
+- **Rozmowy z klientami.** Pokazują, skąd się biorą liczby. Jan Wardecki (wtedy menedżer ds. service designu i innowacji w BNP Paribas) mówił w naszej rozmowie (sezon 4, odcinek 7), że z samego NPS trudno wydobyć doświadczenie użytkownika. Więcej w tekście [„Czy badania UX się opłacają?”](https://krzysztofmiotk.pl/artykul-czy-badania-ux-sie-oplacaja.html).
 
 Jakie metody pasują do różnych etapów, rozpisuję w tekście o [badaniach w fazach produktu](https://krzysztofmiotk.pl/artykul-jakie-badania-w-fazie-produktu.html). Polecanie to tylko jedna z oznak lojalności. Jak ją zbadać, opisuję w tekście o [prawdziwej lojalności klientów](https://krzysztofmiotk.pl/artykul-jak-zbadac-lojalnosc-klientow.html).
 
@@ -180,10 +180,10 @@ Tak. Gdy krytyków jest więcej niż promotorów, wynik spada poniżej zera. Naj
 **Webinar i podcast**
 
 - [„Dlaczego powinniście zrezygnować z metryki Net Promoter Score?”, Wojciech Popiela i Michał Witkowski, Webmetric 2022](https://www.youtube.com/watch?v=--WbJPcL7RE)
-- „UX po Godzinach”, sezon 3, odcinki 12 i 13 (analityka produktowa, Michał Witkowski)
-- „UX po Godzinach”, sezon 3, odcinek 6 (dr Aga Szóstek, prowadzi Szymon Trzepla)
-- „UX po Godzinach”, sezon 3, odcinek 10 („Product Discovery w Pracuj.pl”, na końcu zagadka o NPS i CSI)
-- „UX po Godzinach”, sezon 4, odcinek 7 (rozmowa z Janem Wardeckim)
+- „Analityka produktowa - Jak to robić dobrze?”, [cz. 1](https://podcasters.spotify.com/pod/show/ux-po-godzinach/episodes/Analityka-produktowa---Jak-to-robi-dobrze--cz-1--Micha-Witkowski-e21d975) i [cz. 2](https://podcasters.spotify.com/pod/show/ux-po-godzinach/episodes/Analityka-produktowa---Jak-to-robi-dobrze--cz-2--Micha-Witkowski-e21tt9p), „UX po Godzinach”, sezon 3, odcinki 12 i 13 (z Michałem Witkowskim)
+- [„Więcej niż Strategia Umami, czyli UX w biznesie”, cz. 1](https://podcasters.spotify.com/pod/show/ux-po-godzinach/episodes/Wicej-ni-Strategia-Umami--czyli-UX-w-biznesie-cz-1--Dr--Aga-Szstek-e1ndi5f), „UX po Godzinach”, sezon 3, odcinek 6 (dr Aga Szóstek, prowadzi Szymon Trzepla)
+- [„Product Discovery w Pracuj.pl”](https://podcasters.spotify.com/pod/show/ux-po-godzinach/episodes/Product-Discovery-w-Pracuj-pl--Monika-Seroka-i-Piotr-Kowalski-e1ubtf3), „UX po Godzinach”, sezon 3, odcinek 10 (na końcu zagadka o NPS i CSI)
+- [„Badania w bankach”, cz. 2](https://podcasters.spotify.com/pod/show/ux-po-godzinach/episodes/Badania-w-bankach-cz-2----Zachcanie-interesariuszy-do-bada--i-wykazywanie-wartoci-z-bada-e2rabod), „UX po Godzinach”, sezon 4, odcinek 7 (rozmowa z Janem Wardeckim)
 
 **Badania i teoria**
 
@@ -195,4 +195,3 @@ Tak. Gdy krytyków jest więcej niż promotorów, wynik spada poniżej zera. Naj
 - [Baehre i in., Journal of the Academy of Marketing Science 2021](https://doi.org/10.1007/s11747-021-00790-2)
 - [NN/g: Net Promoter Score w badaniach UX](https://www.nngroup.com/articles/nps-ux/)
 - [Qualtrics: NPS transakcyjny a relacyjny](https://www.qualtrics.com/experience-management/customer/transactional-vs-relational-nps/)
-

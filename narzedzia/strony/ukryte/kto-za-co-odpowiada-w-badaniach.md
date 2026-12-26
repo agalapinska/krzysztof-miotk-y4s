@@ -24,6 +24,8 @@ O produkcie padło w naszej rozmowie takie zdanie:
 
 > „Decyzje podejmuje ten, kto wykłada kasę i ten, kto za ten cały produkt odpowiada.”
 
+Taką decyzję PM podejmuje sam albo niesie wyżej.
+
 Badacz bada, rekomenduje i przekazuje wyniki między innymi projektantowi, a jakość tych rekomendacji zależy od wiedzy badacza. Gdy projektant się z nimi nie zgadza, to zanim spór trafi do biznesu, badacz ma dwa wyjścia:
 
 - pokazać rekomendację inaczej,
@@ -51,7 +53,7 @@ PM potrzebuje od UX „głosu otrzeźwiającego”, czyli sprawdzania i rozmów 
 
 W dobrym układzie UX pokazuje, z czego wynika propozycja i co oznacza inna decyzja. Sama decyzja zostaje po stronie PM. Szymon opisuje to jako dwie ścieżki ze skutkami każdej z nich i wspólny wybór, na którym efekcie bardziej zależy.
 
-Po wdrożeniu praca na mierzalnych celach bywa dla PM-a trudna. Szymon dodawał, że niewielu product ownerów chce wracać do tego, co wdrożono. Dlatego proponuję zapisać cel z liczbą przed wdrożeniem i umówić termin, w którym do niego wrócicie.
+Po wdrożeniu praca na mierzalnych celach bywa dla PM-a trudna. Szymon dodawał, że niewielu product ownerów chce wracać do tego, co wdrożono. Dlatego proponuję zapisać cel z liczbą przed wdrożeniem i umówić termin, w którym do niego wrócicie. W arkuszu, który wypracowaliśmy [razem z ERLI](https://krzysztofmiotk.pl/case-study-erli-customer-journey-map.html), wniosek z badania zamienia się w zadanie z celem, miernikiem, stanem przed zmianą i po niej oraz priorytetem.
 
 ## Czym różni się praca badacza od pracy UX designera?
 
@@ -86,7 +88,7 @@ RACI to tabela: w wierszach zadania, w kolumnach role. Litery znaczą:
 
 | Zadanie | PM | Badacz | Projektant |
 |---|---|---|---|
-| Przed startem | A, R | C | C |
+| Ustalenie, kto decyduje i kto jest kontaktem | A, R | C | C |
 | Cele i plan | C | A, R | C |
 | Rekrutacja i sesje | I | A, R | I |
 | Analiza i rekomendacje | C | A, R | C |
@@ -129,13 +131,12 @@ Badacza można wynająć na miesiąc czy dwa. Nie musi poprzestawać na raporcie
 
 **Teoria i definicje**
 
-- [NN/g: role i odpowiedzialności w UX (RACI)](https://www.nngroup.com/articles/ux-roles-responsibilities/)
+- [NN/g: role i odpowiedzialności w UX (RACI, 2022)](https://www.nngroup.com/articles/ux-roles-responsibilities/)
 - [NN/g: jak PM i UX widzą swoje role (ankieta, 2021)](https://www.nngroup.com/articles/pm-ux-different-views-of-responsibilities/)
 - [SVPG: cztery duże ryzyka (Marty Cagan)](https://www.svpg.com/four-big-risks/)
 - [Product Talk: product trio (Teresa Torres)](https://www.producttalk.org/product-trio/)
 
 **Podcast**
 
-- „UX po Godzinach”, sezon 3, odcinek 1 (rozmowa z Szymonem Trzeplą o pracy badacza i projektanta)
-- „UX po Godzinach”, sezon 3, odcinki 14 i 15 (Aleksandra Stańczuk, prowadzi Szymon Trzepla)
-
+- [„Jak współpracuje badacz i projektant UX”](https://podcasters.spotify.com/pod/show/ux-po-godzinach/episodes/Jak-wsppracuje-badacz-i-projektant-UX--Szymon-Trzepla-i-Krzysztof-Miotk-e1dhds9), „UX po Godzinach”, sezon 3, odcinek 1 (rozmowa z Szymonem Trzeplą o pracy badacza i projektanta)
+- „Grzechy zespołów produktowych”, [cz. 1](https://podcasters.spotify.com/pod/show/ux-po-godzinach/episodes/Grzechy-zespow-produktowych--Szczerze-o-naszych-bdach-i-lekcjach-cz-1--Aleksandra-Staczuk-e22i35t) i [cz. 2](https://podcasters.spotify.com/pod/show/ux-po-godzinach/episodes/Grzechy-zespow-produktowych--Szczerze-o-naszych-bdach-i-lekcjach-cz-2--Aleksandra-Staczuk-e22i39o), „UX po Godzinach”, sezon 3, odcinki 14 i 15 (Aleksandra Stańczuk, prowadzi Szymon Trzepla)

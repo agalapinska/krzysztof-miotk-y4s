@@ -31,7 +31,7 @@ To po jednym pytaniu na zasadę, punkt wyjścia, a nie pełna checklista.
 
 ### 1. Pokazuj status systemu
 
-Użytkownik ma wiedzieć, co się dzieje: ładowanie, postęp, potwierdzenie akcji. We wnioskach finansowych pasek postępu potrafi zniknąć przy przewijaniu i klient nie wie, ile jeszcze zostało. Przyklej pasek z nazwami etapów.
+Użytkownik ma wiedzieć, co się dzieje: ładowanie, postęp, potwierdzenie akcji. W długim wniosku, np. o kredyt, pasek postępu nie powinien znikać przy przewijaniu, bo klient przestaje wiedzieć, ile jeszcze zostało. Przyklej go u góry i nazwij etapy.
 
 ### 2. Zachowaj zgodność z rzeczywistością
 
@@ -43,11 +43,11 @@ Pozwól cofnąć, anulować i wyjść bez konsekwencji. Na telefonie zdarza się
 
 ### 4. Trzymaj się standardów i zachowaj spójność
 
-Spójność to w praktyce kilka kolorów, najwyżej 2-3 kroje pisma, jeden sposób podświetlania linków i jeden styl głównych przycisków. Gdy w jednym wniosku przyciski wyglądają różnie, klient traci pewność, który jest właściwy.
+Spójność to w praktyce kilka kolorów, najwyżej 2-3 kroje pisma, jeden sposób podświetlania linków i jeden styl głównych przycisków. Gdy przyciski na kolejnych ekranach wyglądają różnie, klient traci pewność, który jest właściwy.
 
 ### 5. Zapobiegaj błędom
 
-Błędom zapobiegają podpowiedzi w wyszukiwarce, stan magazynowy i pole, które samo pilnuje formatu, np. z wpisanym już „+48”. Pole telefonu, które przyjmuje litery, to kłopoty z wysyłką i telefony do obsługi klienta. We wnioskach bankowych zdarza się też, że o obowiązkowej zgodzie klient dowiaduje się dopiero po kliknięciu „Dalej”.
+Błędom zapobiegają podpowiedzi w wyszukiwarce, stan magazynowy i pole, które samo pilnuje formatu, np. z wpisanym już „+48”. Pole telefonu, które przyjmuje litery, to kłopoty z wysyłką i telefony do obsługi klienta. Przy zgodach, w sklepie i w banku, od razu oznacz te obowiązkowe. Inaczej klient dowie się o nich dopiero po kliknięciu „Dalej”.
 
 ### 6. Pokazuj, zamiast zmuszać do pamiętania
 
@@ -118,4 +118,3 @@ Podstawowe heurystyki AI sprawdzi od ręki. Z człowiekiem możesz jednak dyskut
 - [Audyt UX czy testy z użytkownikami](https://krzysztofmiotk.pl/artykul-audyt-ux-czy-testy-z-uzytkownikami.html)
 - [Case study: testy użyteczności mObywatela](https://krzysztofmiotk.pl/case-study-mobywatel-testy-uzytecznosci-przed-wdrozeniem.html)
 - [Audyt UX: człowiek czy AI](https://krzysztofmiotk.pl/artykul-audyt-ux-czlowiek-czy-ai.html)
-
