@@ -2487,7 +2487,7 @@ function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + enc
           .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, j: j }; }); })
           .then(function (res) {
             sending = false;
-            if (res.ok && res.j && res.j.success) okMsg();
+            if (res.ok && res.j && res.j.success) { if (window.kmTrack) window.kmTrack("newsletter_signup"); okMsg(); }
             else if (res.j && res.j.type === "validation") {
               input.classList.add("is-bad");
               errMsg("Ten adres e-mail wygląda na niepoprawny. Sprawdź go i spróbuj jeszcze raz.");
@@ -3687,6 +3687,7 @@ function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + enc
           fetch(FORMS_WEBHOOK, { method: "POST", mode: "no-cors", body: data })
             .then(function () {
               ok.textContent = "Dzięki! Wiadomość zapisana — odezwę się najszybciej, jak się da.";
+              if (window.kmTrack) window.kmTrack("generate_lead", { form: isWycena ? "wycena" : "kontakt" });
               fields.forEach(function (f) { f.ctl.value = ""; });
             })
             .catch(function () {
@@ -3828,6 +3829,7 @@ function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + enc
           fetch(KM_FORMS_WEBHOOK, { method: "POST", mode: "no-cors", body: data })
             .then(function () {
               okMsg.textContent = "Dzięki! Pytanie zapisane — odpowiem na podany adres.";
+              if (window.kmTrack) window.kmTrack("generate_lead", { form: "pytanie" });
               pBoxes.forEach(function (box) { box._kmField.value = ""; });
             })
             .catch(function () {
@@ -3975,4 +3977,75 @@ function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + enc
   }
   function later() { setTimeout(run, 0); setTimeout(run, 2500); }
   if (document.readyState === "complete") later(); else window.addEventListener("load", later);
+})();
+
+/* --- Analityka: GA4 dopiero po zgodzie na statystykę w Cookiebocie + zdarzenia do GA4 i Clarity.
+       Clarity ładuje snippet w <head> (Cookiebot, statistics). Do zdarzeń nie przekazujemy danych osobowych. --- */
+(function () {
+  "use strict";
+  var GA_ID = "G-NWM71DXRFY";
+  var on = false, loaded = false;
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+
+  window.kmTrack = function (name, params) {
+    if (!on) return;
+    var p = params || {};
+    p.page = location.pathname;
+    window.gtag("event", name, p);
+    if (window.clarity) window.clarity("event", name);
+  };
+
+  function start() {
+    on = true;
+    window["ga-disable-" + GA_ID] = false;
+    window.clarity = window.clarity || function () { (window.clarity.q = window.clarity.q || []).push(arguments); };
+    window.clarity("consentv2", { ad_Storage: "denied", analytics_Storage: "granted" });
+    if (loaded) return;
+    loaded = true;
+    window.gtag("consent", "default", { analytics_storage: "granted", ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied" });
+    window.gtag("js", new Date());
+    window.gtag("config", GA_ID);
+    var sc = document.createElement("script");
+    sc.async = true;
+    sc.src = "https://www.googletagmanager.com/gtag/js?id=" + GA_ID;
+    document.head.appendChild(sc);
+  }
+  function stop() {
+    if (!on) return;
+    on = false;
+    window["ga-disable-" + GA_ID] = true;
+    if (window.clarity) window.clarity("consentv2", { ad_Storage: "denied", analytics_Storage: "denied" });
+    var root = location.hostname.split(".").slice(-2).join(".");
+    document.cookie.split(";").forEach(function (c) {
+      var n = c.split("=")[0].trim();
+      if (!/^(_ga|_clck|_clsk)/.test(n)) return;
+      ["", "; domain=." + root].forEach(function (d) {
+        document.cookie = n + "=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/" + d;
+      });
+    });
+  }
+  function sync() {
+    var cb = window.Cookiebot;
+    if (cb && cb.consent && cb.consent.statistics) start(); else stop();
+  }
+  ["CookiebotOnConsentReady", "CookiebotOnAccept", "CookiebotOnDecline"].forEach(function (n) { window.addEventListener(n, sync); });
+  sync();
+
+  document.addEventListener("click", function (e) {
+    var t = e.target && e.target.closest ? e.target : null;
+    if (!t) return;
+    if (t.closest('a[href^="mailto:"]')) { window.kmTrack("email_click"); return; }
+    var s = t.closest("summary"), d = s && s.parentElement;
+    if (d && d.tagName === "DETAILS" && !d.open) {
+      window.kmTrack("faq_open", { question: (s.textContent || "").trim().slice(0, 100) });
+    }
+  }, true);
+
+  /* Calendly (kalendarz na stronie i popup) zgłasza wybór terminu i rezerwację przez postMessage */
+  window.addEventListener("message", function (e) {
+    if (e.origin !== "https://calendly.com" || !e.data || typeof e.data.event !== "string") return;
+    if (e.data.event === "calendly.date_and_time_selected") window.kmTrack("calendly_time_selected");
+    if (e.data.event === "calendly.event_scheduled") window.kmTrack("calendly_booked");
+  });
 })();
