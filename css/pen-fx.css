@@ -934,3 +934,10 @@ html.km-kal-otwarty { overflow: hidden; }
 body.km-mob .km-kal-slot { max-width: none; padding: 24px 22px 26px; }
 body.km-mob .km-kal-slot-b { width: 100%; justify-content: center; }
 @media (prefers-reduced-motion: reduce) { .km-kal-slot-b, .km-kal-slot-b svg { transition: none; } }
+
+/* Rezerwacja na stronie głównej (komputer): karta w prawej kolumnie, dołem równo ze zdjęciem.
+   Klasy dodaje pen-fx.js (4l). Zdjęcie ma 394 px i wystaje 11 px pod swój kontener, stąd bottom: -11px. */
+body:not(.km-mob) .km-kal-fr { height: 420px !important; }
+body:not(.km-mob) .km-kal-fr-w { top: auto !important; bottom: -11px !important; height: 420px !important; padding: 0 !important; backdrop-filter: none !important; }
+body:not(.km-mob) .km-kal-fr-b { background: transparent !important; padding: 0 !important; align-items: flex-end !important; justify-content: flex-end !important; }
+body:not(.km-mob) .km-kal-fr-b .km-kal-slot { width: 680px; max-width: 680px; }

@@ -3124,24 +3124,15 @@ function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + enc
         box.style.height = "auto";
         /* poza sekcją ze zdjęciem (Kontakt) karta zajmuje całą kolumnę, jak formularz nad nią */
         if (!isMob && !box.closest('[data-pencil-name="Frame 676"]')) { box.style.padding = "0"; w.style.maxWidth = "none"; }
-        /* dekoracja (zdjęcie z napisem „Miotk”) leży w rogu sekcji: karta staje na prawo od niej.
-           getBoundingClientRect zwraca piksele ekranu (po body.zoom), a padding ustawiamy w pikselach projektu. */
+        /* Strona główna: sekcja ze zdjęciem (Frame 676) miała 612 px wysokości pod wbudowany kalendarz.
+           Karta jest niska, więc sekcja kurczy się do wysokości zdjęcia, a karta staje w prawej kolumnie,
+           dołem równo ze zdjęciem. Wymiary i położenie: .km-kal-fr* w pen-fx.css. */
         if (!isMob) {
           var frm = box.closest('[data-pencil-name="Frame 676"]');
           if (frm) {
-            var zc = parseFloat(document.body.style.zoom) || 1;
-            var br = box.getBoundingClientRect(), right = 0;
-            frm.querySelectorAll("div").forEach(function (d) {
-              if (d.contains(box) || box.contains(d)) return;
-              var st = getComputedStyle(d);
-              if (st.position !== "absolute" || st.zIndex === "auto") return;
-              var r = d.getBoundingClientRect();
-              if (r.width < 80 || r.height < 80 || r.left > br.left + br.width / 2) return;
-              if (!d.querySelector("img") && st.backgroundImage === "none") return;
-              right = Math.max(right, r.right - br.left);
-            });
-            right = right / zc;
-            if (right > 40 && br.width / zc - right > 420) box.style.paddingLeft = Math.round(right + 24) + "px";
+            frm.classList.add("km-kal-fr");
+            box.classList.add("km-kal-fr-b");
+            if (box.parentElement) box.parentElement.classList.add("km-kal-fr-w");
           }
         }
       }
