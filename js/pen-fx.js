@@ -1050,7 +1050,7 @@ function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + enc
           ar.parentElement.style.width = "100%";
         }
       });
-      /* wystąpienia: zdjęcie „Scena I Love Marketing" zapada się po linearyzacji — przywróć wysokość */
+      /* wystąpienia: zdjęcie „Scena Infoshare” zapada się po linearyzacji — przywróć wysokość */
       document.querySelectorAll("div").forEach(function (p9) {
         var st9b = p9.getAttribute("style") || "";
         if (!/krzysztof-prelekcja\.jpg/.test(st9b) || !/flex: 1 1 0/.test(st9b)) return;
@@ -3506,6 +3506,16 @@ function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + enc
         b._kmCal = 1;
         b.style.cursor = "pointer";
         b.addEventListener("click", function (e) { e.preventDefault(); e.stopPropagation(); openCal(); }, true);
+      } else if (t === "Umów rozmowę") {
+        /* strona główna, „Jak wygląda współpraca?”: klika cały panel z kamerą, nie tylko napis. Napisu nie było na liście
+           RXCAL, więc panel wyglądał na klikalny, a nic nie robił */
+        var pr = d;
+        for (var pi = 0; pi < 4 && pr.parentElement && !/Bezpłatna konsultacja/.test(pr.textContent); pi++) pr = pr.parentElement;
+        if (!/Bezpłatna konsultacja/.test(pr.textContent)) pr = d;
+        if (pr._kmCal) return;
+        pr._kmCal = 1;
+        pr.style.cursor = "pointer";
+        pr.addEventListener("click", function (e) { e.preventDefault(); e.stopPropagation(); openCal(); }, true);
       } else if (t === "krzysiek@quale.agency") {
         var m = climb(d, function (x) { return /background-color/.test((x.getAttribute && x.getAttribute("style")) || ""); });
         if (m._kmMailB) return;
