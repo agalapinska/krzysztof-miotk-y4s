@@ -1,0 +1,9 @@
+{
+  "_opis": "Które artykuły pokazuje sekcja „O czym ostatnio pisałem?” na stronie każdej usługi. Kolejność: najpierw „slugi” (w podanej kolejności), potem najnowsze z „kategoria”, na końcu pozostałe najnowsze. Strona bez wpisu (i strona główna) dostaje trzy najnowsze. Generator wpisuje wybór do HTML, a pen-fx.js (4k3) trzyma się go po odświeżeniu z arkusza.",
+  "badania-ux.html": { "kategoria": "Badania UX" },
+  "strategia-w-biznesie.html": { "slugi": ["zapalniki-akcji", "jak-zbadac-lojalnosc-klientow", "segmentacja-krok-po-kroku"], "kategoria": "Strategia" },
+  "segmentacja-klientow.html": { "kategoria": "Segmentacja" },
+  "audyt-ux.html": { "slugi": ["ile-kosztuje-audyt-ux", "audyt-ux-czy-testy-z-uzytkownikami"], "kategoria": "Audyt UX" },
+  "dyrektor-ux.html": { "slugi": ["plan-badan-ux-na-rok", "czy-badania-ux-sie-oplacaja", "raport-z-badan-w-szufladzie"] },
+  "konsultacje-i-mentoring.html": { "slugi": ["badania-ux-bez-dzialu-badawczego-erli", "komu-zlecic-badania-ux", "jak-zaplanowac-badania-ux"] }
+}

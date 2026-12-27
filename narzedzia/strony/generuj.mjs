@@ -550,13 +550,22 @@ for (const T of TYPES) {
   const arts = (await load("0")).filter((m) => slugOk(m.slug) && pickTresc(m))
     .sort((a, b) => (b.data || "").localeCompare(a.data || ""));
   const LEAF = /(>\s*)((?:<a [^>]*>)?[^<]*?(?:<\/a>)?)(\s*<\/(?:div|h3)>)/g; // tytuł karty to <h3>, reszta <div>
+  // Strona usługi pokazuje artykuły dobrane do usługi (artykuly-uslug.json): wskazane, potem najnowsze z kategorii, potem reszta.
+  const DOBOR = JSON.parse(readFileSync(join(dirname(fileURLToPath(import.meta.url)), "artykuly-uslug.json"), "utf8"));
+  const dobor = (page) => {
+    const d = DOBOR[page]; if (!d) return arts;
+    const wsk = (d.slugi || []).map((sl) => arts.find((a) => a.slug === sl)).filter(Boolean);
+    const kat = d.kategoria ? arts.filter((a) => (a.kategoria || "").trim() === d.kategoria && !wsk.includes(a)) : [];
+    return [...wsk, ...kat, ...arts.filter((a) => !wsk.includes(a) && !kat.includes(a))];
+  };
   for (const page of ["index.html", "audyt-ux.html", "badania-ux.html", "dyrektor-ux.html", "konsultacje-i-mentoring.html", "segmentacja-klientow.html", "strategia-w-biznesie.html", "wystapienia-i-szkolenia.html"]) {
     const p = join(ROOT, page);
     if (!existsSync(p)) continue;
     const old = readFileSync(p, "utf8");
     const parts = old.split('data-pencil-name="Article Col"');
+    const wybrane = dobor(page);
     for (let i = 1; i < parts.length; i++) {
-      const a = arts[i - 1];
+      const a = wybrane[i - 1];
       if (!a) continue;
       const vals = [`${a.czas_czytania || "5"} min`, fmtDate(a.data),
         `<a href="artykul-${a.slug}.html" style="color: inherit; text-decoration: none">${esc(plain(a.tytul))}</a>`];
@@ -567,16 +576,14 @@ for (const T of TYPES) {
       .replace(/(>\s*)Zobacz wszystkie artyku[lł]y(?: \[\d+\])?(\s*<\/div>)/g, `$1Zobacz wszystkie artykuły [${arts.length}]$2`);
     if (html !== old) { writeFileSync(p, html); console.log("zapisano", page, "(ostatnie artykuły)"); }
   }
-  // Lista artykułów (artykuly.html): wyróżniony + karty z prawdziwymi tytułami i linkami w HTML.
-  // js/articles.js w przeglądarce i tak przerysowuje karty (toleruje link w tytule).
+  // Lista artykułów (artykuly.html): wyróżniony + karty WSZYSTKICH artykułów z okładkami i linkami w HTML (między <!--km-al-->).
+  // js/articles.js tylko filtruje i dzieli na strony; wygląd: css/pen-fx.css („Lista artykułów”). Okładki: narzedzia/strony/miniatury.mjs.
   const lp = join(ROOT, "artykuly.html");
   if (existsSync(lp)) {
     const old = readFileSync(lp, "utf8");
     const { document } = parseHTML(old);
     const featured = arts.find((a) => /^tak$/i.test(a.wyrozniony || "")) || arts[0];
-    const rest = arts.filter((a) => a !== featured);
     const link = (a) => `<a href="artykul-${a.slug}.html" style="color: inherit; text-decoration: none">${esc(plain(a.tytul))}</a>`;
-    const meta = (a) => `${(a.kategoria || "").toUpperCase()}  ·  ${fmtDate(a.data)}  ·  ${a.czas_czytania || ""} MIN`;
     const fT = document.querySelector('[data-pencil-name="FTytuł"]');
     if (fT && featured) {
       fT.innerHTML = link(featured);
@@ -584,13 +591,6 @@ for (const T of TYPES) {
       const fD = document.querySelector('[data-pencil-name="Data"]');
       if (fD) fD.textContent = `${fmtDate(featured.data)}  ·  ${featured.czas_czytania || ""} MIN CZYTANIA`;
     }
-    [...document.querySelectorAll('[data-pencil-name="Tytuł"]')].forEach((t, i) => {
-      const card = t.parentElement, a = rest[i];
-      if (!a) return;
-      t.innerHTML = link(a);
-      const z = card.querySelector('[data-pencil-name="Zajawka"]'); if (z) z.textContent = a.zajawka || "";
-      const m = card.querySelector('[data-pencil-name="Meta"]'); if (m) m.textContent = meta(a);
-    });
     // Tylko zawartość kart; reszta pliku bez zmian (podmiana fragmentów zamiast serializacji całego DOM).
     let html = old;
     const swap = (name, nth, inner) => {
@@ -602,18 +602,27 @@ for (const T of TYPES) {
       const fZ = document.querySelector('[data-pencil-name="FZajawka"]'); if (fZ) swap("FZajawka", 0, esc(fZ.textContent));
       const fD = document.querySelector('[data-pencil-name="Data"]'); if (fD) swap("Data", 0, esc(fD.textContent));
     }
-    // „Meta” i „KatT” są też w sekcji wyróżnionej (przed kartami) – liczymy je osobno,
-    // inaczej pierwsza karta nadpisywała meta wyróżnionego i psuła jego znaczniki.
     const fSec = document.querySelector('[data-pencil-name="Featured"]');
-    const metaOff = fSec ? fSec.querySelectorAll('[data-pencil-name="Meta"]').length : 0;
     if (fSec && featured && fSec.querySelector('[data-pencil-name="KatT"]')) swap("KatT", 0, esc((featured.kategoria || "").toUpperCase()));
-    const ts = [...document.querySelectorAll('[data-pencil-name="Tytuł"]')];
-    ts.forEach((t, i) => {
-      if (!rest[i]) return;
-      swap("Tytuł", i, t.innerHTML);
-      swap("Zajawka", i, esc(rest[i].zajawka || ""));
-      swap("Meta", i + metaOff, esc(meta(rest[i])));
-    });
+    // Okładka: gotowa miniatura, a gdy jej nie ma, pierwsza infografika z tekstu artykułu; bez infografiki jasne pole z kategorią
+    const okladka = (slug) => {
+      if (existsSync(join(ROOT, `assets/miniatury/${slug}.jpg`))) return `assets/miniatury/${slug}.jpg`;
+      const dir = join(ROOT, "assets/tresc", slug);
+      if (!existsSync(dir)) return "";
+      const pliki = readdirSync(dir).filter((f) => /\.(png|webp)$/i.test(f)).sort();
+      const strona = join(ROOT, `artykul-${slug}.html`);
+      const wTekscie = existsSync(strona) ? [...readFileSync(strona, "utf8").matchAll(new RegExp(`assets/tresc/${slug}/([^"' )]+)`, "g"))].map((m) => m[1]) : [];
+      const plik = wTekscie.find((f) => pliki.includes(f)) || pliki[0];
+      return plik ? `assets/tresc/${slug}/${plik}` : "";
+    };
+    const obraz = (a, kl) => { const o = okladka(a.slug); return o ? `<img class="${kl}" src="${attr(o)}" alt="" loading="lazy" decoding="async">` : `<span class="${kl} km-al-zast">${esc(a.kategoria || "")}</span>`; };
+    const karta = (a) => `<li data-kat="${attr(a.kategoria)}" data-data="${attr(fmtDate(a.data))}" data-min="${attr(a.czas_czytania || "5")}"${a === featured ? " data-wyr" : ""}><a href="artykul-${a.slug}.html">${obraz(a, "km-al-okl")}` +
+      `<span class="km-al-meta">${esc(a.kategoria || "")} · ${fmtDate(a.data)} · ${esc(a.czas_czytania || "5")} min</span><h2>${rich(plain(a.tytul))}</h2><p>${rich(plain(a.zajawka || ""))}</p></a></li>`;
+    const reMiejsce = (zn) => new RegExp(`<!--${zn}-->[\\s\\S]*?<!--/${zn}-->`);
+    if (reMiejsce("km-al").test(html)) {
+      html = html.replace(reMiejsce("km-al"), () => `<!--km-al--><ul class="km-al">\n${arts.map(karta).join("\n")}\n</ul><nav class="km-al-strony" aria-label="Strony listy artykułów"></nav><!--/km-al-->`);
+      if (featured) html = html.replace(reMiejsce("km-al-wyr"), () => `<!--km-al-wyr-->${obraz(featured, "km-al-wyr")}<!--/km-al-wyr-->`);
+    } else console.warn("artykuly.html: brak znacznika <!--km-al--> – lista bez zmian");
     if (html !== old) { writeFileSync(lp, html); console.log("zapisano artykuly.html (lista artykułów)"); }
   }
 }
@@ -639,10 +648,12 @@ for (const T of TYPES) {
         const i = wpis(m.slug), p = L.projekty[i] || {};
         if (i < 0) console.warn(`case-studies.html: „${m.slug}” nie ma wpisu w lista-case-studies.json – karta z tytułem i zajawką`);
         for (const c of p.cele || []) if (!L.cele[c]) throw new Error(`lista-case-studies.json: nieznany cel „${c}” (${m.slug})`);
-        return { slug: m.slug, klient: p.klient || m.klient || "", znana: !!p.znana_firma, wyrozniony: !!p.wyrozniony, cele: p.cele || [], branze: p.branze || [m.branza].filter(Boolean),
+        return { slug: m.slug, klient: p.klient || m.klient || "", znana: !!p.znana_firma, wyrozniony: !!p.wyrozniony, miejsce: p.miejsce || 0, cele: p.cele || [], branze: p.branze || [m.branza].filter(Boolean),
           wynik: p.wynik, dopisek: p.dopisek, tytul: p.tytul || plain(m.tytul), wyzwanie: p.wyzwanie || m.zajawka || "", nr: i < 0 ? Infinity : i };
       })
       .sort((a, b) => b.znana - a.znana || (a.nr === b.nr ? 0 : a.nr - b.nr));
+    // „miejsce” w lista-case-studies.json stawia projekt na stałym miejscu, niezależnie od tego, czy klient jest podany z nazwy
+    for (const c of cases.filter((c) => c.miejsce).sort((a, b) => a.miejsce - b.miejsce)) { cases.splice(cases.indexOf(c), 1); cases.splice(c.miejsce - 1, 0, c); }
     const t = (s) => rich(s || "");
     const slowo = (n) => (n === 1 ? "projekt" : n % 10 > 1 && n % 10 < 5 && (n % 100 < 10 || n % 100 > 20) ? "projekty" : "projektów");
     const karta = (c, i) => `<a class="cs-card${c.znana ? " cs-name" : ""}${c.wyrozniony ? " cs-mocny" : ""}${i === 0 && cases.length % 2 ? " cs-wide" : ""}" href="case-study-${c.slug}.html" data-cele="${attr(c.cele.join("|"))}" data-branze="${attr(c.branze.join("|"))}">` +
@@ -663,6 +674,18 @@ ${cases.map(karta).join("\n")}
 </section><!--/km-lista-->`;
     const html = old.replace(/<!--km-lista-->[\s\S]*?<!--\/km-lista-->/, () => blok);
     if (html !== old) { writeFileSync(lp, html); console.log("zapisano case-studies.html (lista case studies)"); }
+    // Kontakt: pod „Poznaj historie moich klientów” trzy pierwsze projekty z listy – te same karty, równa szerokość (między <!--km-historie-->).
+    const kp = join(ROOT, "kontakt.html"), kOld = existsSync(kp) ? readFileSync(kp, "utf8") : "";
+    if (/<!--km-historie-->[\s\S]*?<!--\/km-historie-->/.test(kOld)) {
+      const kBlok = `<!--km-historie--><section class="cs cs-trzy" aria-label="Historie klientów">
+<div class="cs-grid">
+${cases.slice(0, 3).map((c) => karta(c, 1)).join("\n")}
+</div>
+<p class="cs-wszystkie"><a href="case-studies.html">Zobacz wszystkie case studies →</a></p>
+</section><!--/km-historie-->`;
+      const kHtml = kOld.replace(/<!--km-historie-->[\s\S]*?<!--\/km-historie-->/, () => kBlok);
+      if (kHtml !== kOld) { writeFileSync(kp, kHtml); console.log("zapisano kontakt.html (historie klientów)"); }
+    }
   } else console.warn("case-studies.html: brak znacznika <!--km-lista--> – lista bez zmian");
 }
 // Dane strukturalne stron stałych (JSON-LD w <head>, między znacznikami <!--km-ld-->, więc idempotentne).

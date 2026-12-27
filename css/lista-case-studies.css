@@ -6,18 +6,19 @@
 .cs [hidden]{display:none!important}
 .cs button{font-family:inherit;border-radius:0;cursor:pointer;margin:0}
 .cs :focus-visible{outline:3px solid #5205E7;outline-offset:2px}
-.cs h2{font:400 32px/40px Nexa,system-ui,sans-serif;margin:0 0 20px}
+/* pytanie nad filtrem jest etykietą, nie tytułem sekcji: pierwszy projekt ma być widać bez przewijania */
+.cs h2{font:500 16px/24px Inter,system-ui,sans-serif;color:#585B6E;margin:0 0 10px}
 .cs-goals{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.cs-goals button{display:flex;flex-direction:column;justify-content:space-between;gap:12px;min-height:116px;padding:20px;text-align:left;background:#FFF;border:1px solid #D4D0F8;color:#15172C;font-size:17px;line-height:25px;font-weight:500}
+.cs-goals button{display:flex;flex-direction:column;justify-content:space-between;gap:4px;min-height:64px;padding:12px 18px;text-align:left;background:#FFF;border:1px solid #D4D0F8;color:#15172C;font-size:16px;line-height:21px;font-weight:500}
 .cs-goals small{font-size:14px;line-height:20px;font-weight:400;color:#585B6E}
 .cs-goals button:hover,.cs-chips button:hover:enabled{border-color:#5205E7}
 .cs-goals [aria-pressed=true]{background:#5205E7;border-color:#5205E7;color:#FFF}
 .cs-goals [aria-pressed=true] small{color:#FFF}
-.cs-chips{display:flex;flex-wrap:wrap;gap:12px;margin:20px 0 0}
+.cs-chips{display:flex;flex-wrap:wrap;gap:12px;margin:12px 0 0}
 .cs-chips button{min-height:44px;padding:0 20px;background:#FFF;border:1px solid #D4D0F8;color:#322A68;font-size:15px;white-space:nowrap}
 .cs-chips [aria-pressed=true]{background:#5205E7;border-color:#5205E7;color:#FFF;font-weight:600}
 .cs-chips button:disabled{background:#F2F2F7;border-color:#F2F2F7;color:#83839B;cursor:default}
-.cs-count{display:flex;align-items:center;gap:16px;min-height:44px;margin:28px 0 8px;font-size:17px;color:#585B6E}
+.cs-count{display:flex;align-items:center;gap:16px;min-height:44px;margin:12px 0 4px;font-size:16px;color:#585B6E}
 .cs-count button{min-height:44px;padding:0;border:0;background:none;color:#5205E7;font-size:17px;text-decoration:underline}
 .cs-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
 .cs-card{display:flex;flex-direction:column;background:#FFF;border:1px solid #D4D0F8;color:#15172C;text-decoration:none;transition:border-color .15s}
@@ -49,13 +50,13 @@
 .cs-wide .cs-res{font-size:46px;line-height:50px}
 .cs-wide .cs-sub{margin-bottom:0}
 .cs-wide h3{font-size:24px;line-height:28px}
-@media(max-width:900px){.cs{padding:0 26px 40px}.cs-goals{grid-template-columns:1fr 1fr}.cs-grid{grid-template-columns:minmax(0,1fr)}.cs-wide .cs-res{font-size:40px;line-height:44px}.cs-wide .cs-body{column-gap:32px}}
+/* telefon i tablet (układ mobilny): branże w jednym rzędzie, przewijanym w bok */
+body.km-mob .cs-chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}body.km-mob .cs-chips button{flex:none}
+@media(max-width:900px){.cs{padding:0 18px 40px}.cs-goals{grid-template-columns:1fr 1fr}.cs-grid{grid-template-columns:minmax(0,1fr)}.cs-wide .cs-res{font-size:40px;line-height:44px}.cs-wide .cs-body{column-gap:32px}}
 @media(max-width:640px){
 .cs{padding:0 18px 32px}
-.cs h2{font-size:24px;line-height:30px;margin-bottom:14px}
-.cs-goals{gap:8px}.cs-goals button{padding:14px;font-size:16px;line-height:22px;min-height:112px}
+.cs-goals{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -18px;padding:0 18px}.cs-goals button{flex:none;width:190px;min-height:60px;padding:8px 14px;font-size:15px}
 .cs-chips{flex-wrap:nowrap;overflow-x:auto;gap:8px;margin:14px -18px 0;padding:4px 18px;scrollbar-width:none}.cs-chips button{flex:none}
-.cs-count{margin:14px 0 4px}
 .cs-grid{grid-template-columns:minmax(0,1fr);gap:16px}
 .cs-who{padding:12px 20px}
 .cs-body,.cs-wide .cs-body{display:flex;padding:20px}
@@ -64,3 +65,9 @@
 .cs h3,.cs-wide h3{font-size:18px;line-height:23px}
 }
 @media(prefers-reduced-motion:reduce){.cs *{transition:none!important}}
+/* Kontakt: trzy historie klientów w jednym rzędzie, równa szerokość */
+.cs-trzy{padding-top:28px;padding-bottom:0}
+@media(min-width:901px){.cs-trzy .cs-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.cs-wszystkie{margin:28px 0 0;font:600 17px/24px Inter,system-ui,sans-serif}
+.cs-wszystkie a{color:#5205E7;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1.5px}
+.cs-wszystkie a:hover{color:#3C00AB}

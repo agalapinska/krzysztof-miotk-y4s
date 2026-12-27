@@ -689,3 +689,244 @@ body.km-mob .km-h1-hero { font-weight: 700 !important; line-height: 1.1 !importa
 body.km-mob .km-h1-hero .km-h1-marker::before { content: none; }
 body.km-mob .km-hero-zdanie { font-size: 19px !important; line-height: 28px !important; margin-top: 4px; }
 body.km-mob:has(.km-h1-hero) h2 { line-height: 1.15 !important; }
+
+/* --- Lista artykułów (artykuly.html): karty z okładkami, po 9 na stronę ---
+   Karty wpisuje generator (narzedzia/strony/generuj.mjs, między <!--km-al-->), filtr i strony: js/articles.js.
+   Okładka to górna część infografiki z artykułu; po najechaniu przewija się do końca. Bez infografiki: jasne pole z kategorią. */
+.km-al { list-style: none; margin: 0; padding: 0; width: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 24px; }
+.km-al, .km-al * { box-sizing: border-box; }
+.km-al li[hidden], .km-al-strony[hidden] { display: none; }
+.km-al a { display: flex; flex-direction: column; gap: 10px; height: 100%; padding-bottom: 22px; border: 1px solid #D4D0F8; background: #fff; color: #585B6E; text-decoration: none; font: 400 15px/22px Inter, system-ui, sans-serif; transition: border-color .2s ease; }
+.km-al a > :not(.km-al-okl) { margin: 0 22px; }
+.km-al h2 { font: 400 20px/27px Nexa, system-ui, sans-serif; color: #15172C; }
+.km-al a:hover { border-color: #5205E7; }
+.km-al a:focus-visible, .km-al-strony button:focus-visible, [data-pencil-name="Kategorie"] > [role="button"]:focus-visible { outline: 3px solid #5205E7; outline-offset: 2px; }
+.km-al a:hover h2 { text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1.5px; }
+.km-al-okl { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: 50% 0; border-bottom: 1px solid #E9E9F7; margin-bottom: 8px; background: #F6F4FD; transition: object-position .9s cubic-bezier(.45, .05, .2, 1); }
+@media (hover: hover) { .km-al a:hover img.km-al-okl { object-position: 50% 100%; } }
+.km-al-zast { display: flex; align-items: flex-end; padding: 20px 22px; background: #E9E9F7; color: #5205E7; font: 700 26px/30px Nexa, system-ui, sans-serif; }
+.km-al-meta { font: 400 13px/18px "Geist Mono", ui-monospace, monospace; letter-spacing: 1px; text-transform: uppercase; color: #6B6F82; }
+.km-al-strony { display: flex; justify-content: center; gap: 12px; width: 100%; padding: 24px 0 8px; }
+.km-al-strony button { width: 44px; height: 44px; padding: 0; border: 1px solid #D4D0F8; border-radius: 0; background: #fff; color: #15172C; font: 500 17px Inter, system-ui, sans-serif; cursor: pointer; }
+.km-al-strony button[aria-current] { background: #5205E7; border-color: #5205E7; color: #fff; }
+/* wyróżniony artykuł: okładka po prawej stronie karty (na telefonie i tablecie bez niej, żeby lista zaczynała się wyżej) */
+[data-pencil-name="Featured Card"] { position: relative; overflow: hidden; }
+body:not(.km-mob) [data-pencil-name="Featured Card"] > .km-al-wyr { position: absolute; right: 0; top: 0; width: 360px; height: 100%; object-fit: cover; object-position: 50% 0; border-left: 1px solid #E9E9F7; }
+body:not(.km-mob) [data-pencil-name="Featured Card"]:has(> .km-al-wyr) > [data-pencil-name="Featured Left"] { padding-right: 408px !important; }
+body:not(.km-mob) [data-pencil-name="FZajawka"] { width: auto !important; max-width: 720px; }
+body.km-mob [data-pencil-name="Featured Card"] > .km-al-wyr { display: none; }
+body.km-mob .km-al { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+@media (min-width: 601px) { body.km-mob .km-al { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* telefon i tablet: kategorie w jednym rzędzie, przewijanym w bok */
+body.km-mob [data-pencil-name="Kategorie"] { flex-wrap: nowrap !important; overflow-x: auto; scrollbar-width: none; max-width: 100%; }
+body.km-mob [data-pencil-name="Kategorie"] > * { flex: none !important; }
+@media (prefers-reduced-motion: reduce) { .km-al a, .km-al-okl { transition: none; } }
+
+/* ===== Strony usług (27.12.2026): pierwszy widok z grafiką, oś kroków, własne sekcje =====
+   HTML jest w plikach stron (klasy km-us-*), ruch w pen-fx.js (sekcja 4u). Zasada: dużo bieli, jeden akcent fioletu na widok. */
+.km-us, .km-us *, .km-us-fig, .km-us-fig * { box-sizing: border-box; }
+
+/* tytuł: zakreślacz ze strony głównej, rysuje się raz */
+.km-us-h1 { isolation: isolate; text-wrap: balance; }
+.km-us-h1 .km-h1-marker::before { clip-path: inset(-20% 100% -20% 0); animation: km-us-rysuj .45s cubic-bezier(.22,.61,.36,1) .25s forwards; }
+@keyframes km-us-rysuj { to { clip-path: inset(-20% -5% -20% 0); } }
+body.km-mob .km-us-h1 .km-h1-marker::before { content: none; }
+
+/* pierwszy widok: tekst po lewej, grafika po prawej (komputer); na telefonie grafika pod przyciskami */
+body:not(.km-mob) .km-us-hero { display: grid !important; grid-template-columns: minmax(0, 1fr) auto; column-gap: 60px !important; align-items: start !important; }
+body:not(.km-mob) .km-us-hero > [data-pencil-name="Frame 690"],
+body:not(.km-mob) .km-us-hero > [data-pencil-name="div"] { grid-column: 1; width: auto !important; padding-right: 0 !important; }
+.km-us-hero [data-pencil-name^="Od pojedynczych"] { height: auto !important; text-wrap: pretty; }
+.km-us-fig { margin: 0; position: relative; z-index: 3; }
+body:not(.km-mob) .km-us-fig { grid-column: 2; grid-row: 1 / span 3; width: 400px; height: 460px; margin-bottom: -110px; }
+.km-us-fig > img { display: block; width: 100% !important; max-width: none !important; height: 100% !important; object-fit: cover; }
+
+/* zdjęcie ze sceny (wystąpienia) z podpisem na taśmie */
+body:not(.km-mob) .km-us-fig--foto { width: 560px; height: 410px; margin-bottom: 0; }
+.km-us-fig--foto > img { object-position: 78% 60%; }
+.km-us-tasma { position: absolute; left: -38px; bottom: 26px; transform-origin: 0 100%; transform: rotate(3deg); padding: 9px 16px; background: #5205E7; color: #F2F2F7;
+  font: 400 16px/1.3 "Geist Mono", ui-monospace, monospace; letter-spacing: 1.8px; text-transform: uppercase; white-space: nowrap;
+  animation: km-us-tasma .4s cubic-bezier(.22,.61,.36,1) .5s backwards; }
+@keyframes km-us-tasma { from { transform: rotate(3deg) scaleX(0); } }
+
+/* audyt: strony raportu (talia ze strony głównej) */
+body:not(.km-mob) .km-us-fig--raport { width: 480px; height: auto; margin-bottom: -90px; }
+.km-us-raport-pod { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 18px; font: 500 16px/24px Inter, system-ui, sans-serif; color: #3A3D52; }
+.km-us-raport-pod a { flex: none; display: inline-flex; align-items: center; gap: 10px; padding: 13px 20px; background: #F2F2F7; color: #1D0055; text-decoration: none; font-weight: 600; transition: background-color .18s ease; }
+.km-us-raport-pod a:hover, .km-us-raport-pod a:focus-visible { background: #E9E9F7; }
+.km-us-raport-pod a:focus-visible { outline: 2px solid #5205E7; outline-offset: 3px; }
+.km-us-hero--raport [data-pencil-name="Secondary button icon"], .km-us-hero--raport [data-pencil-name="Pobierz Demo Raportu"] { display: none !important; }
+
+/* segmentacja: kropki układają się w segmenty */
+.km-us-fig--seg { background: #F6F4FD; }
+.km-us-fig--seg svg { display: block; width: 100%; height: 100%; }
+.km-us-seg-t { font: 600 15px Inter, system-ui, sans-serif; fill: #15172C; text-anchor: middle; }
+.km-us-seg-t.is-gl { fill: #5205E7; }
+.km-us-seg-o { font: 400 12.5px Inter, system-ui, sans-serif; fill: #585B6E; }
+.km-us-seg-p { font: 400 11px "Geist Mono", ui-monospace, monospace; letter-spacing: .5px; fill: #6B6F82; }
+.km-us-fig--seg.is-ruch .km-us-seg-k { transition: transform .9s cubic-bezier(.45,.05,.2,1), fill .6s ease .3s; }
+.km-us-fig--seg.is-ruch .km-us-seg-t { transition: opacity .35s ease 1s; }
+.km-us-fig--seg.is-czeka .km-us-seg-t { opacity: 0; }
+
+/* panel „…pomaga, gdy:” (jak na stronie strategii) i panel z pytaniami klientów */
+body:not(.km-mob) .km-us-fig--gdy { grid-row: 2 / span 2; height: auto; margin-bottom: -48px; }
+.km-us-fig--gdy { padding: 28px 24px 30px; background: #F6F4FD; }
+.km-us-fig--gdy p, .km-us-fig--gdy ul { margin: 0; padding: 0; list-style: none; }
+.km-us-l { font: 500 14px/20px "Geist Mono", ui-monospace, monospace; letter-spacing: 1px; text-transform: uppercase; color: #585B6E; }
+.km-us-fig--gdy ul { display: flex; flex-direction: column; gap: 14px; margin-top: 18px; }
+.km-us-fig--gdy li { display: flex; align-items: center; gap: 16px; font: 500 18px/26px Inter, system-ui, sans-serif; color: #15172C; }
+.km-us-fig--gdy li span { text-wrap: balance; }
+.km-us-ik { flex: 0 0 44px; width: 44px; height: 44px; padding: 10px; background: #fff; color: #5205E7; }
+.km-us-fig--pyt li { display: block; width: fit-content; max-width: 92%; padding: 13px 18px; background: #fff; }
+.km-us-fig--pyt li:nth-child(2) { margin-left: auto; }
+.km-us-fig--pyt .km-us-pod { margin-top: 20px; font: 500 16px/24px Inter, system-ui, sans-serif; color: #3A3D52; }
+.km-us-fig--pyt.is-ruch li { transition: opacity .35s ease, transform .35s ease; }
+.km-us-fig--pyt.is-czeka li { opacity: 0; transform: translateY(8px); }
+
+/* własne sekcje stron usług */
+.km-us { width: 100%; padding: 0 100px 96px; background: #fff; }
+.km-us--przed-cs { padding: 104px 100px 0; }
+.km-us h2, .km-us h3, .km-us p, .km-us ul, .km-us ol { margin: 0; padding: 0; }
+.km-us ul, .km-us ol { list-style: none; }
+.km-us h2 { font: 400 40px/44px Nexa, system-ui, sans-serif; color: #15172C; text-wrap: balance; }
+.km-us h3 { font: 400 24px/28px Nexa, system-ui, sans-serif; color: #15172C; text-wrap: balance; }
+.km-us p, .km-us li { font: 400 18px/27px Inter, system-ui, sans-serif; color: #3A3D52; text-wrap: pretty; }
+.km-us a { color: #5205E7; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1.5px; }
+.km-us a:hover, .km-us a:focus-visible { color: #3C00AB; }
+.km-us a:focus-visible { outline: 2px solid #5205E7; outline-offset: 3px; }
+.km-us-kol { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 40px !important; }
+.km-us-kol--2 { grid-template-columns: repeat(2, 1fr); gap: 40px 24px; }
+.km-us-kol > li { padding-top: 22px; border-top: 1px solid #D4D0F8; }
+.km-us-kol .km-us-l { color: #5205E7; margin-bottom: 10px; }
+.km-us-kol h3 { margin-bottom: 10px; }
+.km-us-kol--ik > li { display: grid; grid-template-columns: 44px 1fr; column-gap: 20px; align-content: start; padding-top: 0; border-top: 0; }
+.km-us-kol--ik .km-us-ik { background: #F6F4FD; grid-row: 1 / span 2; }
+.km-us-dwa { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 40px; }
+.km-us-dwa > div { padding: 30px 32px 34px; border: 1px solid #D4D0F8; }
+.km-us-dwa ul { display: flex; flex-direction: column; gap: 14px; margin-top: 20px; }
+.km-us-dwa li { display: flex; gap: 14px; }
+.km-us-zn { flex: 0 0 22px; width: 22px; height: 22px; margin-top: 3px; color: #5205E7; }
+.km-us-dwa > div + div .km-us-zn { color: #585B6E; }
+.km-us p.km-us-dalej { margin-top: 32px; }
+
+/* oś kroków (segmentacja) – ten sam wzór co „Od danych do roadmapy” na stronie strategii */
+.km-us-os, .km-us-os * { box-sizing: border-box; margin: 0; padding: 0; }
+.km-us-os { list-style: none; width: 100%; display: grid; grid-template-columns: repeat(6, 1fr); gap: 24px; }
+.km-us-os li { position: relative; }
+.km-us-os li::before { content: ""; position: absolute; left: 44px; right: -24px; top: 21px; height: 2px; background: #C9C3F5; }
+.km-us-os li:last-child::before { display: none; }
+.km-us-nr { position: relative; display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; margin-bottom: 20px; background: #15172C; color: #fff; font: 500 17px/24px "Geist Mono", ui-monospace, monospace; }
+.km-us-os h3 { font: 400 22px/27px Nexa, system-ui, sans-serif; color: #15172C; margin-bottom: 8px; text-wrap: balance; }
+.km-us-os p { font: 400 16px/25px Inter, system-ui, sans-serif; color: #3A3D52; }
+/* linia osi rysuje się krok po kroku, gdy oś wejdzie w widok (także na stronie strategii); tekst jest czytelny od razu */
+.km-os-anim > li::before { transform-origin: 0 50%; transition: transform .32s ease .08s; }
+.km-os-anim .km-us-nr, .km-os-anim .km-str-nr { transition: background-color .25s ease, color .25s ease; }
+.km-os-anim.km-os-czeka > li:not(.km-os-juz)::before { transform: scaleX(0); }
+.km-os-anim.km-os-czeka > li:not(.km-os-juz) .km-us-nr, .km-os-anim.km-os-czeka > li:not(.km-os-juz) .km-str-nr { background: #DDD9EC !important; color: #15172C; }
+body.km-mob .km-os-anim > li::before { transform-origin: 50% 0; }
+body.km-mob .km-os-anim.km-os-czeka > li:not(.km-os-juz)::before { transform: scaleY(0); }
+
+/* telefon i tablet */
+/* pen-fx mierzy stronę jeszcze w układzie komputera (tam odstęp po prawej jest już zdjęty), więc na telefonie sam go nie zdejmie */
+body.km-mob .km-us-hero > [data-pencil-name="div"] { padding-right: 0 !important; }
+body.km-mob .km-us-fig { width: 100%; height: 340px; margin-top: 8px; align-self: stretch; }
+body.km-mob .km-us-fig--seg { height: 420px; }
+body.km-mob .km-us-fig--raport, body.km-mob .km-us-fig--gdy { height: auto; }
+body.km-mob .km-us-fig--foto { height: 300px; }
+body.km-mob .km-us-fig--foto > img { object-position: 80% 100%; }
+body.km-mob .km-us-tasma { left: 0; bottom: 18px; font-size: 14px; }
+body.km-mob .km-us-raport-pod { flex-direction: column; align-items: stretch; }
+body.km-mob .km-us-raport-pod a { justify-content: center; }
+body.km-mob .km-us-fig--raport [data-pencil-name="Frame 703"] { zoom: .8; }
+body.km-mob .km-us { padding: 0 20px 56px; }
+body.km-mob .km-us--przed-cs { padding: 56px 20px 0; }
+body.km-mob .km-us h2 { font-size: 32px; line-height: 35px; }
+body.km-mob .km-us-kol, body.km-mob .km-us-dwa { grid-template-columns: 1fr; margin-top: 28px !important; }
+body.km-mob .km-us-kol { gap: 28px; }
+body.km-mob .km-us-dwa { gap: 16px; }
+body.km-mob .km-us-dwa > div { padding: 24px 22px 26px; }
+body.km-mob .km-us-os { display: block; }
+body.km-mob .km-us-os li { min-height: 44px; padding: 0 0 30px 64px; }
+body.km-mob .km-us-os li:last-child { padding-bottom: 0; }
+body.km-mob .km-us-os li::before { left: 21px; right: auto; top: 44px; bottom: 0; width: 2px; height: auto; }
+body.km-mob .km-us-nr { position: absolute; left: 0; top: 0; margin: 0; }
+body.km-mob .km-us-os p { font-size: 18px; line-height: 27px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .km-us-h1 .km-h1-marker::before { clip-path: none; animation: none; }
+  .km-us-tasma { animation: none; }
+  .km-os-anim > li::before, .km-os-anim .km-us-nr, .km-os-anim .km-str-nr { transition: none; }
+}
+
+/* Kontakt: usługi pod własnym nagłówkiem (wyżej są historie klientów); trzy karty w rzędzie mają równą szerokość */
+.km-us--nagl { padding: 88px 100px 0; }
+.km-kontakt-uslugi { padding-top: 36px !important; }
+body.km-mob .km-us--nagl { padding: 56px 20px 0; }
+body.km-mob .km-kontakt-uslugi { padding-top: 24px !important; }
+/* karta w opakowaniu bez ramki dostawała mniej miejsca niż dwie pozostałe (356 zamiast 400 px) */
+body:not(.km-mob) .km-kontakt-uslugi [data-pencil-name="Frame 727"] > * { flex: 0 0 calc((100% - 40px) / 3) !important; min-width: 0 !important; }
+body:not(.km-mob) .km-kontakt-uslugi [data-pencil-name="Frame 727"] > [data-pencil-name="Frame 726"] > * { flex: 1 1 0 !important; min-width: 0 !important; }
+
+/* ===== Jeden wzór na element (27.12.2026) ===== */
+/* okruszki: były w dwóch krojach i trzech rozmiarach; szary #6B6F82 ma kontrast 5:1 (poprzedni #9094A6 miał 3:1) */
+[data-pencil-name="Frame 690"] > [data-pencil-name="Start/Kontakt"],
+[data-pencil-name="Breadcrumb"] > * { font-family: Inter, system-ui, sans-serif !important; font-weight: 400 !important; letter-spacing: 0 !important; color: #6B6F82 !important; }
+[data-pencil-name="Frame 690"] > [data-pencil-name="Start/Kontakt"]:last-child,
+[data-pencil-name="Breadcrumb"] > :last-child { font-weight: 600 !important; color: #15172C !important; }
+body:not(.km-mob) [data-pencil-name="Frame 690"] > [data-pencil-name="Start/Kontakt"],
+body:not(.km-mob) [data-pencil-name="Breadcrumb"] > * { font-size: 17px !important; line-height: 28px !important; }
+/* tytuł strony na telefonie: ta sama grubość co hasło na stronie głównej */
+body.km-mob h1[data-pencil-name^="Wsparcie UX dopasowane"] { font-weight: 700 !important; }
+/* linki w treści artykułów i case studies: fiolet strony zamiast niebieskiego przeglądarki (:where = nie nadpisuje linków, które mają własny styl) */
+:where([data-pencil-name="Artykuł Body"]) a { color: #5205E7; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1.5px; }
+:where([data-pencil-name="Artykuł Body"]) a:where(:hover, :focus-visible) { color: #3C00AB; }
+/* karty „Kolejne” pod artykułem: etykieta jak na liście artykułów, „Czytaj więcej” równo z tytułem (miało 20 px wcięcia) */
+[data-pencil-name="Kolejne"] [data-pencil-name="Meta"] { font-size: 13px !important; line-height: 18px !important; color: #6B6F82 !important; }
+[data-pencil-name="Kolejne"] [data-pencil-name="CTA"] { padding: 8px 0 0 !important; color: #5205E7 !important; font-weight: 600 !important; }
+/* pas kontaktu pod artykułem na komputerze: zachęta po lewej, przyciski po prawej */
+.km-cta-dwa .km-cta-lewa { display: flex; flex-direction: column; flex: 1 1 0; min-width: 0; }
+.km-cta-dwa .km-cta-prawa { display: flex; flex-direction: column; flex: 0 0 384px; gap: 16px; }
+.km-cta-dwa .km-cta-sub { padding: 10px 0 0; }
+
+/* ===== Rezerwacja rozmowy: panel boczny z kalendarzem (27.12.2026), kod: kmKalendarz w pen-fx.js =====
+   Panel jest dzieckiem <html>, więc wymiary są w zwykłych pikselach ekranu (zoom strony go nie dotyczy). */
+html.km-kal-otwarty { overflow: hidden; }
+.km-kal, .km-kal * { box-sizing: border-box; }
+.km-kal { position: fixed; inset: 0; z-index: 2147482000; visibility: hidden; transition: visibility 0s linear .28s; font-family: Inter, system-ui, sans-serif; }
+.km-kal.is-on { visibility: visible; transition-delay: 0s; }
+.km-kal-tlo { position: absolute; inset: 0; background: rgba(13, 0, 51, .5); opacity: 0; transition: opacity .24s ease; }
+.km-kal.is-on .km-kal-tlo { opacity: 1; }
+.km-kal-panel { position: absolute; top: 0; right: 0; bottom: 0; width: min(520px, 100vw); display: flex; flex-direction: column; background: #fff; box-shadow: -24px 0 60px -30px rgba(13, 0, 51, .45);
+  transform: translateX(100%); transition: transform .28s cubic-bezier(.22,.61,.36,1); }
+.km-kal.is-on .km-kal-panel { transform: none; }
+.km-kal-gl { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 16px 16px 24px; border-bottom: 1px solid #E9E9F7; }
+.km-kal-gl p { margin: 0; }
+.km-kal-t { font: 400 22px/27px Nexa, system-ui, sans-serif; color: #15172C; }
+.km-kal-p { margin-top: 2px !important; font: 400 15px/22px Inter, system-ui, sans-serif; color: #585B6E; }
+.km-kal-x { flex: none; display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; padding: 0; border: 0; border-radius: 0; background: #F2F2F7; color: #15172C; cursor: pointer; transition: background-color .15s ease; }
+.km-kal-x:hover { background: #E9E9F7; }
+.km-kal-x:focus-visible, .km-kal-zap a:focus-visible { outline: 3px solid #5205E7; outline-offset: 2px; }
+.km-kal-ramka { position: relative; flex: 1 1 0; min-height: 0; background: #fff; }
+.km-kal-ramka iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.km-kal-czek { position: absolute; left: 0; right: 0; top: 40%; margin: 0; text-align: center; font: 400 16px/24px Inter, system-ui, sans-serif; color: #585B6E; }
+.km-kal-ramka.is-jest .km-kal-czek { display: none; }
+.km-kal-zap { flex: none; margin: 0; padding: 12px 24px 14px; border-top: 1px solid #E9E9F7; font: 400 14px/20px Inter, system-ui, sans-serif; color: #585B6E; }
+.km-kal-zap a { color: #5205E7; text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 640px) { .km-kal-panel { width: 100vw; box-shadow: none; } .km-kal-gl { padding: 12px 12px 12px 18px; } .km-kal-t { font-size: 20px; line-height: 25px; } }
+@media (prefers-reduced-motion: reduce) { .km-kal, .km-kal-tlo, .km-kal-panel { transition: none; } }
+
+/* karta w miejscu dawnego widżetu (strona główna, Kontakt): stała wysokość, więc sekcja nie rośnie i nie skacze */
+.km-kal-slot, .km-kal-slot * { box-sizing: border-box; }
+.km-kal-slot { display: flex; flex-direction: column; align-items: flex-start; width: 100%; max-width: 520px; padding: 32px; background: #fff; border: 1px solid #D4D0F8; }
+.km-kal-slot p { margin: 0; }
+.km-kal-slot-ik { width: 44px; height: 44px; padding: 10px; background: #F6F4FD; color: #5205E7; }
+.km-kal-slot-t { margin-top: 20px !important; font: 400 24px/28px Nexa, system-ui, sans-serif; color: #15172C; }
+.km-kal-slot-p { margin-top: 10px !important; font: 400 18px/27px Inter, system-ui, sans-serif; color: #3A3D52; text-wrap: pretty; }
+.km-kal-slot-b { display: inline-flex; align-items: center; gap: 14px; margin-top: 24px; padding: 15px 22px 15px 24px; border: 0; border-radius: 0; background: #5205E7; color: #fff; font: 500 17px/24px Inter, system-ui, sans-serif; cursor: pointer; transition: background-color .2s ease; }
+.km-kal-slot-b:hover, .km-kal-slot-b:focus-visible { background: #3C00AB; }
+.km-kal-slot-b:focus-visible { outline: 3px solid #5205E7; outline-offset: 3px; }
+.km-kal-slot-b svg { transition: transform .2s ease; }
+.km-kal-slot-b:hover svg { transform: translateX(3px); }
+body.km-mob .km-kal-slot { max-width: none; padding: 24px 22px 26px; }
+body.km-mob .km-kal-slot-b { width: 100%; justify-content: center; }
+@media (prefers-reduced-motion: reduce) { .km-kal-slot-b, .km-kal-slot-b svg { transition: none; } }

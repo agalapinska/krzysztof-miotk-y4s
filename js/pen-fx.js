@@ -4,6 +4,82 @@ function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + enc
 (function () {
   "use strict";
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  /* Taśmy w ruchu: kursor nad taśmą albo przytrzymanie palcem lub myszą zatrzymuje ruch, puszczenie go wznawia.
+     Zamiast osobnego przycisku pauzy (decyzja Krzysztofa 27.12.2026). Zdarzenia pointer*, bo po dotknięciu
+     przeglądarka dosyła sztuczne mouseenter i taśma stała potem do następnego stuknięcia obok. */
+  function kmStop(el, ustaw) {
+    var nad = false, trzyma = false;
+    function daj() { ustaw(nad || trzyma); }
+    el.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") { nad = true; daj(); } });
+    el.addEventListener("pointerleave", function (e) { if (e.pointerType === "mouse") { nad = false; trzyma = false; daj(); } });
+    el.addEventListener("pointerdown", function () { trzyma = true; daj(); });
+    ["pointerup", "pointercancel"].forEach(function (n) { el.addEventListener(n, function () { trzyma = false; daj(); }); });
+  }
+  /* Rezerwacja rozmowy: kalendarz Calendly w panelu wysuwanym z prawej, na telefonie na cały ekran.
+     Zastąpił widżet wbudowany w stronę i okno Calendly: strona pod spodem nie zmienia układu (decyzja Krzysztofa 27.12.2026).
+     Panel wisi na <html>, poza <body>, bo body ma zoom i panel skalowałby się razem ze stroną. Style: .km-kal w pen-fx.css.
+     Zamykanie: przycisk, tło, Esc i „wstecz” w przeglądarce (na telefonie to odruch przy panelu na cały ekran). */
+  var KM_CAL = "https://calendly.com/krzysiek-quale/15min?hide_gdpr_banner=1";
+  var kmKal = null;
+  function kmKalZamknij() {
+    if (!kmKal || !kmKal.otwarty) return;
+    kmKal.otwarty = false;
+    kmKal.el.classList.remove("is-on");
+    document.documentElement.classList.remove("km-kal-otwarty");
+    document.documentElement.style.paddingRight = "";
+    if (kmKal.wroc && kmKal.wroc.focus) { try { kmKal.wroc.focus({ preventScroll: true }); } catch (e) {} }
+  }
+  function kmKalendarz(ev) {
+    var d = document, html = d.documentElement;
+    if (ev && ev.preventDefault) ev.preventDefault();
+    if (!kmKal) {
+      var el = d.createElement("div");
+      el.className = "km-kal";
+      el.innerHTML = '<div class="km-kal-tlo"></div>' +
+        '<div class="km-kal-panel" role="dialog" aria-modal="true" aria-labelledby="km-kal-t">' +
+        '<div class="km-kal-gl"><div><p id="km-kal-t" class="km-kal-t">Umów bezpłatną rozmowę</p><p class="km-kal-p">15 minut, online</p></div>' +
+        '<button type="button" class="km-kal-x" aria-label="Zamknij kalendarz"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>' +
+        '<div class="km-kal-ramka"><p class="km-kal-czek">Wczytuję kalendarz…</p></div>' +
+        '<p class="km-kal-zap">Kalendarz się nie wczytał? <a href="' + KM_CAL + '" target="_blank" rel="noopener">Otwórz go w nowej karcie</a></p></div>';
+      html.appendChild(el);
+      kmKal = { el: el, panel: el.querySelector(".km-kal-panel"), x: el.querySelector(".km-kal-x"), ramka: el.querySelector(".km-kal-ramka"), otwarty: false, wroc: null };
+      var zamknij = function () {
+        if (!kmKal.otwarty) return;
+        if (history.state && history.state.kmKal) history.back(); else kmKalZamknij();
+      };
+      el.querySelector(".km-kal-tlo").addEventListener("click", zamknij);
+      kmKal.x.addEventListener("click", zamknij);
+      window.addEventListener("popstate", kmKalZamknij);
+      d.addEventListener("keydown", function (e) {
+        if (!kmKal.otwarty) return;
+        if (e.key === "Escape") { e.preventDefault(); zamknij(); return; }
+        if (e.key !== "Tab") return;
+        /* fokus zostaje w panelu: przycisk zamknięcia, kalendarz, link zapasowy */
+        var f = kmKal.panel.querySelectorAll("button, iframe, a[href]"), pierwszy = f[0], ostatni = f[f.length - 1];
+        if (!kmKal.panel.contains(d.activeElement)) { e.preventDefault(); pierwszy.focus(); }
+        else if (e.shiftKey && d.activeElement === pierwszy) { e.preventDefault(); ostatni.focus(); }
+        else if (!e.shiftKey && d.activeElement === ostatni) { e.preventDefault(); pierwszy.focus(); }
+      });
+    }
+    if (kmKal.otwarty) return;
+    if (!kmKal.ramka.querySelector("iframe")) {
+      /* kalendarz wczytuje się dopiero przy pierwszym otwarciu, więc strona nie ładuje Calendly bez potrzeby */
+      var fr = d.createElement("iframe");
+      fr.title = "Kalendarz: wybór terminu rozmowy";
+      fr.src = KM_CAL + "&hide_event_type_details=1&embed_type=Inline&embed_domain=" + encodeURIComponent(location.hostname || "krzysztofmiotk.pl");
+      fr.addEventListener("load", function () { kmKal.ramka.classList.add("is-jest"); });
+      kmKal.ramka.appendChild(fr);
+    }
+    kmKal.wroc = d.activeElement;
+    kmKal.otwarty = true;
+    var pasek = window.innerWidth - html.clientWidth;
+    html.classList.add("km-kal-otwarty");
+    if (pasek > 0) html.style.paddingRight = pasek + "px"; /* znika pasek przewijania, strona nie może przez to skoczyć w bok */
+    void kmKal.el.offsetWidth;
+    kmKal.el.classList.add("is-on");
+    try { history.pushState({ kmKal: 1 }, ""); } catch (e) {}
+    setTimeout(function () { if (kmKal.otwarty) kmKal.x.focus(); }, 80);
+  }
 
   /* Elementy z napisami z eksportu Pencil: bloki i nagłówki. h3 tylko z rozmiarem wpisanym w HTML; śródtytuły z treści
      artykułów (.km-h3), case studies i FAQ mają własne reguły w CSS, więc skrypt ich nie przestawia. */
@@ -449,10 +525,10 @@ function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + enc
     panel.className = "km-mobnav";
     var PATH9 = location.pathname.split("/").pop() || "index.html";
     var ACTIVE9 = /^(uslugi|badania-ux|strategia-w-biznesie|segmentacja-klientow|audyt-ux|dyrektor-ux|konsultacje-i-mentoring|wystapienia-i-szkolenia)\.html$/.test(PATH9) ? "Moja Oferta"
-      : /^case-stud/.test(PATH9) ? "Case Study"
+      : /^case-stud/.test(PATH9) ? "Case studies"
       : /^artykul/.test(PATH9) ? "Artykuły"
       : /^kontakt\.html$/.test(PATH9) ? "Kontakt" : "";
-    [["Moja Oferta", "uslugi.html"], ["Case Study", "case-studies.html"], ["Artykuły", "artykuly.html"], ["Kontakt", "kontakt.html"]].forEach(function (l) {
+    [["Moja Oferta", "uslugi.html"], ["Case studies", "case-studies.html"], ["Artykuły", "artykuly.html"], ["Kontakt", "kontakt.html"]].forEach(function (l) {
       var a = document.createElement("a");
       a.href = l[1];
       a.textContent = l[0];
@@ -713,7 +789,7 @@ function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + enc
           var rw = d.querySelector(".km-roll-wrap");
           if (rw) rw.style.display = "none";
           d.classList.remove("km-roll-btn");
-        } else if (/^Umów videorozmowę$/.test(t)) {
+        } else if (/^Umów [vw]ideorozmowę$/.test(t)) {
           d.style.width = "100%";
           d.style.justifyContent = "center";
         }
@@ -812,7 +888,7 @@ function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + enc
       var N5 = function (s) { return (s || "").replace(/ /g, " ").trim(); };
       var csLeaf = null;
       document.querySelectorAll("div").forEach(function (d) {
-        if (!csLeaf && d.children.length === 0 && /^Zobacz Case Study$/i.test(N5(d.textContent))) csLeaf = d;
+        if (!csLeaf && d.children.length === 0 && /^(Zobacz Case Study|Przeczytaj, jak to zrobili|Obejrzyj wystąpienie)$/i.test(N5(d.textContent))) csLeaf = d;
       });
       if (!csLeaf) return;
       var panel = csLeaf.parentElement;
@@ -831,23 +907,43 @@ function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + enc
         { t: "Marka premium: audyt UX i 24 wywiady", d: "Audyt UX i wywiady z kupującymi pokazały, dlaczego klienci kupowali tańsze produkty u konkurencji. Nowa komunikacja podniosła konwersję z reklamy na kartę produktu o blisko 40%.", slug: "marka-premium-meble-audyt-ux-i-badania" },
         { t: "OLX: segmentacja behawioralna", d: "Połączenie danych behawioralnych z wywiadami pogłębionymi w jedną mapę segmentów, która uporządkowała roadmapę zespołu.", slug: "olx-segmentacja-klientow" }
       ];
+      /* Strona usługi ma w HTML własny projekt, dopasowany do usługi (albo artykuł lub nagranie wystąpienia).
+         Idzie pierwszy, a strzałki przechodzą potem po pozostałych. Etykieta i napis przycisku zmieniają się razem z nim. */
+      var chipLeaf = null;
+      panel.querySelectorAll("div").forEach(function (d) {
+        if (!chipLeaf && d.children.length === 0 && /^(CASE STUDY|WIDEO)$/.test(N5(d.textContent))) chipLeaf = d;
+      });
+      var a0 = title && title.querySelector("a[href]"), h0 = a0 ? a0.getAttribute("href") : "";
+      var slug0 = (/case-study-(.+)\.html$/.exec(h0) || [])[1];
+      if (h0 && slug0 !== CS[0].slug) {
+        CS = [{ t: a0.textContent.trim(), d: desc ? desc.textContent.replace(/[ \t\r\n]+/g, " ").trim() : "", h: h0, zewn: /^https?:/.test(h0),
+                c: chipLeaf ? N5(chipLeaf.textContent) : "", b: N5(csLeaf.textContent) }]
+          .concat(CS.filter(function (c) { return c.slug !== slug0; }));
+      }
+      function adres5(c) { return c.h || kmUrl("case-study.html", c.slug); }
       var idx = 0;
       var btnWrap = csLeaf.parentElement;
       btnWrap.style.cursor = "pointer";
       btnWrap.addEventListener("click", function (e) {
         e.preventDefault(); /* w środku jest <a> z 4z, bez tego wygrywał jego adres */
         e.stopPropagation();
-        window.location.href = kmUrl("case-study.html", CS[idx].slug);
+        if (CS[idx].zewn) window.open(CS[idx].h, "_blank", "noopener"); else window.location.href = adres5(CS[idx]);
       }, true);
       function rotate(dir) {
         idx = (idx + dir + CS.length) % CS.length;
         panel.style.transition = "opacity .18s ease";
         panel.style.opacity = "0";
         setTimeout(function () {
-          var url5 = kmUrl("case-study.html", CS[idx].slug), aT = title && title.querySelector("a"), aB = btnWrap.querySelector("a");
-          if (aT) { aT.textContent = CS[idx].t; aT.setAttribute("href", url5); } else if (title) title.textContent = CS[idx].t;
-          if (aB) aB.setAttribute("href", url5);
-          if (desc) desc.textContent = kmNbsp(CS[idx].d);
+          var c5 = CS[idx], url5 = adres5(c5), aT = title && title.querySelector("a"), aB = btnWrap.querySelector("a");
+          [aT, aB].forEach(function (a) {
+            if (!a) return;
+            a.setAttribute("href", url5);
+            if (c5.zewn) { a.setAttribute("target", "_blank"); a.setAttribute("rel", "noopener"); } else { a.removeAttribute("target"); a.removeAttribute("rel"); }
+          });
+          if (aT) aT.textContent = c5.t; else if (title) title.textContent = c5.t;
+          if (desc) desc.textContent = kmNbsp(c5.d);
+          if (chipLeaf) chipLeaf.textContent = c5.c || "CASE STUDY";
+          (csLeaf.querySelector("a") || csLeaf).textContent = c5.b || "Zobacz Case Study";
           panel.style.opacity = "1";
         }, 180);
       }
@@ -1107,7 +1203,7 @@ function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + enc
           var rw = d.querySelector(".km-roll-wrap");
           if (rw) rw.style.display = "none";
           d.classList.remove("km-roll-btn");
-        } else if (/^Umów videorozmowę$/.test(t) && d.children.length <= 3) {
+        } else if (/^Umów [vw]ideorozmowę$/.test(t) && d.children.length <= 3) {
           d.style.width = "100%";
           d.style.justifyContent = "center";
           widen(d);
@@ -1247,8 +1343,7 @@ function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + enc
       requestAnimationFrame(frame);
     }
     requestAnimationFrame(frame);
-    vp.addEventListener("mouseenter", function () { hovered = true; });
-    vp.addEventListener("mouseleave", function () { hovered = false; });
+    kmStop(vp, function (s) { hovered = s; });
   })();
 
   /* --- 1c2. Mobile, strony usług: sekcja „Dlaczego warto…" — punkty rozdzielone paskami z nazwami marek.
@@ -1304,6 +1399,7 @@ function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + enc
         track.classList.add("is-run");
       }
       measure();
+      kmStop(strip, function (s) { track.style.animationPlayState = s ? "paused" : ""; });
       /* po dociągnięciu fontu Inter szerokości nazw się zmieniają — bez przeliczenia pętla by przeskakiwała */
       if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
     }
@@ -1317,7 +1413,7 @@ function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + enc
       if (el.children.length) return;
       var t = (el.textContent || "").trim();
       if (!/^#?\d[\d\s\u00A0]*(?:[–-]\s*\d[\d\s\u00A0]*)?(?:\+|tyg\.)?$/.test(t)) return;
-      if (parseFloat(getComputedStyle(el).fontSize) < 34) return;
+      if (parseFloat(getComputedStyle(el).fontSize) < (isMob ? 26 : 34)) return;
       items.push({ el: el, tpl: t, done: false });
     });
     if (!items.length) return;
@@ -1527,7 +1623,7 @@ function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + enc
       el.addEventListener("click", function () { window.location.href = ARTICLES; });
       return;
     }
-    if (/^Zobacz case study$/i.test(t) && !/(^|\/)case-studies\.html$/.test(location.pathname)) {
+    if (/^(Zobacz case study|Przeczytaj, jak to zrobili|Obejrzyj wystąpienie)$/i.test(t) && !/(^|\/)case-studies\.html$/.test(location.pathname)) {
       /* w panelu z jednym projektem przycisk otwiera ten projekt (adres z tytułu); poza panelem listę wszystkich */
       var panCs = el.closest('div[style*="-94.58deg"]');
       var aCs = panCs && panCs.querySelector("h2 a[href]");
@@ -1698,7 +1794,7 @@ function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + enc
       }).catch(function () { megaLoading = false; });
     }
     var MEGAS = [megaS, megaC, megaA];
-    var LBL2MEGA = { "Moja Oferta": megaS, "Case Study": megaC, "Artykuły": megaA };
+    var LBL2MEGA = { "Moja Oferta": megaS, "Case Study": megaC, "Case studies": megaC, "Artykuły": megaA };
     var hideT;
     function open(m) {
       clearTimeout(hideT);
@@ -1847,7 +1943,7 @@ function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + enc
       els.forEach(function (el) { el.style.transition = "transform .6s cubic-bezier(.22,.61,.36,1)"; });
       var factors = [[10, 8], [3, 2], [-6, -5]];
       cfg.container.addEventListener("mousemove", function (e) {
-        if (state.swapping) return;
+        if (state.swapping || Date.now() - (state.dotyk || 0) < 1200) return; /* po dotknięciu przeglądarka dosyła sztuczny ruch myszy */
         var r = cfg.container.getBoundingClientRect();
         var nx = ((e.clientX - r.left) / r.width - 0.5) * 2;
         var ny = ((e.clientY - r.top) / r.height - 0.5) * 2;
@@ -1862,6 +1958,19 @@ function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + enc
         state.hovered = false;
         els.forEach(function (el) { el.style.transform = ""; });
         if (state.fill) state.fill.style.animationPlayState = "";
+      });
+      /* dotyk: przytrzymanie palca zatrzymuje talię, puszczenie ją wznawia */
+      cfg.container.addEventListener("pointerdown", function (e) {
+        if (e.pointerType === "mouse") return;
+        state.dotyk = Date.now(); state.hovered = true;
+        if (state.fill) state.fill.style.animationPlayState = "paused";
+      });
+      ["pointerup", "pointercancel"].forEach(function (n) {
+        cfg.container.addEventListener(n, function (e) {
+          if (e.pointerType === "mouse") return;
+          state.dotyk = Date.now(); state.hovered = false;
+          if (state.fill) state.fill.style.animationPlayState = "";
+        });
       });
     }
 
@@ -2163,9 +2272,16 @@ function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + enc
     ];
     /* na stronie wystąpień tylko opinie o wystąpieniach, bez opinii biznesowych */
     if (/wystapienia-i-szkolenia/.test(location.pathname)) OPS = OPS_SCENA;
-    /* na stronie strategii najpierw opinie o decyzjach, partnerstwie i warsztatach; reszta w stałej kolejności */
-    if (/strategia-w-biznesie/.test(location.pathname)) {
-      var pierwsze = ["Jan Wyrwiński", "Jarek Piotrowski", "Sylwia Polańska"];
+    /* na stronie każdej usługi najpierw opinie o tej usłudze (strategia: decyzje, partnerstwo, warsztaty); reszta w stałej kolejności */
+    var pierwsze = {
+      "strategia-w-biznesie": ["Jan Wyrwiński", "Jarek Piotrowski", "Sylwia Polańska"],
+      "badania-ux": ["Michał Bączek", "Karolina Kozłowska"],
+      "segmentacja-klientow": ["Hailey Griffiths", "Jan Wyrwiński"],
+      "audyt-ux": ["Sylwia Polańska", "Justyna Żerańska"],
+      "dyrektor-ux": ["Jarek Piotrowski", "Karolina Kozłowska"],
+      "konsultacje-i-mentoring": ["Jan Wyrwiński", "Jarek Piotrowski"]
+    }[location.pathname.split("/").pop().replace(/\.html$/, "")];
+    if (pierwsze) {
       OPS = pierwsze.map(function (n) { return OPS.filter(function (o) { return o.name === n; })[0]; }).filter(Boolean)
         .concat(OPS.filter(function (o) { return pierwsze.indexOf(o.name) < 0; }));
     }
@@ -2326,8 +2442,7 @@ function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + enc
       requestAnimationFrame(frame);
     }
     requestAnimationFrame(frame);
-    vp.addEventListener("mouseenter", function () { hovered = true; });
-    vp.addEventListener("mouseleave", function () { hovered = false; });
+    kmStop(vp, function (s) { hovered = s; });
     /* przesuwanie taśmy palcem/myszą; w trakcie (i chwilę po) taśma stoi */
     vp.style.touchAction = "pan-y";
     vp.style.cursor = "grab";
@@ -2400,13 +2515,13 @@ function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + enc
     if (!sec || sec === document.body) return;
     var tip = document.createElement("div");
     tip.className = "km-dl-tip";
-    tip.textContent = "Wystarczy kliknąć w kalendarz 🙂";
+    tip.textContent = "Wystarczy wybrać termin 🙂";
     document.body.appendChild(tip);
     function zoom() { return parseFloat(document.body.style.zoom) || 1; }
     /* dymek nie może nachodzić na widżet: znika, gdy kursor jest nad kalendarzem albo tak blisko,
        że napis (wyśrodkowany nad kursorem) wszedłby na jego obszar */
     function overCal(e) {
-      var ws = sec.querySelectorAll(".calendly-inline-widget");
+      var ws = sec.querySelectorAll(".km-kal-slot");
       if (!ws.length) return false;
       var tr = tip.getBoundingClientRect();
       var hw = tr.width / 2 + 8, th = tr.height + 34 * zoom() + 8;
@@ -2423,10 +2538,10 @@ function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + enc
       tip.style.top = (e.clientY / z - 34) + "px";
       tip.classList.add("is-on");
     });
-    /* nad samym kalendarzem (iframe Calendly) dymek znika — tam user już klika */
+    /* nad kartą rezerwacji dymek znika — tam user już klika */
     sec.addEventListener("mouseout", function (e) {
       var rt = e.relatedTarget;
-      if (!rt || !sec.contains(rt) || (rt.closest && rt.closest(".calendly-inline-widget"))) tip.classList.remove("is-on");
+      if (!rt || !sec.contains(rt) || (rt.closest && rt.closest(".km-kal-slot"))) tip.classList.remove("is-on");
     });
     sec.addEventListener("mouseleave", function () { tip.classList.remove("is-on"); });
   })();
@@ -2654,13 +2769,9 @@ function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + enc
         if (c && c.slug) window.location.href = kmUrl("case-study.html", c.slug);
       });
     }
-    cardRow.addEventListener("mouseenter", function () {
-      state.hover = true;
-      if (fill) fill.style.animationPlayState = "paused";
-    });
-    cardRow.addEventListener("mouseleave", function () {
-      state.hover = false;
-      if (fill) fill.style.animationPlayState = "";
+    kmStop(cardRow, function (s) {
+      state.hover = s;
+      if (fill) fill.style.animationPlayState = s ? "paused" : "";
     });
 
     var CASES = [
@@ -2954,23 +3065,29 @@ function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + enc
       if (el.children.length) return;
       if (!/^Zobacz wszystkie artyku/i.test((el.textContent || "").trim())) return;
       var btn = el.parentElement;
-      if (!btn || !/background-color/.test(btn.getAttribute("style") || "")) return;
+      if (!btn) return;
+      /* jeden wzór: na stronach usług był to sam napis, teraz ten sam przycisk co na stronie głównej */
+      if (!/background-color/.test(btn.getAttribute("style") || "") && btn.children.length === 1) {
+        btn.style.backgroundColor = "#3C00AB";
+        btn.style.padding = "18px 28px";
+        btn.style.cursor = "pointer";
+        el.style.color = "#FFFFFF";
+      }
+      if (!/background-color/.test(btn.getAttribute("style") || "")) return;
       btn.style.width = "fit-content";
       btn.style.alignSelf = "flex-start";
       btn.style.justifyContent = "flex-start";
     });
   })();
 
-  /* --- 4l. Calendly: kalendarz inline w sekcji terminów + popup z pływającego widżetu --- */
+  /* --- 4l. Rezerwacja rozmowy w sekcji terminów: karta z przyciskiem, kalendarz otwiera panel boczny (kmKalendarz) --- */
   (function () {
-    var CAL_URL = "https://calendly.com/krzysiek-quale/15min?hide_gdpr_banner=1";
     var targets = [];
     document.querySelectorAll(TXT).forEach(function (el) {
       if (el.children.length) return;
       if (/Tu pojawi się (widżet|kalendarz) rezerwacji/.test(el.textContent || "")) targets.push(el);
     });
     if (!targets.length) return;
-    var needScript = false;
     targets.forEach(function (el) {
       var float = el.closest('[data-pencil-name="div - float"]');
       el.style.display = "none";
@@ -2978,11 +3095,7 @@ function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + enc
         if (float._kmCal) return;
         float._kmCal = 1;
         float.style.cursor = "pointer";
-        float.addEventListener("click", function () {
-          if (window.Calendly) window.Calendly.initPopupWidget({ url: CAL_URL });
-          else window.open(CAL_URL, "_blank");
-        });
-        needScript = true;
+        float.addEventListener("click", kmKalendarz);
       } else {
         var box = el.parentElement || el;
         box.style.padding = isMob ? "0" : "0 0 24px 40px";
@@ -3001,20 +3114,21 @@ function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + enc
           }
         }
         var w = document.createElement("div");
-        w.className = "calendly-inline-widget";
-        w.setAttribute("data-url", CAL_URL);
-        w.setAttribute("data-resize", "true");
-        var h0 = Math.max((box.clientHeight || 0) - 24, 480);
-        w.style.cssText = "min-width:320px;height:700px;width:100%;";
+        w.className = "km-kal-slot";
+        w.innerHTML = '<svg class="km-kal-slot-ik" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>' +
+          '<p class="km-kal-slot-t">Bezpłatna rozmowa, 15\u00a0minut</p>' +
+          '<p class="km-kal-slot-p">Online. Wybierasz dzień i\u00a0godzinę bez opuszczania strony.</p>' +
+          '<button type="button" class="km-kal-slot-b">Wybierz termin<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>';
+        w.querySelector("button").addEventListener("click", kmKalendarz);
         box.appendChild(w);
-        /* dekoracja (zdjęcie z napisem „Miotk”) leży w rogu sekcji nad kalendarzem –
-           na desktopie kalendarz zaczyna się na prawo od niej, zamiast być przez nią zasłaniany */
+        box.style.height = "auto";
+        /* poza sekcją ze zdjęciem (Kontakt) karta zajmuje całą kolumnę, jak formularz nad nią */
+        if (!isMob && !box.closest('[data-pencil-name="Frame 676"]')) { box.style.padding = "0"; w.style.maxWidth = "none"; }
+        /* dekoracja (zdjęcie z napisem „Miotk”) leży w rogu sekcji: karta staje na prawo od niej.
+           getBoundingClientRect zwraca piksele ekranu (po body.zoom), a padding ustawiamy w pikselach projektu. */
         if (!isMob) {
           var frm = box.closest('[data-pencil-name="Frame 676"]');
           if (frm) {
-            /* getBoundingClientRect zwraca piksele ekranu (po body.zoom), a padding ustawiamy w pikselach projektu –
-               bez dzielenia przez skalę na oknach szerszych niż 1440 px kalendarz uciekał w prawo (2500 px: 772 zamiast 457 px),
-               a na węższych wchodził pod zdjęcie */
             var zc = parseFloat(document.body.style.zoom) || 1;
             var br = box.getBoundingClientRect(), right = 0;
             frm.querySelectorAll("div").forEach(function (d) {
@@ -3026,59 +3140,21 @@ function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + enc
               if (!d.querySelector("img") && st.backgroundImage === "none") return;
               right = Math.max(right, r.right - br.left);
             });
-            /* sam kalendarz (bez opisu) mieści się w ~420 px – na laptopach 1024–1366 też */
             right = right / zc;
-            if (right > 40 && br.width / zc - right > 420) {
-              box.style.paddingLeft = Math.round(right + 24) + "px";
-              /* w węższym miejscu sam kalendarz (bez opisu spotkania), żeby sekcja nie rosła o układ pionowy Calendly */
-              w.setAttribute("data-url", CAL_URL + "&hide_event_type_details=1");
-            }
+            if (right > 40 && br.width / zc - right > 420) box.style.paddingLeft = Math.round(right + 24) + "px";
           }
         }
-        /* panel z blur + Frame 676 rosną razem z widgetem, żeby Calendly mieścił się bez scrolla */
-        var panel = box.parentElement;
-        var frame = panel && panel.closest('[data-pencil-name="Frame 676"]');
-        if (panel && frame && getComputedStyle(panel).position === "absolute") {
-          var baseP = panel.offsetHeight;
-          var baseT = parseFloat(getComputedStyle(panel).top) || 0;
-          var baseF = frame.offsetHeight;
-          var sync = function () {
-            var extra = Math.max(0, w.offsetHeight - h0);
-            panel.style.height = (baseP + extra) + "px";
-            panel.style.top = (baseT - extra) + "px";
-            frame.style.height = (baseF + extra) + "px";
-          };
-          sync();
-          if (window.ResizeObserver) new ResizeObserver(sync).observe(w);
-        } else {
-          box.style.height = "auto";
-        }
-        needScript = true;
       }
     });
-    if (needScript && !document.querySelector('script[src*="assets.calendly.com"]')) {
-      var sc = document.createElement("script");
-      sc.src = "https://assets.calendly.com/assets/external/widget.js";
-      sc.async = true;
-      document.head.appendChild(sc);
-      var lk = document.createElement("link");
-      lk.rel = "stylesheet";
-      lk.href = "https://assets.calendly.com/assets/external/widget.css";
-      document.head.appendChild(lk);
-    }
   })();
 
-  /* --- 4l2. „Umów videorozmowę" — tekst/button otwiera Calendly --- */
+  /* --- 4l2. „Umów wideorozmowę" — tekst/button otwiera Calendly --- */
   (function () {
-    var CAL_URL = "https://calendly.com/krzysiek-quale/15min?hide_gdpr_banner=1";
-    function openCal() {
-      if (window.Calendly) window.Calendly.initPopupWidget({ url: CAL_URL });
-      else window.open(CAL_URL, "_blank");
-    }
+    var openCal = kmKalendarz;
     document.querySelectorAll(TXT).forEach(function (el) {
       if (el.children.length) return;
       var t = (el.textContent || "").replace(/ /g, " ").trim();
-      if (t !== "Umów videorozmowę") return;
+      if (!/^Umów [vw]ideorozmowę$/.test(t)) return;
       var btn = el.parentElement && el.parentElement.classList.contains("km-roll-btn") ? el.parentElement : el;
       if (btn._kmCal) return;
       btn._kmCal = 1;
@@ -3165,6 +3241,26 @@ function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + enc
         if (sgB) { sgB.style.flex = "0 0 auto"; sgB.style.height = "100%"; }
       } else {
         ctaP.appendChild(mail9);
+      }
+      /* komputer: zachęta po lewej, przyciski po prawej – szary pas nie stoi w połowie pusty */
+      if (!isMob && btnRow9 && h9) {
+        var lewa9 = document.createElement("div"), prawa9 = document.createElement("div");
+        lewa9.className = "km-cta-lewa";
+        prawa9.className = "km-cta-prawa";
+        lewa9.appendChild(h9);
+        var sub9b = wrap9.querySelector(".km-cta-sub");
+        if (sub9b) lewa9.appendChild(sub9b);
+        prawa9.appendChild(mail9);
+        prawa9.appendChild(btnRow9);
+        ctaP.appendChild(lewa9);
+        ctaP.appendChild(prawa9);
+        ctaP.classList.add("km-cta-dwa");
+        mail9.style.maxWidth = "none"; /* oba przyciski na całą prawą kolumnę, równej szerokości */
+        btnRow9.style.maxWidth = "none";
+        ctaP.style.flexDirection = "row";
+        ctaP.style.alignItems = "center";
+        ctaP.style.gap = "48px";
+        ctaP.style.padding = "36px 40px";
       }
     }
   })();
@@ -3262,6 +3358,12 @@ function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + enc
       if (d.children.length === 0 && /^Zobacz wszystkie artyku/i.test((d.textContent || "").replace(/\u00A0/g, " ").trim())) counters.push(d);
     });
     if (!cards.length && !counters.length) return;
+    /* Strony usług: generator wpisuje do HTML artykuły dobrane do usługi (narzedzia/strony/artykuly-uslug.json).
+       Zostają pierwsze także po odświeżeniu z arkusza; na stronie głównej dalej trzy najnowsze. */
+    var dobrane = /^\/(index\.html)?$/.test(location.pathname) ? [] : cards.map(function (c) {
+      var a = c.querySelector('a[href^="artykul-"]');
+      return a ? (/^artykul-(.+)\.html/.exec(a.getAttribute("href")) || [])[1] : "";
+    }).filter(Boolean);
     fetch("https://docs.google.com/spreadsheets/d/1sxqitjESZckLXDduOcaM3FIkbyvKlIe5VNhwG-dSYdw/export?format=csv&gid=0")
       .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.text(); })
       .then(function (text) {
@@ -3285,8 +3387,10 @@ function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + enc
           return full && a.slug ? kmUrl("artykul.html", a.slug) : (a.url || "");
         };
         arts = arts.filter(function (a) { return hrefOf(a); });
+        var moje = dobrane.map(function (s) { return arts.filter(function (a) { return a.slug === s; })[0]; }).filter(Boolean);
+        var wKartach = moje.concat(arts.filter(function (a) { return moje.indexOf(a) < 0; }));
         cards.forEach(function (card, i) {
-          var a = arts[i];
+          var a = wKartach[i];
           if (!a) { card.style.display = "none"; return; }
           /* karta 1:1 wg projektu (node yDQgI): meta mono · tytuł · zajawka · „Czytaj więcej →" */
           card.innerHTML = "";
@@ -3303,7 +3407,9 @@ function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + enc
           card.appendChild(glow);
           var meta = document.createElement("div");
           meta.textContent = (a.kategoria || "").toUpperCase() + "  ·  " + fmt(a.data) + "  ·  " + (a.czas_czytania || "5") + " MIN";
-          meta.setAttribute("style", "font-family:'Geist Mono',ui-monospace,monospace;font-size:11.5px;letter-spacing:1px;color:#9094A6;");
+          meta.setAttribute("style", /^\/(index\.html)?$/.test(location.pathname)
+            ? "font-family:'Geist Mono',ui-monospace,monospace;font-size:11.5px;letter-spacing:1px;color:#9094A6;"
+            : "font-family:'Geist Mono',ui-monospace,monospace;font-size:13px;line-height:18px;letter-spacing:1px;color:#6B6F82;");
           var tt = document.createElement("h3");
           tt.textContent = a.tytul || "";
           tt.setAttribute("style", "margin:0;font-family:Nexa,system-ui,sans-serif;font-weight:400;font-size:" + (document.body.classList.contains("km-mob") ? 18 : 19) + "px;line-height:1.3;color:#15172C;");
@@ -3442,22 +3548,7 @@ function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + enc
 
   /* --- 4p. Calendly popup dla buttonów „Umów…", mailto dla krzysiek@quale.agency, link quale.agency --- */
   (function () {
-    var CAL = "https://calendly.com/krzysiek-quale/15min?hide_gdpr_banner=1";
-    var calLoading = false;
-    function openCal() {
-      if (window.Calendly && window.Calendly.initPopupWidget) { window.Calendly.initPopupWidget({ url: CAL }); return; }
-      if (calLoading) return;
-      calLoading = true;
-      var l = document.createElement("link");
-      l.rel = "stylesheet";
-      l.href = "https://assets.calendly.com/assets/external/widget.css";
-      document.head.appendChild(l);
-      var sc = document.createElement("script");
-      sc.src = "https://assets.calendly.com/assets/external/widget.js";
-      sc.onload = function () { if (window.Calendly) window.Calendly.initPopupWidget({ url: CAL }); };
-      sc.onerror = function () { window.open(CAL, "_blank"); };
-      document.head.appendChild(sc);
-    }
+    var openCal = kmKalendarz;
     var NT = function (el) { return (el.textContent || "").replace(/\u00A0/g, " ").trim(); };
     function climb(d, test) {
       var b = d;
@@ -3491,7 +3582,7 @@ function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + enc
       setTimeout(kmScrollKalendarz, 400);
       setTimeout(kmScrollKalendarz, 1800);
     }
-    var RXCAL = /^(Umów się na rozmowę( online!?)?|Umów videorozmowę|Umów darmową rozmowę|Porozmawiajmy( o projekcie)?)$/;
+    var RXCAL = /^(Umów się na rozmowę( online!?)?|Umów [vw]ideorozmowę|Umów darmową rozmowę|Porozmawiajmy( o projekcie)?)$/;
     document.querySelectorAll("div, span, a").forEach(function (d) {
       if (d.children.length) return;
       if (/^H[1-6]$/.test(d.tagName) || parseFloat(getComputedStyle(d).fontSize) > 26) return;
@@ -3867,18 +3958,21 @@ function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + enc
     });
   })();
 
-  /* --- 4c. Dryfujący akcent na stronach usług: button „Umów się na rozmowę" → kontakt #kalendarz --- */
+  /* --- 4c. Dryfujący akcent na stronach usług: button „Umów się na rozmowę" → panel rezerwacji (kmKalendarz) --- */
   (function () {
     var OFFER_PAGE = /(^|\/)(badania-ux|strategia-w-biznesie|segmentacja-klientow|audyt-ux|konsultacje-i-mentoring|dyrektor-ux|wystapienia-i-szkolenia)\.html$/;
     var existing = document.querySelector('[data-pencil-name="div - float"]');
     if (existing) existing.style.display = "none";
+    /* Wyłączony 27.12.2026: przycisk stał pod przyklejonym nagłówkiem (wystawał z niego tylko 16-pikselowy pasek),
+       a odsunięty niżej zasłaniał treść. Ten sam przycisk jest stale w nagłówku. Żeby przywrócić, usuń tę linię. */
+    return;
     if (isMob || !OFFER_PAGE.test(location.pathname)) return;
     var float = document.createElement("div");
     float.className = "km-cal-cta is-hidden";
-    float.setAttribute("role", "link");
+    float.setAttribute("role", "button");
     float.textContent = "Umów się na rozmowę";
     document.body.appendChild(float);
-    float.addEventListener("click", function () { window.location.href = CONTACT + "#kalendarz"; });
+    float.addEventListener("click", kmKalendarz);
 
     var target = null;
     document.querySelectorAll(TXT).forEach(function (el) {
@@ -3906,9 +4000,68 @@ function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + enc
     syncFloat();
   })();
 
+  /* --- 4u. Strony usług: ruch w grafikach pierwszego widoku i na osi kroków (HTML w plikach stron, style: km-us-* w pen-fx.css) ---
+     Każda animacja gra raz, gdy element wejdzie w widok. Bez JS i przy ograniczonym ruchu wszystko stoi od razu na miejscu. */
+  (function () {
+    if (reduced || !("IntersectionObserver" in window)) return;
+    function raz(el, prog, fn) {
+      new IntersectionObserver(function (w, o) {
+        w.forEach(function (x) { if (x.isIntersecting) { o.disconnect(); fn(); } });
+      }, { threshold: prog }).observe(el);
+    }
+    /* segmentacja: kropki rozsypane po wykresie układają się w trzy segmenty */
+    var seg = document.querySelector(".km-us-fig--seg");
+    if (seg) {
+      var kropki = Array.prototype.slice.call(seg.querySelectorAll(".km-us-seg-k"));
+      kropki.forEach(function (k) {
+        var s = (k.getAttribute("data-s") || "").split(",");
+        k._kmCel = k.style.transform;
+        k._kmKolor = k.getAttribute("fill");
+        if (s.length === 2) k.style.transform = "translate(" + s[0] + "px," + s[1] + "px)";
+        k.style.fill = "#B9B6C9";
+      });
+      seg.classList.add("is-czeka");
+      raz(seg, 0.3, function () {
+        setTimeout(function () {
+          seg.classList.add("is-ruch");
+          void seg.offsetWidth;
+          seg.classList.remove("is-czeka");
+          kropki.forEach(function (k, i) { k.style.transitionDelay = (i * 7) + "ms"; k.style.transform = k._kmCel; k.style.fill = k._kmKolor; });
+        }, 650);
+      });
+    }
+    /* konsultacje: pytania klientów pojawiają się po kolei */
+    var pyt = document.querySelector(".km-us-fig--pyt");
+    if (pyt) {
+      pyt.classList.add("is-czeka");
+      raz(pyt, 0.4, function () {
+        Array.prototype.forEach.call(pyt.querySelectorAll("li"), function (li, i) { li.style.transitionDelay = (350 + i * 380) + "ms"; });
+        pyt.classList.add("is-ruch");
+        void pyt.offsetWidth;
+        pyt.classList.remove("is-czeka");
+      });
+    }
+    /* oś kroków (strategia i segmentacja): linia i numery zapalają się krok po kroku */
+    Array.prototype.forEach.call(document.querySelectorAll(".km-str-o, .km-us-os"), function (os) {
+      os.classList.add("km-os-czeka");
+      void os.offsetWidth;
+      os.classList.add("km-os-anim");
+      raz(os, isMob ? 0.2 : 0.5, function () {
+        Array.prototype.forEach.call(os.children, function (li, i) { setTimeout(function () { li.classList.add("km-os-juz"); }, i * 230); });
+      });
+    });
+  })();
+
   /* --- 5. Reveal przy scrollu --- */
   var main = document.querySelector('[data-pencil-name="main"]') || document.body;
-  var sections = Array.prototype.slice.call(main.children).filter(function (el) {
+  var sections = Array.prototype.slice.call(main.children);
+  /* Oferta: większość sekcji leży obok <main>, a nie w nim, więc jako jedyna strona nie miała wejść sekcji */
+  if (/(^|\/)uslugi\.html$/.test(location.pathname) && main.parentElement && main !== document.body) {
+    Array.prototype.forEach.call(main.parentElement.children, function (el) {
+      if (el !== main && el.tagName === "DIV" && !/km-nav-wrap/.test(el.className || "") && el.getAttribute("data-pencil-name") !== "Footer") sections.push(el);
+    });
+  }
+  sections = sections.filter(function (el) {
     return el.offsetHeight > 100;
   });
   var revealTargets = [];

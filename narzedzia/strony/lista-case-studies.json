@@ -1,5 +1,5 @@
 {
-  "_opis": "Karty na case-studies.html. Kolejność w pliku = kolejność na stronie, firmy ze znana_firma zawsze przed anonimowymi. wyrozniony: ciemny kafelek, miejsce na liście bez zmian. Projekt może mieć kilka celów i kilka branż (bez pola branze: branża z arkusza). Projekt z arkusza, którego tu nie ma, dostaje kartę z tytułem i zajawką.",
+  "_opis": "Karty na case-studies.html. Kolejność w pliku = kolejność na stronie, firmy ze znana_firma zawsze przed anonimowymi. miejsce: stałe miejsce na liście (2 = drugi kafelek), także dla projektu anonimowego. wyrozniony: ciemny kafelek (27.12.2026: nieużywany, wszystkie kafle wyglądają tak samo). Projekt może mieć kilka celów i kilka branż (bez pola branze: branża z arkusza). Projekt z arkusza, którego tu nie ma, dostaje kartę z tytułem i zajawką.",
   "cele": {
     "konwersja": "Zwiększyć konwersję",
     "nowy-rynek": "Wejść z nowym produktem lub do nowej grupy",
@@ -80,7 +80,7 @@
     {
       "slug": "zarzadzanie-ux-case-study-start-upu-finansowego",
       "klient": "Start-up fintech",
-      "wyrozniony": true,
+      "miejsce": 2,
       "cele": [
         "nowy-rynek",
         "przed-wdrozeniem",
