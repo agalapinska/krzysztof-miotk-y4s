@@ -229,11 +229,6 @@ function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + enc
         el.style.zoom = k / z;
       });
     }
-    /* Strona główna, sekcja z kalendarzem: podpis „Wystarczy kliknąć w kalendarz” wchodził pod plakietkę „Miotk” – odsuwamy go niżej. */
-    if (!isMob) {
-      var calTip = document.querySelector('[data-pencil-name="Wystarczy kliknąć w kalendarz"]');
-      if (calTip) calTip.style.marginTop = "28px";
-    }
     if (isMob) { kmMobilize(); document.body.classList.add("km-mob"); kmMobilizeWrap(); kmMobileNav(); if (isHome) kmHeroKolaz(); }
     fit();
     if (isMob) requestAnimationFrame(function () { kmMobilizeWrap(); });
@@ -2500,50 +2495,6 @@ function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + enc
       });
       b.addEventListener("mouseleave", function () { tip.classList.remove("is-on"); });
     });
-  })();
-
-  /* --- 4g2. Tooltip przy kursorze nad sekcją „Wybierz termin w kalendarzu i pogadajmy!" --- */
-  (function () {
-    if (isMob) return;
-    var head = null;
-    document.querySelectorAll(TXT).forEach(function (el) {
-      if (!head && el.children.length === 0 && /^Wybierz termin w kalendarzu/.test((el.textContent || "").replace(/ /g, " ").trim())) head = el;
-    });
-    if (!head) return;
-    var sec = head.parentElement;
-    while (sec && sec !== document.body && !sec.querySelector('[data-pencil-name="Frame 676"]')) sec = sec.parentElement;
-    if (!sec || sec === document.body) return;
-    var tip = document.createElement("div");
-    tip.className = "km-dl-tip";
-    tip.textContent = "Wystarczy wybrać termin 🙂";
-    document.body.appendChild(tip);
-    function zoom() { return parseFloat(document.body.style.zoom) || 1; }
-    /* dymek nie może nachodzić na widżet: znika, gdy kursor jest nad kalendarzem albo tak blisko,
-       że napis (wyśrodkowany nad kursorem) wszedłby na jego obszar */
-    function overCal(e) {
-      var ws = sec.querySelectorAll(".km-kal-slot");
-      if (!ws.length) return false;
-      var tr = tip.getBoundingClientRect();
-      var hw = tr.width / 2 + 8, th = tr.height + 34 * zoom() + 8;
-      for (var i = 0; i < ws.length; i++) {
-        var r = ws[i].getBoundingClientRect();
-        if (e.clientX > r.left - hw && e.clientX < r.right + hw && e.clientY > r.top - 8 && e.clientY < r.bottom + th) return true;
-      }
-      return false;
-    }
-    sec.addEventListener("mousemove", function (e) {
-      if (overCal(e)) { tip.classList.remove("is-on"); return; }
-      var z = zoom();
-      tip.style.left = (e.clientX / z) + "px";
-      tip.style.top = (e.clientY / z - 34) + "px";
-      tip.classList.add("is-on");
-    });
-    /* nad kartą rezerwacji dymek znika — tam user już klika */
-    sec.addEventListener("mouseout", function (e) {
-      var rt = e.relatedTarget;
-      if (!rt || !sec.contains(rt) || (rt.closest && rt.closest(".km-kal-slot"))) tip.classList.remove("is-on");
-    });
-    sec.addEventListener("mouseleave", function () { tip.classList.remove("is-on"); });
   })();
 
   /* --- 4h. Newsletter: działający input + zapis --- */
