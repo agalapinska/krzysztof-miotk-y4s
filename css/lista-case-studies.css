@@ -6,8 +6,8 @@
 .cs [hidden]{display:none!important}
 .cs button{font-family:inherit;border-radius:0;cursor:pointer;margin:0}
 .cs :focus-visible{outline:3px solid #5205E7;outline-offset:2px}
-/* pytanie nad filtrem jest etykietą, nie tytułem sekcji: pierwszy projekt ma być widać bez przewijania */
-.cs h2{font:500 16px/24px Inter,system-ui,sans-serif;color:#585B6E;margin:0 0 10px}
+/* pytanie nad filtrem: mały nagłówek w kroju nagłówków (Nexa), żeby pierwszy projekt było widać bez przewijania */
+.cs h2{font:400 20px/27px Nexa,system-ui,sans-serif;color:#15172C;margin:0 0 12px}
 .cs-goals{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 .cs-goals button{display:flex;flex-direction:column;justify-content:space-between;gap:4px;min-height:64px;padding:12px 18px;text-align:left;background:#FFF;border:1px solid #D4D0F8;color:#15172C;font-size:16px;line-height:21px;font-weight:500}
 .cs-goals small{font-size:14px;line-height:20px;font-weight:400;color:#585B6E}

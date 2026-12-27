@@ -911,7 +911,7 @@ function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + enc
          Idzie pierwszy, a strzałki przechodzą potem po pozostałych. Etykieta i napis przycisku zmieniają się razem z nim. */
       var chipLeaf = null;
       panel.querySelectorAll("div").forEach(function (d) {
-        if (!chipLeaf && d.children.length === 0 && /^(CASE STUDY|WIDEO)$/.test(N5(d.textContent))) chipLeaf = d;
+        if (!chipLeaf && d.children.length === 0 && /^(CASE STUDY|ARTYKUŁ|WIDEO)$/.test(N5(d.textContent))) chipLeaf = d;
       });
       var a0 = title && title.querySelector("a[href]"), h0 = a0 ? a0.getAttribute("href") : "";
       var slug0 = (/case-study-(.+)\.html$/.exec(h0) || [])[1];
@@ -3958,18 +3958,19 @@ function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + enc
     });
   })();
 
-  /* --- 4c. Dryfujący akcent na stronach usług: button „Umów się na rozmowę" → panel rezerwacji (kmKalendarz) --- */
+  /* --- 4c. Dryfujący akcent na stronach usług: button „Umów się na rozmowę" → panel rezerwacji (kmKalendarz) ---
+     Przypięty w prawym dolnym rogu (decyzja Krzysztofa 27.12.2026). Wcześniej stał u góry, pod przyklejonym nagłówkiem,
+     i wystawał z niego tylko wąski pasek. Widać go od końca pierwszego widoku do sekcji opinii. --- */
   (function () {
     var OFFER_PAGE = /(^|\/)(badania-ux|strategia-w-biznesie|segmentacja-klientow|audyt-ux|konsultacje-i-mentoring|dyrektor-ux|wystapienia-i-szkolenia)\.html$/;
     var existing = document.querySelector('[data-pencil-name="div - float"]');
     if (existing) existing.style.display = "none";
-    /* Wyłączony 27.12.2026: przycisk stał pod przyklejonym nagłówkiem (wystawał z niego tylko 16-pikselowy pasek),
-       a odsunięty niżej zasłaniał treść. Ten sam przycisk jest stale w nagłówku. Żeby przywrócić, usuń tę linię. */
-    return;
     if (isMob || !OFFER_PAGE.test(location.pathname)) return;
     var float = document.createElement("div");
     float.className = "km-cal-cta is-hidden";
     float.setAttribute("role", "button");
+    float.setAttribute("tabindex", "0");
+    float.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") kmKalendarz(e); });
     float.textContent = "Umów się na rozmowę";
     document.body.appendChild(float);
     float.addEventListener("click", kmKalendarz);
@@ -3990,7 +3991,7 @@ function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + enc
     function syncFloat() {
       var f = float.getBoundingClientRect();
       var afterHero = true;
-      if (hero) afterHero = hero.getBoundingClientRect().bottom < Math.max(f.top, 60);
+      if (hero) afterHero = hero.getBoundingClientRect().bottom < 110; /* pierwszy widok z własnymi przyciskami schował się pod nagłówkiem */
       var beforeEnd = true;
       if (target) beforeEnd = target.getBoundingClientRect().top > f.bottom + 40;
       float.classList.toggle("is-hidden", !(afterHero && beforeEnd));

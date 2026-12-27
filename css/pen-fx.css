@@ -132,12 +132,13 @@ body { overflow-x: clip; }
 
 /* Dryfujący button „Umów się na rozmowę" (strony usług, desktop) */
 .km-cal-cta {
-  position: fixed; top: 80px; right: 40px; z-index: 70; cursor: pointer;
-  background: rgba(255, 255, 255, .82); backdrop-filter: blur(6px);
+  position: fixed; bottom: 32px; right: 40px; z-index: 70; cursor: pointer;
+  background: rgba(255, 255, 255, .94); backdrop-filter: blur(6px);
+  box-shadow: 0 8px 28px rgba(21, 23, 44, .12);
   color: #1D0055; font-family: Inter, system-ui, sans-serif;
-  font-size: 16px; font-weight: 300; letter-spacing: -0.1px; line-height: 1;
+  font-size: 16px; font-weight: 400; letter-spacing: -0.1px; line-height: 1;
   padding: 14px 22px; white-space: nowrap;
-  transition: opacity .35s ease, transform .35s ease;
+  transition: opacity .35s ease, transform .35s ease, visibility 0s;
 }
 .km-cal-cta::after {
   content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1.5px;
@@ -149,7 +150,9 @@ body { overflow-x: clip; }
   pointer-events: none;
 }
 .km-cal-cta:hover::after { animation: km-metal-spin 2.6s linear infinite; }
-.km-cal-cta.is-hidden { opacity: 0; transform: translateY(-14px); pointer-events: none; }
+.km-cal-cta.is-hidden { opacity: 0; transform: translateY(14px); pointer-events: none; visibility: hidden; transition: opacity .35s ease, transform .35s ease, visibility 0s linear .35s; }
+.km-cal-cta:focus-visible { outline: 2px solid #5205E7; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .km-cal-cta, .km-cal-cta.is-hidden { transition: none; transform: none; } }
 
 /* (stary pływający widżet — zostawione dla wstecznej zgodności) */
 .km-cal-float {
@@ -816,7 +819,7 @@ body:not(.km-mob) .km-us-fig--gdy { grid-row: 2 / span 2; height: auto; margin-b
 .km-us-os li::before { content: ""; position: absolute; left: 44px; right: -24px; top: 21px; height: 2px; background: #C9C3F5; }
 .km-us-os li:last-child::before { display: none; }
 .km-us-nr { position: relative; display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; margin-bottom: 20px; background: #15172C; color: #fff; font: 500 17px/24px "Geist Mono", ui-monospace, monospace; }
-.km-us-os h3 { font: 400 22px/27px Nexa, system-ui, sans-serif; color: #15172C; margin-bottom: 8px; text-wrap: balance; }
+.km-us-os h3 { font: 400 24px/28px Nexa, system-ui, sans-serif; color: #15172C; margin-bottom: 8px; text-wrap: balance; }
 .km-us-os p { font: 400 16px/25px Inter, system-ui, sans-serif; color: #3A3D52; }
 /* linia osi rysuje się krok po kroku, gdy oś wejdzie w widok (także na stronie strategii); tekst jest czytelny od razu */
 .km-os-anim > li::before { transform-origin: 0 50%; transition: transform .32s ease .08s; }
@@ -876,7 +879,8 @@ body:not(.km-mob) .km-kontakt-uslugi [data-pencil-name="Frame 727"] > [data-penc
 body:not(.km-mob) [data-pencil-name="Frame 690"] > [data-pencil-name="Start/Kontakt"],
 body:not(.km-mob) [data-pencil-name="Breadcrumb"] > * { font-size: 17px !important; line-height: 28px !important; }
 /* tytuł strony na telefonie: ta sama grubość co hasło na stronie głównej */
-body.km-mob h1[data-pencil-name^="Wsparcie UX dopasowane"] { font-weight: 700 !important; }
+body.km-mob h1[data-pencil-name^="Wsparcie UX dopasowane"],
+body.km-mob h1[data-pencil-name="H1"]:not([data-pencil-name="Artykuł Header"] *) { font-weight: 700 !important; } /* tytuły stron i list jak hasło na głównej; tytuły artykułów i case studies zostają 400 */
 /* linki w treści artykułów i case studies: fiolet strony zamiast niebieskiego przeglądarki (:where = nie nadpisuje linków, które mają własny styl) */
 :where([data-pencil-name="Artykuł Body"]) a { color: #5205E7; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1.5px; }
 :where([data-pencil-name="Artykuł Body"]) a:where(:hover, :focus-visible) { color: #3C00AB; }
