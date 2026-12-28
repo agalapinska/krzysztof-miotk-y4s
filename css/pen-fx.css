@@ -941,3 +941,64 @@ body:not(.km-mob) .km-kal-fr { height: 420px !important; }
 body:not(.km-mob) .km-kal-fr-w { top: auto !important; bottom: -11px !important; height: 420px !important; padding: 0 !important; backdrop-filter: none !important; }
 body:not(.km-mob) .km-kal-fr-b { background: transparent !important; padding: 0 !important; align-items: flex-end !important; justify-content: flex-end !important; }
 body:not(.km-mob) .km-kal-fr-b .km-kal-slot { width: 680px; max-width: 680px; }
+
+/* ===== Wystąpienia (28.12.2026): strona dla organizatorów konferencji ===== */
+.km-wy-rzad { display: flex; flex-wrap: wrap; gap: 16px; }
+.km-wy-btn, .km-us a.km-wy-btn { display: inline-flex; align-items: center; justify-content: center; gap: 12px; padding: 17px 28px; border: 1px solid #5205E7; border-radius: 0; background: #5205E7; color: #fff; font: 600 17px/24px Inter, system-ui, sans-serif; text-decoration: none; cursor: pointer; transition: background-color .18s ease, border-color .18s ease; }
+.km-wy-btn:hover, .km-us a.km-wy-btn:hover { background: #3C00AB; border-color: #3C00AB; color: #fff; }
+.km-wy-btn.km-wy-btn--2, .km-us a.km-wy-btn--2 { background: #fff; border-color: #D0D0D9; color: #15172C; }
+.km-wy-btn.km-wy-btn--2:hover, .km-us a.km-wy-btn--2:hover { background: #F6F4FD; border-color: #5205E7; color: #15172C; }
+.km-wy-btn:focus-visible { outline: 2px solid #5205E7; outline-offset: 3px; }
+.km-us.km-wy-opinia { padding: 48px 100px 72px; }
+.km-wy-opinia blockquote { margin: 0; padding: 4px 0 4px 32px; border-left: 4px solid #5205E7; max-width: 1040px; }
+.km-us.km-wy-opinia p { font: 400 28px/40px Nexa, system-ui, sans-serif; color: #15172C; }
+.km-wy-opinia strong { font-weight: 700; }
+.km-wy-opinia footer { margin-top: 20px; font: 600 17px/26px Inter, system-ui, sans-serif; color: #15172C; }
+.km-wy-opinia footer span { display: block; font-weight: 400; color: #585B6E; }
+.km-us.km-wy-sceny { padding: 64px 100px; background: #F6F4FD; }
+.km-wy-sceny section { display: grid; grid-template-columns: 300px 1fr; gap: 72px; align-items: start; }
+.km-us p.km-wy-liczba { font: 700 72px/76px Nexa, system-ui, sans-serif; color: #5205E7; margin-bottom: 8px; white-space: nowrap; }
+.km-wy-liczba span { font-size: 28px; font-weight: 400; color: #15172C; }
+.km-us.km-wy-sceny ul { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-top: 28px; }
+.km-us.km-wy-sceny li { font-weight: 600; color: #15172C; }
+.km-wy-sceny li span { display: block; font-weight: 400; font-size: 16px; color: #585B6E; }
+.km-us.km-wy-wideo { padding: 96px 100px; }
+.km-wy-wideo section { display: grid; grid-template-columns: 720px 1fr; gap: 60px; align-items: center; }
+.km-wy-kadr { position: relative; display: block; }
+.km-wy-kadr img { display: block; width: 100%; height: auto; }
+.km-wy-play { position: absolute; left: 0; bottom: 0; width: 84px; height: 84px; display: flex; align-items: center; justify-content: center; background: #5205E7; color: #fff; transition: background-color .18s ease; }
+.km-wy-kadr:hover .km-wy-play { background: #3C00AB; }
+.km-us.km-wy-wideo h2 + p { margin: 16px 0 28px; }
+.km-us.km-wy-tematy { padding: 88px 100px 96px; background: #F9F9FB; }
+.km-us p.km-wy-pod { margin-top: 16px; max-width: 760px; font-size: 20px; line-height: 32px; }
+.km-us.km-wy-tematy ul { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 40px; }
+.km-wy-tematy li { display: flex; flex-direction: column; }
+.km-us.km-wy-tematy li { padding: 32px; background: #fff; border: 1px solid #D4D0F8; }
+.km-us.km-wy-tematy li > p.km-us-l { color: #5205E7; font: 500 14px/20px "Geist Mono", ui-monospace, monospace; }
+.km-us.km-wy-tematy h3 { margin: 12px 0; }
+.km-us dl { margin: 0; }
+.km-us.km-wy-tematy dl { margin-top: auto; padding-top: 24px; }
+.km-us dl > div { display: grid; grid-template-columns: 120px 1fr; gap: 16px; padding: 12px 0; border-top: 1px solid #E4E2F3; font: 400 17px/26px Inter, system-ui, sans-serif; }
+.km-us dt { color: #585B6E; }
+.km-us dd { margin: 0; color: #15172C; text-wrap: pretty; }
+.km-us.km-wy-org { padding: 88px 100px; background: #F6F4FD; }
+.km-wy-org section { display: grid; grid-template-columns: 1fr 380px; gap: 80px; align-items: start; }
+.km-wy-org section > img { display: block; width: 100%; height: auto; }
+.km-us.km-wy-org dl { margin: 28px 0 36px; }
+.km-us.km-wy-org dl > div { border-color: #D4D0F8; }
+.km-us.km-wy-org #wy-bio p { margin-top: 12px; }
+.km-wy-org .km-wy-rzad { margin-top: 28px; }
+.km-us.km-wy-szkol { padding: 96px 100px; }
+body.km-mob .km-wy-rzad { width: 100%; flex-direction: column; }
+body.km-mob .km-us.km-wy-opinia { padding: 32px 20px 48px; }
+body.km-mob .km-wy-opinia blockquote { padding-left: 20px; }
+body.km-mob .km-us.km-wy-opinia p { font-size: 22px; line-height: 32px; }
+body.km-mob .km-us:is(.km-wy-sceny, .km-wy-wideo, .km-wy-tematy, .km-wy-org, .km-wy-szkol) { padding: 56px 20px; }
+body.km-mob :is(.km-wy-sceny, .km-wy-wideo, .km-wy-org) section { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+body.km-mob .km-us.km-wy-sceny ul { grid-template-columns: 1fr 1fr; gap: 20px 16px; }
+body.km-mob .km-us.km-wy-tematy ul { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+body.km-mob .km-us.km-wy-tematy li { padding: 24px 20px; }
+body.km-mob .km-us dl > div { grid-template-columns: 1fr; gap: 2px; }
+body.km-mob .km-wy-play { width: 64px; height: 64px; }
+.km-us.km-wy-sceny .km-wy-inne { margin-top: 32px; padding-top: 20px; border-top: 1px solid #D4D0F8; }
+.km-wy-inne strong { font-weight: 600; color: #15172C; }

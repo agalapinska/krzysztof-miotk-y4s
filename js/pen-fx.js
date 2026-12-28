@@ -616,7 +616,7 @@ function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + enc
       [/^Zadbaj o strategię/, "64px 20px", "40px"],
       [/^Od pytania biznesowego/, "40px 20px", "24px"],
       [/^Jak wygląda współpraca/, "56px 20px", "70px"],
-      [/^Co mówią klienci/, "40px 20px", "40px"],
+      [/^(Co mówią klienci|Opinie po wystąpieniach)/, "40px 20px", "40px"],
       [/^Zobacz demo raportu/, "64px 20px", "40px"],
       [/^Raporty i artykuły$/, "0px", "0px"],
       [/^Kilka historii/, "40px 20px", "12px"],
@@ -2274,7 +2274,8 @@ function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + enc
       "segmentacja-klientow": ["Hailey Griffiths", "Jan Wyrwiński"],
       "audyt-ux": ["Sylwia Polańska", "Justyna Żerańska"],
       "dyrektor-ux": ["Jarek Piotrowski", "Karolina Kozłowska"],
-      "konsultacje-i-mentoring": ["Jan Wyrwiński", "Jarek Piotrowski"]
+      "konsultacje-i-mentoring": ["Jan Wyrwiński", "Jarek Piotrowski"],
+      "wystapienia-i-szkolenia": ["Kamil Leśniak", "Marta Turek", "Bartek Olejniczak", "Paulina Ołtusek"]
     }[location.pathname.split("/").pop().replace(/\.html$/, "")];
     if (pierwsze) {
       OPS = pierwsze.map(function (n) { return OPS.filter(function (o) { return o.name === n; })[0]; }).filter(Boolean)
@@ -2282,7 +2283,7 @@ function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + enc
     }
     var head = null;
     document.querySelectorAll(TXT).forEach(function (el) {
-      if (!head && el.children.length === 0 && (el.textContent || "").trim() === "Co mówią klienci") head = el;
+      if (!head && el.children.length === 0 && /^(Co mówią klienci|Opinie po wystąpieniach)$/.test((el.textContent || "").trim())) head = el;
     });
     if (!head) return;
     var scope = head.parentElement;
@@ -2328,7 +2329,7 @@ function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + enc
   (function () {
     var head = null;
     document.querySelectorAll(TXT).forEach(function (el) {
-      if (!head && el.children.length === 0 && (el.textContent || "").trim() === "Co mówią klienci") head = el;
+      if (!head && el.children.length === 0 && /^(Co mówią klienci|Opinie po wystąpieniach)$/.test((el.textContent || "").trim())) head = el;
     });
     if (!head) return;
     var scope = head.parentElement;
@@ -3919,7 +3920,7 @@ function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + enc
 
     var target = null;
     document.querySelectorAll(TXT).forEach(function (el) {
-      if (!target && el.children.length === 0 && (el.textContent || "").trim() === "Co mówią klienci") target = el;
+      if (!target && el.children.length === 0 && /^(Co mówią klienci|Opinie po wystąpieniach)$/.test((el.textContent || "").trim())) target = el;
     });
     if (target) {
       var sec = target;
