@@ -1,4 +1,5 @@
 User-agent: *
+Disallow: /pliki-maile/
 Allow: /
 
 Sitemap: https://krzysztofmiotk.pl/sitemap.xml
