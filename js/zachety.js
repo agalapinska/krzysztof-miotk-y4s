@@ -13,9 +13,8 @@
      GitHub Pages trzyma pliki w przeglądarce 10 minut, więc zmiana dotrze do wszystkich bez podbijania ?v=. */
   var ZACHETY = {
     raport: {
-      /* Nie włączać, dopóki mail z automatyzacji w Senderze nie wysyła skróconego raportu noo.ma pod działającym linkiem
-         i testowy zapis tego nie potwierdzi (stan 28.12.2026: skrót PDF jeszcze w przygotowaniu, nie leży na stronie). */
-      WLACZONE: false,
+      /* Włączone 28.12.2026: link w mailu z automatyzacji Noo.ma podmieniony na nowy skrót i przetestowany. */
+      WLACZONE: true,
       /* Sender: formularz „Raport UX/UI - Noo.ma - KrzysztofMiotk.pl” → grupy „LM: Raport UX/UI Noo.ma” i „Pobrał Lead Magnet”
          → automatyzacja „Raport UX/UI - Noo.ma - KrzysztofMiotk.pl Workflow” (mail o skróconym raporcie noo.ma).
          Formularz „Raport Audyt UX” (dLg6E4) uruchamia automatyzację „Lead Magnet - Audyt UX”, której mail mówi o raporcie O.W.C.A.,
