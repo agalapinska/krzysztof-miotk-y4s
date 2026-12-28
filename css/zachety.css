@@ -1,0 +1,139 @@
+/* Zachęty przy dolnej krawędzi (js/zachety.js): dymek z przykładowym raportem albo z newsletterem.
+   Plik ładuje js/zachety.js (ten sam ?v=), tylko gdy dymek ma się pokazać.
+   Dymek wisi na <html>, poza <body> (body ma zoom), więc wymiary są w zwykłych pikselach ekranu.
+   Wejście i chowanie: tylko transform i przezroczystość, bez przesuwania układu strony (CLS). */
+.km-zach, .km-zach * { box-sizing: border-box; }
+.km-zach [hidden] { display: none !important; }
+.km-zach {
+  position: fixed; z-index: 2147481000; /* nad stroną i menu, pod panelem kalendarza (.km-kal) i banerem Cookiebota */
+  right: 24px; bottom: calc(var(--km-zach-b, 24px) + env(safe-area-inset-bottom, 0px));
+  width: var(--km-zach-w, 360px); max-width: calc(100vw - 20px); /* --km-zach-w: margines obok kolumny artykułu (js) */
+  translate: 0 calc(-1 * var(--km-zach-kb, 0px)); /* nad klawiaturą ekranową */
+  font: 400 14px/20px Inter, system-ui, sans-serif; color: #3A3D52; text-align: left;
+  -webkit-text-size-adjust: 100%; text-size-adjust: 100%;
+}
+.km-zach-k {
+  position: relative; padding: 18px;
+  background: rgba(255, 255, 255, .97);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  box-shadow: 0 22px 50px -22px rgba(13, 0, 51, .5), 0 2px 10px rgba(21, 23, 44, .07);
+  transition: opacity .3s ease, transform .3s cubic-bezier(.2, .8, .2, 1), visibility 0s linear 0s;
+}
+/* obwódka jak przy pływającym „Umów się na rozmowę” (.km-cal-cta) */
+.km-zach-k::before {
+  content: ""; position: absolute; inset: 0; padding: 1.5px; pointer-events: none;
+  background: conic-gradient(from 200deg,
+    rgba(82, 5, 231, .2), rgba(163, 153, 253, .95) 18%, rgba(82, 5, 231, .32) 40%,
+    rgba(226, 220, 255, .95) 62%, rgba(120, 60, 245, .42) 82%, rgba(82, 5, 231, .2));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+}
+.km-zach.is-schowany .km-zach-k {
+  opacity: 0; transform: translateY(22px); visibility: hidden; pointer-events: none;
+  transition: opacity .25s ease, transform .25s ease, visibility 0s linear .25s;
+}
+/* panel kalendarza, baner Cookiebota otwarty ponownie: dymek znika na ten czas */
+html.km-kal-otwarty .km-zach, .km-zach.is-cb { visibility: hidden; }
+/* otwarte menu na telefonie (osobna reguła: przeglądarka bez :has() pominie tylko ją) */
+html:has(.km-mobnav.is-open) .km-zach { visibility: hidden; }
+
+/* nagłówek: ikona, pytanie, opis, przycisk */
+.km-zach-g { display: grid; grid-template-columns: 44px minmax(0, 1fr); column-gap: 14px; row-gap: 4px; align-items: start; padding-right: 28px; }
+.km-zach-ik { grid-row: 1 / span 3; width: 44px; height: 44px; perspective: 240px; }
+.km-zach-ik svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.km-zach .km-zach-t { grid-column: 2; margin: 0; font: 400 19px/24px Nexa, system-ui, sans-serif; letter-spacing: -.1px; color: #15172C; text-wrap: balance; }
+.km-zach .km-zach-p { grid-column: 2; margin: 0; color: #585B6E; text-wrap: pretty; }
+.km-zach-o {
+  grid-column: 2; justify-self: start; margin-top: 8px;
+  display: inline-flex; align-items: center; gap: 8px; min-height: 38px; padding: 8px 12px 8px 14px;
+  border: 0; border-radius: 0; background: #5205E7; color: #fff; cursor: pointer;
+  font: 500 14px/20px Inter, system-ui, sans-serif; white-space: nowrap;
+  transition: background-color .2s ease;
+}
+.km-zach-o svg { flex: none; transition: transform .2s ease; }
+.km-zach-o:hover { background: #3C00AB; }
+.km-zach-o:hover svg { transform: translateX(3px); }
+/* cały zwinięty dymek klika się jak ten przycisk (większy cel na telefonie); krzyżyk leży nad nim */
+.km-zach-o::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+.km-zach.is-rozwiniety .km-zach-o { display: none; }
+.km-zach-x {
+  position: absolute; top: 4px; right: 4px; z-index: 2;
+  display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0;
+  border: 0; border-radius: 0; background: transparent; color: #585B6E; cursor: pointer;
+  transition: background-color .2s ease, color .2s ease;
+}
+.km-zach-x:hover { background: #F2F2F7; color: #15172C; }
+.km-zach :focus-visible { outline: 3px solid #5205E7; outline-offset: 2px; }
+
+/* formularz po kliknięciu */
+.km-zach-d { position: relative; }
+.km-zach.is-rozwiniety .km-zach-d { margin-top: 14px; }
+.km-zach-l { display: block; margin-bottom: 6px; font: 500 13px/18px Inter, system-ui, sans-serif; color: #15172C; }
+.km-zach-r { display: flex; gap: 8px; }
+.km-zach-i {
+  flex: 1 1 auto; min-width: 0; height: 44px; margin: 0; padding: 0 12px;
+  border: 1px solid #B9B6C9; border-radius: 0; background: #fff; color: #15172C;
+  font: 400 16px/20px Inter, system-ui, sans-serif; /* 16 px: iPhone nie powiększa strony przy wpisywaniu */
+}
+.km-zach-i::placeholder { color: #8C8EA0; opacity: 1; }
+/* fokus pola jak w formularzu kontaktowym (.km-kbox): fioletowa ramka i poświata zamiast grubej obwódki */
+.km-zach .km-zach-i:focus, .km-zach .km-zach-i:focus-visible { outline: none; border-color: #5205E7; box-shadow: 0 0 0 1px #5205E7, 0 0 0 4px rgba(82, 5, 231, .16); }
+.km-zach-i[aria-invalid="true"] { border-color: #C2185B; }
+.km-zach .km-zach-i[aria-invalid="true"]:focus { border-color: #C2185B; box-shadow: 0 0 0 1px #C2185B, 0 0 0 4px rgba(194, 24, 91, .14); }
+.km-zach-b {
+  flex: none; height: 44px; margin: 0; padding: 0 16px; border: 0; border-radius: 0;
+  background: #5205E7; color: #fff; cursor: pointer; font: 500 15px/20px Inter, system-ui, sans-serif; white-space: nowrap;
+  transition: background-color .2s ease;
+}
+.km-zach-b:hover { background: #3C00AB; }
+.km-zach-b[aria-disabled="true"] { opacity: .7; cursor: progress; }
+/* miejsce na komunikat o błędzie jest zarezerwowane (jedna linia): błąd po odpowiedzi Sendera nie zmienia wysokości dymka */
+.km-zach .km-zach-err { margin: 4px 0 0; min-height: 18px; font-size: 13px; line-height: 18px; color: #C2185B; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.km-zach .km-zach-z { margin: 4px 0 0; font-size: 12.5px; line-height: 18px; color: #585B6E; text-wrap: pretty; }
+.km-zach-z a { color: #5205E7; text-decoration: underline; text-underline-offset: 2px; }
+/* podziękowanie na miejscu formularza (formularz zostaje niewidoczny, więc dymek nie zmienia wysokości) */
+.km-zach .km-zach-ok { position: absolute; left: 0; right: 0; top: 0; margin: 0; font-size: 15px; line-height: 22px; color: #15172C; }
+.km-zach .km-zach-ok:not(:empty) { bottom: 0; display: flex; align-items: center; padding: 12px 14px; background: #F6F4FD; }
+.km-zach.is-gotowe .km-zach-f { visibility: hidden; }
+.km-zach-ok:focus { outline: none; }
+
+/* ikona: raport obraca się, list wysuwa się z koperty; trzy razy i spokój */
+.km-zach--raport .km-zach-ik svg { transform-origin: 50% 50%; animation: km-zach-obrot 6s ease-in-out .9s 3; }
+@keyframes km-zach-obrot {
+  0%, 62% { transform: rotateY(0deg); }
+  84% { transform: rotateY(190deg); }
+  94% { transform: rotateY(352deg); }
+  100% { transform: rotateY(360deg); }
+}
+.km-zach--newsletter .km-zach-list { transform-box: fill-box; animation: km-zach-list 3.6s ease-in-out .9s 4; }
+@keyframes km-zach-list {
+  0%, 55%, 100% { transform: translateY(0); }
+  72% { transform: translateY(-5px); }
+}
+
+/* telefon: niski pasek (ikona, pytanie, „Chcę raport →”), opis i formularz dopiero po dotknięciu */
+@media (max-width: 640px) {
+  .km-zach { left: var(--km-zach-l, 10px); right: 10px; bottom: calc(var(--km-zach-b, 10px) + env(safe-area-inset-bottom, 0px)); width: auto; max-width: none; }
+  .km-zach-k { padding: 10px 12px; }
+  .km-zach-g { grid-template-columns: 34px minmax(0, 1fr); column-gap: 10px; row-gap: 2px; align-items: center; padding-right: 34px; }
+  .km-zach-ik { grid-row: 1 / span 2; width: 34px; height: 34px; }
+  .km-zach .km-zach-t { font-size: 15px; line-height: 19px; }
+  .km-zach .km-zach-p { display: none; }
+  .km-zach-o { margin: 0; min-height: 0; padding: 0; gap: 4px; background: none; color: #5205E7; }
+  .km-zach-o:hover { background: none; }
+  .km-zach-o svg { width: 16px; height: 16px; }
+  .km-zach-x { top: 50%; right: 0; margin-top: -22px; }
+  .km-zach.is-rozwiniety .km-zach-x { top: 0; margin-top: 0; }
+  .km-zach.is-rozwiniety .km-zach-ik { grid-row: 1; }
+  .km-zach.is-rozwiniety .km-zach-p { display: block; grid-column: 1 / -1; margin-top: 8px; }
+  .km-zach.is-rozwiniety .km-zach-d { margin-top: 10px; }
+  .km-zach-b { padding: 0 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .km-zach-k, .km-zach.is-schowany .km-zach-k { transition: none; transform: none; }
+  .km-zach-ik svg, .km-zach-list { animation: none !important; }
+  .km-zach-o svg { transition: none; }
+}
+@media (forced-colors: active) { .km-zach-k { border: 1px solid CanvasText; } }
+@media print { .km-zach { display: none !important; } }
