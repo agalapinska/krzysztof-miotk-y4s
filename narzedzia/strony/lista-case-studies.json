@@ -175,6 +175,18 @@
       "dopisek": "i miejsca, w których warto promować książki",
       "tytul": "Badania UX dla księgarni online",
       "wyzwanie": "Księgarnia chciała sprzedawać więcej na telefonie i mniej wydawać na dotarcie do klientów."
+    },
+    {
+      "slug": "metoda-platnosci-badania-ux",
+      "klient": "Metoda płatności",
+      "cele": [
+        "poznac-klientow",
+        "przed-wdrozeniem"
+      ],
+      "wynik": "Prostsza płatność zbliżeniowa",
+      "dopisek": "wdrożona po testach na makiecie terminala",
+      "tytul": "Kierunek rozwoju i płatność zbliżeniowa",
+      "wyzwanie": "Metoda płatności szukała miejsca, w którym może urosnąć."
     }
   ]
 }
