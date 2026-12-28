@@ -1,6 +1,6 @@
 Raport z badań potrafi skończyć się długą listą wniosków, a zespół ma czas na kilka. Który wziąć pierwszy, żeby z badań coś wyszło, a zespół nie utonął w zadaniach?
 
-Taka lista trafia zwykle do ludzi, którzy mają już swój plan. Bez kolejności wygląda jak dołożona praca, przez którą trzeba wyrzucić coś ważnego. W ERLI, gdzie jestem zewnętrznym dyrektorem ds. badań UX, razem z Maciejem Godkiem (Head of Design) wypracowaliśmy na to sposób: arkusz oparty na metodzie RICE. W porównaniu z oryginałem zmieniliśmy pewność i wysiłek, a na wpływ patrzymy od strony użytkownika. O samej współpracy piszę w tekście [o badaniach bez działu badawczego](https://krzysztofmiotk.pl/artykul-badania-ux-bez-dzialu-badawczego-erli.html).
+Taka lista trafia zwykle do ludzi, którzy mają już swój plan. Bez kolejności wygląda jak dołożona praca, przez którą trzeba wyrzucić coś ważnego. W [ERLI](https://krzysztofmiotk.pl/case-study-erli-customer-journey-map.html), gdzie jestem zewnętrznym dyrektorem ds. badań UX, razem z Maciejem Godkiem (Head of Design) wypracowaliśmy na to sposób: arkusz oparty na metodzie RICE. W porównaniu z oryginałem zmieniliśmy pewność i wysiłek, a na wpływ patrzymy od strony użytkownika. O samej współpracy piszę w tekście [o badaniach bez działu badawczego](https://krzysztofmiotk.pl/artykul-badania-ux-bez-dzialu-badawczego-erli.html).
 
 ## Co to jest metoda RICE?
 

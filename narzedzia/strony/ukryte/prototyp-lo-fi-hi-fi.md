@@ -14,7 +14,7 @@ Skróty pochodzą od low fidelity i high fidelity, czyli niskiej i wysokiej wier
 | wygląd | tylko niektóre cechy wyglądu albo żadne | hierarchia i układ jak w gotowym produkcie |
 | treść | skrót treści i zastępcze obrazki | cała treść z projektu |
 
-Lo-fi może być też z papieru i ta technika ma długą tradycję. Marc Rettig opisywał ją [w 1994 roku](https://doi.org/10.1145/175276.175288), a Jakob Nielsen w 2003 radził [zbierać dane od użytkowników, zanim powstanie kod](https://www.nngroup.com/articles/paper-prototyping/).
+Lo-fi może być też z papieru i ta technika ma długą tradycję. Marc Rettig opisywał ją [w 1994 roku](https://doi.org/10.1145/175276.175288), a Jakob Nielsen w 2003 radził [zbierać dane od użytkowników, zanim powstanie kod](https://www.nngroup.com/articles/paper-prototyping/). Prototyp bywa też fizyczny: przy [płatności zbliżeniowej](https://krzysztofmiotk.pl/case-study-metoda-platnosci-badania-ux.html) zbudowałem makietę terminala, bo na samym ekranie nie dało się sprawdzić, jak ludzie przykładają do niego telefon.
 
 ## Lo-fi czy hi-fi do testów z klientami?
 

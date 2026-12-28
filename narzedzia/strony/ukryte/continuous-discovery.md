@@ -56,7 +56,7 @@ Teresa Torres radzi, żeby [rekrutację zautomatyzować](https://www.producttalk
 
 **Badają zespoły produktowe, a ktoś doświadczony sprawdza scenariusze i wnioski.**
 
-Tak działa ERLI. Po pierwszych większych badaniach jakościowych [zespoły produktowe same wzięły odpowiedzialność za badania](https://krzysztofmiotk.pl/artykul-badania-ux-bez-dzialu-badawczego-erli.html), a ja przeszedłem na stałą, comiesięczną współpracę jako zewnętrzny dyrektor ds. badań UX. Sprawdzam ich scenariusze, hipotezy i wnioski. Przez kilka lat współpracy przeszliśmy od dużych badań jakościowych do szybszych, z krótszym raportem, i dla mnie to dobra zmiana.
+Tak działa [ERLI](https://krzysztofmiotk.pl/case-study-erli-customer-journey-map.html). Po pierwszych większych badaniach jakościowych [zespoły produktowe same wzięły odpowiedzialność za badania](https://krzysztofmiotk.pl/artykul-badania-ux-bez-dzialu-badawczego-erli.html), a ja przeszedłem na stałą, comiesięczną współpracę jako zewnętrzny dyrektor ds. badań UX. Sprawdzam ich scenariusze, hipotezy i wnioski. Przez kilka lat współpracy przeszliśmy od dużych badań jakościowych do szybszych, z krótszym raportem, i dla mnie to dobra zmiana.
 
 Gdy słyszysz „nie mamy na to czasu”, to częściowo prawda, bo rekrutacja i rozmowy go zabierają. Piotr Kowalski z Grupy Pracuj zwraca jednak uwagę, że continuous discovery bywa oszczędnością: zespół wcześniej widzi, czego nie ma sensu budować.
 
