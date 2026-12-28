@@ -36,7 +36,7 @@ Stawką są też pieniądze. Gdy produkt cyfrowy zawodzi, najwięcej kosztują d
 
 **Prowadzący ogłasza porażkę, każdy sam spisuje przyczyny, czytacie je po kolei, a kierownik projektu wzmacnia plan.**
 
-Kroki z [artykułu Kleina](https://hbr.org/2007/09/performing-a-project-premortem), uzupełnione o to, co opowiadał Michał:
+Sam nie prowadziłem pre mortem w projekcie, więc kroki biorę z [artykułu Kleina](https://hbr.org/2007/09/performing-a-project-premortem) i uzupełniam o to, co opowiadał Michał:
 
 ![Pre mortem w 6 krokach: skład zespołu, przypomnienie planu, ogłoszenie porażki, samodzielne spisywanie powodów, czytanie po jednym, wzmocnienie planu.](assets/tresc/premortem/nr24-kroki.png)
 
@@ -62,7 +62,7 @@ Przykład ze sklepu: na liście jest „klienci nie ufają płatności w nowym k
 
 To tylko dwa przykłady. Gdy ryzyko dotyczy ekranów, jak w koszyku, sprawdzisz je na prototypie. Przy nowych projektach częściej niż tradycyjne testy użyteczności wybieram [RITE](https://krzysztofmiotk.pl/artykul-rite-w-praktyce.html), czyli poprawianie prototypu w trakcie badania, zazwyczaj po każdej trzeciej sesji. A gdy pre mortem dotyczy nowego pomysłu, pomogą też kroki z tekstu o tym, [jak sprawdzić pomysł na produkt](https://krzysztofmiotk.pl/artykul-pomysl-na-produkt.html).
 
-Widzę tu duże pole dla UX. Pre mortem daje zespołowi zadania, które bezpośrednio zmniejszają ryzyko, a badania właśnie do tego służą. Obaj z Michałem tak na nie patrzymy.
+Widzę tu duże pole dla UX. Po zwolnieniach w zespołach widać, że niektórym zaczyna brakować zadań, a pre mortem je daje, i to takie, które bezpośrednio zmniejszają ryzyko. Badania właśnie do tego służą i obaj z Michałem tak na nie patrzymy.
 
 Mam na to w głowie prosty obraz. Firma chce przejść z punktu A do B, czyli do czegoś nowego. Bez badań prowadzi klientów po kładce: gdy wejdzie na nią kilkaset osób, część spadnie albo kładka się zerwie i firma do B nie dotrze. Dzięki badaniom, np. testom prototypu, wcześniej poznaje słabe miejsca kładki i zamiast niej stawia stabilny most ze stalowymi linami.
 
