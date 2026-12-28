@@ -404,6 +404,8 @@ function build(T, tplHtml, meta) {
             let kto = c[2] ? esc(c[2]) : "";
             const nx = list[i + 1];
             if (!kto && nx && nx.t === "p" && /^\*\*[^*]+\*\*/.test(nx.x.trim()) && nx.x.length < 160) { kto = rich(nx.x.trim()); i++; }
+            // podpis pod opinią jak w opiniach na stronach usług: „Stanowisko @Firma” (bez spacji po @)
+            kto = kto.replace(/(^|\s)@\s+(?=\S)/g, "$1@");
             out.push(node("blockquote", "km-cs-cytat", `<p>${rich(c[1].trim())}</p>` + (kto ? `<footer>${kto}</footer>` : "")));
           } else out.push(top ? mk.p(tk.x) : node("p", "", rich(tk.x)));
         } else out.push(top ? mk[tk.t](tk.x) : node("h4", "", rich(tk.x)));

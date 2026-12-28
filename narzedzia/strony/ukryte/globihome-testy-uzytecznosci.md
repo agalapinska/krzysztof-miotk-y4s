@@ -62,4 +62,4 @@ Globihome poznało bolączki i potrzeby obu stron rynku: agentów, osób prywatn
 
 „Zespół Quale kompleksowo przeprowadził badania Discovery połączone ze sprawdzeniem użyteczności naszego nowego marketplace wspomaganego AI w wersji mobilnej i desktop. Poznaliśmy bolączki i potrzeby klientów, do których sami nie mogliśmy dotrzeć. Całość badania odbyła się zgodnie z zaplanowanym budżetem. Badania z Quale pozwoliły nam wejść na rynek z większą pewnością, a dodatkowo z pomysłami na dalszy rozwój po MVP. Polecamy zespół Quale UX do zwinnych i innowacyjnych projektów.”
 
-**Dawid Czechowicz**, CEO @ Globihome
+**Dawid Czechowicz**, CEO @Globihome

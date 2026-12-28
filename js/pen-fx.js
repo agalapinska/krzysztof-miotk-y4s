@@ -2255,21 +2255,22 @@ function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + enc
       { q: "Współpraca z Krzyśkiem to comiesięczna oszczędność na designie i wdrożeniach, a także gwarancja zawsze trafionych decyzji UX-owych. Krzysiek nie przytakuje — konfrontuje się z nami, pozostając partnerem w dyskusji, i przenosi doświadczenie z różnych branż na nasz produkt.", name: "Jarek Piotrowski", role: "Product Manager @Traffit" },
       { q: "Kris has been a long-term partner at OLX. He delivered high-quality research work for multiple teams, on a range of topics, and collaborated well with our research and product teams. I'd recommend him, especially if you're looking for someone who gets up to speed quickly, and delivers results quick.", name: "Hailey Griffiths", role: "Product Research Manager @OLX" },
       { q: "Krzysztof wraz ze swoją agencją zbadał dla nas 7 koncepcji projektowych w 2 tygodnie. Rekomendacje były złotym środkiem między trendami na rynku światowym a regulacjami prawnymi nałożonymi na e-commerce z branży farmaceutycznej.", name: "Michał Bączek", role: "UX/UI Department Manager @Apteka Gemini" },
-      { q: "Pod przewodnictwem Krzysztofa Miotka zespół Quale UX zadbał nie tylko o metodologiczną poprawność badań, ale również o efektywną komunikację z interesariuszami, w tym naszym partnerem biznesowym, firmą Uniqa. Z pełnym przekonaniem polecamy współpracę z agencją Quale UX oraz Krzysztofem jako kierownikiem badań.", name: "Karolina Kozłowska", role: "Menedżer Wydziału Centrum Klienta, mBank" },
+      { q: "Pod przewodnictwem Krzysztofa Miotka zespół Quale UX zadbał nie tylko o metodologiczną poprawność badań, ale również o efektywną komunikację z interesariuszami, w tym naszym partnerem biznesowym, firmą Uniqa. Z pełnym przekonaniem polecamy współpracę z agencją Quale UX oraz Krzysztofem jako kierownikiem badań.", name: "Karolina Kozłowska", role: "Menedżer Wydziału Centrum Klienta @mBank" },
       { q: "Naszym największym wyzwaniem w Kosmopedii było zwiększenie użyteczności aplikacji przy ograniczeniach technologicznych. Badania w pełni nadzorował Krzysztof — w szybkim tempie mieliśmy wyniki testów i rekomendacje. Quale na każdym etapie szukało kompromisu między użytecznością, potrzebami użytkowniczek i technologią, dzięki czemu dostarczyło projekt, z którego jesteśmy dumne.", name: "Justyna Żerańska", role: "Dyrektorka Generalna @Polski Związek Przemysłu Kosmetycznego" },
       { q: "Krzysztof pomógł nam zaplanować cały proces badawczy dla naszego produktu AI. Dzięki temu wyniki nie były zbiorem luźnych obserwacji, tylko materiałem, na którym mogliśmy realnie oprzeć decyzje produktowe i pozycjonowanie marki. Polecam każdemu produktowi AI, który potrzebuje profesjonalizmu badawczego bez zwalniania tempa pracy zespołu.", name: "Jan Wyrwiński", role: "CEO @PilotGo" },
-      { q: "Zespół Quale UX pod kierownictwem Krzysztofa Miotka przeprowadził kompleksowy proces badawczy, którego celem było zmniejszenie wskaźnika nietrafności i porzuceń formularzy w ekosystemie ERGO Hestii. Na moderowanych przez Krzysztofa warsztatach wypracowaliśmy konkretne usprawnienia formularzy oraz koncepcję asystenta AI odciążającego obsługę i likwidację szkód.", name: "Sylwia Polańska", role: "ERGO Hestia" }
+      { q: "Zespół Quale UX pod kierownictwem Krzysztofa Miotka przeprowadził kompleksowy proces badawczy, którego celem było zmniejszenie wskaźnika nietrafności i porzuceń formularzy w ekosystemie ERGO Hestii. Na moderowanych przez Krzysztofa warsztatach wypracowaliśmy konkretne usprawnienia formularzy oraz koncepcję asystenta AI odciążającego obsługę i likwidację szkód.", name: "Sylwia Polańska", role: "@ERGO Hestia" }
     ];
     /* opinie organizatorów konferencji – na stronie wystąpień idą przed opiniami klientów */
     var OPS_SCENA = [
       { q: "Krzysztof to charyzmatyczny prelegent, który potrafi nawiązać natychmiastowy kontakt z publicznością. Jest ekspertem w obszarach UX i marketingu. Jego wystąpienia są wciągające i pełne humoru. Krzysztof przedstawia praktyczne przykłady i śledzi najnowsze trendy, dzięki czemu jego prelekcje gwarantują dostarczenie wartości dla uczestników konferencji, co nie raz udowodnił podczas konferencji Infoshare, zapełniając salę po brzegi.", m: ["potrafi nawiązać natychmiastowy kontakt z publicznością","zapełniając salę po brzegi"], name: "Patrycja Zacharzewska", role: "Head of Event Operations @Infoshare" },
       { q: "Krzysztof był jednym z prelegentów naszej konferencji imPULS’26. To, co szczególnie cenię w jego wystąpieniu, to umiejętność mówienia o badaniach i strategiach biznesowych w sposób merytoryczny, ale z dużą dawką humoru. Utrzymał uwagę uczestników do ostatniej minuty, a bardzo dobre opinie, które zbieraliśmy po konferencji, tylko potwierdziły, że był to świetny wybór. Z perspektywy organizatora bardzo dobrze oceniam naszą współpracę i z przyjemnością zaproszę Krzysztofa na kolejne wydarzenia. Zdecydowanie polecam!", m: ["Utrzymał uwagę uczestników do ostatniej minuty","z przyjemnością zaproszę Krzysztofa na kolejne wydarzenia"], name: "Marta Turek", role: "Kierownik Zespołu Komunikacji @Bank BPS, organizator imPULS’26" },
-      { q: "Miałem przyjemność obserwować wystąpienie Krzysztofa na konferencji IT „Beyond Code”, w której obaj braliśmy udział jako prelegenci. Było to jedno z tych wystąpień, które zostają w pamięci na długo. Krzysztof łączy w sobie ogromną wiedzę merytoryczną, świetne umiejętności storytellingowe i autentyczne poczucie humoru, które sprawiają, że jego prezentacje są nie tylko wartościowe, ale i angażujące.", m: ["jedno z tych wystąpień, które zostają w pamięci na długo"], name: "Bartek Olejniczak", role: "Prelegent Beyond Code, trener biznesu i podcaster" },
-      { q: "Miałam przyjemność współpracować z Krzysztofem przy okazji realizacji bootcampu sprintED, organizowanego przez INCO Polska. Z chęcią podzielił się swoim doświadczeniem, wiedzą i umiejętnościami. W profesjonalny i przyjazny sposób przekazał zaplanowany materiał, a jego prezentacja została przez uczestników_czki bootcampu oceniona bardzo pozytywnie. Serdecznie polecam współpracę z Krzysztofem!", m: ["jego prezentacja została przez uczestników_czki bootcampu oceniona bardzo pozytywnie"], name: "Paulina Ołtusek", role: "Senior PM, bootcamp sprintED @INCO Polska" },
+      { q: "Miałem przyjemność obserwować wystąpienie Krzysztofa na konferencji IT „Beyond Code”, w której obaj braliśmy udział jako prelegenci. Było to jedno z tych wystąpień, które zostają w pamięci na długo. Krzysztof łączy w sobie ogromną wiedzę merytoryczną, świetne umiejętności storytellingowe i autentyczne poczucie humoru, które sprawiają, że jego prezentacje są nie tylko wartościowe, ale i angażujące.", m: ["jedno z tych wystąpień, które zostają w pamięci na długo"], name: "Bartek Olejniczak", role: "Prelegent @Beyond Code, trener biznesu i podcaster" },
+      { q: "Miałam przyjemność współpracować z Krzysztofem przy okazji realizacji bootcampu sprintED, organizowanego przez INCO Polska. Z chęcią podzielił się swoim doświadczeniem, wiedzą i umiejętnościami. W profesjonalny i przyjazny sposób przekazał zaplanowany materiał, a jego prezentacja została przez uczestników_czki bootcampu oceniona bardzo pozytywnie. Serdecznie polecam współpracę z Krzysztofem!", m: ["jego prezentacja została przez uczestników_czki bootcampu oceniona bardzo pozytywnie"], name: "Paulina Ołtusek", role: "Senior PM @INCO Polska, bootcamp sprintED" },
       { q: "Serdecznie polecam współpracę z Krzysztofem! Mieliśmy przyjemność gościć go na scenie podczas semKRK#24 BIG w Krakowie w czerwcu 2026 roku. Krzysiek przygotował świetną prezentację, która spotkała się z bardzo pozytywnym odbiorem uczestników. Całą współpracę oceniam na 5+.", m: ["świetną prezentację, która spotkała się z bardzo pozytywnym odbiorem uczestników","Całą współpracę oceniam na 5+."], name: "Kamil Leśniak", role: "Event & Marketing Manager @DevaGroup, organizator semKRK/semWAW" }
     ];
     /* na stronie wystąpień tylko opinie o wystąpieniach, bez opinii biznesowych */
     if (/wystapienia-i-szkolenia/.test(location.pathname)) OPS = OPS_SCENA;
+    var strona = location.pathname.split("/").pop().replace(/\.html$/, "");
     /* na stronie każdej usługi najpierw opinie o tej usłudze (strategia: decyzje, partnerstwo, warsztaty); reszta w stałej kolejności */
     var pierwsze = {
       "strategia-w-biznesie": ["Jan Wyrwiński", "Jarek Piotrowski", "Sylwia Polańska"],
@@ -2279,11 +2280,71 @@ function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + enc
       "dyrektor-ux": ["Jarek Piotrowski", "Karolina Kozłowska"],
       "konsultacje-i-mentoring": ["Jan Wyrwiński", "Jarek Piotrowski"],
       "wystapienia-i-szkolenia": ["Kamil Leśniak", "Marta Turek", "Bartek Olejniczak", "Paulina Ołtusek"]
-    }[location.pathname.split("/").pop().replace(/\.html$/, "")];
+    }[strona];
     if (pierwsze) {
       OPS = pierwsze.map(function (n) { return OPS.filter(function (o) { return o.name === n; })[0]; }).filter(Boolean)
         .concat(OPS.filter(function (o) { return pierwsze.indexOf(o.name) < 0; }));
     }
+    /* na stronie każdej usługi pogrubione 1–2 najważniejsze fragmenty każdej opinii, dobrane do tej usługi
+       (segmentacja: segmenty i decyzje, audyt: wyniki i wdrożenia, dyrektor UX: stała współpraca i oszczędności).
+       Fragment to dosłowny wycinek cytatu, treść opinii bez zmian. Na wystąpieniach fragmenty stoją w OPS_SCENA (m). */
+    var MOCNE = {
+      "strategia-w-biznesie": {
+        "Jan Wyrwiński": ["mogliśmy realnie oprzeć decyzje produktowe i pozycjonowanie marki"],
+        "Jarek Piotrowski": ["gwarancja zawsze trafionych decyzji UX-owych", "Krzysiek nie przytakuje"],
+        "Sylwia Polańska": ["wypracowaliśmy konkretne usprawnienia formularzy oraz koncepcję asystenta AI"],
+        "Hailey Griffiths": ["Kris has been a long-term partner at OLX"],
+        "Michał Bączek": ["złotym środkiem między trendami na rynku światowym a regulacjami prawnymi"],
+        "Karolina Kozłowska": ["efektywną komunikację z interesariuszami, w tym naszym partnerem biznesowym"],
+        "Justyna Żerańska": ["szukało kompromisu między użytecznością, potrzebami użytkowniczek i technologią"]
+      },
+      "badania-ux": {
+        "Michał Bączek": ["zbadał dla nas 7 koncepcji projektowych w 2 tygodnie"],
+        "Karolina Kozłowska": ["metodologiczną poprawność badań", "efektywną komunikację z interesariuszami"],
+        "Jarek Piotrowski": ["gwarancja zawsze trafionych decyzji UX-owych", "przenosi doświadczenie z różnych branż na nasz produkt"],
+        "Hailey Griffiths": ["delivered high-quality research work for multiple teams"],
+        "Justyna Żerańska": ["w szybkim tempie mieliśmy wyniki testów i rekomendacje"],
+        "Jan Wyrwiński": ["wyniki nie były zbiorem luźnych obserwacji", "realnie oprzeć decyzje produktowe"],
+        "Sylwia Polańska": ["zmniejszenie wskaźnika nietrafności i porzuceń formularzy"]
+      },
+      "segmentacja-klientow": {
+        "Hailey Griffiths": ["delivered high-quality research work for multiple teams"],
+        "Jan Wyrwiński": ["mogliśmy realnie oprzeć decyzje produktowe i pozycjonowanie marki"],
+        "Jarek Piotrowski": ["gwarancja zawsze trafionych decyzji UX-owych"],
+        "Michał Bączek": ["Rekomendacje były złotym środkiem"],
+        "Karolina Kozłowska": ["efektywną komunikację z interesariuszami"],
+        "Justyna Żerańska": ["potrzebami użytkowniczek"],
+        "Sylwia Polańska": ["Na moderowanych przez Krzysztofa warsztatach"]
+      },
+      "audyt-ux": {
+        "Sylwia Polańska": ["zmniejszenie wskaźnika nietrafności i porzuceń formularzy", "konkretne usprawnienia formularzy"],
+        "Justyna Żerańska": ["w szybkim tempie mieliśmy wyniki testów i rekomendacje", "dostarczyło projekt, z którego jesteśmy dumne"],
+        "Jarek Piotrowski": ["comiesięczna oszczędność na designie i wdrożeniach"],
+        "Hailey Griffiths": ["gets up to speed quickly, and delivers results quick"],
+        "Michał Bączek": ["Rekomendacje były złotym środkiem"],
+        "Karolina Kozłowska": ["metodologiczną poprawność badań"],
+        "Jan Wyrwiński": ["wyniki nie były zbiorem luźnych obserwacji"]
+      },
+      "dyrektor-ux": {
+        "Jarek Piotrowski": ["comiesięczna oszczędność na designie i wdrożeniach", "gwarancja zawsze trafionych decyzji UX-owych"],
+        "Karolina Kozłowska": ["Pod przewodnictwem Krzysztofa Miotka", "efektywną komunikację z interesariuszami"],
+        "Hailey Griffiths": ["Kris has been a long-term partner at OLX"],
+        "Michał Bączek": ["złotym środkiem między trendami na rynku światowym a regulacjami prawnymi"],
+        "Justyna Żerańska": ["Badania w pełni nadzorował Krzysztof"],
+        "Jan Wyrwiński": ["profesjonalizmu badawczego bez zwalniania tempa pracy zespołu"],
+        "Sylwia Polańska": ["koncepcję asystenta AI odciążającego obsługę i likwidację szkód"]
+      },
+      "konsultacje-i-mentoring": {
+        "Jan Wyrwiński": ["Krzysztof pomógł nam zaplanować cały proces badawczy"],
+        "Jarek Piotrowski": ["Krzysiek nie przytakuje — konfrontuje się z nami", "przenosi doświadczenie z różnych branż na nasz produkt"],
+        "Hailey Griffiths": ["gets up to speed quickly"],
+        "Michał Bączek": ["Rekomendacje były złotym środkiem"],
+        "Karolina Kozłowska": ["metodologiczną poprawność badań"],
+        "Justyna Żerańska": ["Badania w pełni nadzorował Krzysztof"],
+        "Sylwia Polańska": ["Na moderowanych przez Krzysztofa warsztatach"]
+      }
+    }[strona];
+    if (MOCNE) OPS.forEach(function (o) { if (MOCNE[o.name]) o.m = MOCNE[o.name]; });
     var head = null;
     document.querySelectorAll(TXT).forEach(function (el) {
       if (!head && el.children.length === 0 && /^(Co mówią klienci|Opinie po wystąpieniach)$/.test((el.textContent || "").trim())) head = el;
@@ -2305,9 +2366,9 @@ function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + enc
       col.style.cssText = "align-items:flex-start;box-sizing:border-box;display:flex;flex-direction:column;flex:1 1 0;gap:20px;height:fit-content;justify-content:flex-start";
       var q = document.createElement("div");
       q.style.cssText = "box-sizing:border-box;color:#63637C;font-family:Inter,system-ui,sans-serif;font-size:20px;font-style:italic;font-weight:400;letter-spacing:0px;line-height:30px;text-align:left;width:100%";
-      /* op.m = najmocniejsze fragmenty opinii, pogrubione; treść cytatu bez zmian */
+      /* op.m = najmocniejsze fragmenty opinii, pogrubione; treść cytatu bez zmian (fragmenty w kolejności z tekstu) */
       var reszta = "„" + op.q + "”";
-      (op.m || []).forEach(function (z) {
+      (op.m || []).slice().sort(function (a, b) { return reszta.indexOf(a) - reszta.indexOf(b); }).forEach(function (z) {
         var i = reszta.indexOf(z);
         if (i < 0) return;
         q.appendChild(document.createTextNode(reszta.slice(0, i)));
