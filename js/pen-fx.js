@@ -2259,11 +2259,11 @@ function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + enc
     ];
     /* opinie organizatorów konferencji – na stronie wystąpień idą przed opiniami klientów */
     var OPS_SCENA = [
-      { q: "Krzysztof to charyzmatyczny prelegent, który potrafi nawiązać natychmiastowy kontakt z publicznością. Jest ekspertem w obszarach UX i marketingu. Jego wystąpienia są wciągające i pełne humoru. Krzysztof przedstawia praktyczne przykłady i śledzi najnowsze trendy, dzięki czemu jego prelekcje gwarantują dostarczenie wartości dla uczestników konferencji, co nie raz udowodnił podczas konferencji Infoshare, zapełniając salę po brzegi.", name: "Patrycja Zacharzewska", role: "Head of Event Operations @Infoshare" },
-      { q: "Krzysztof był jednym z prelegentów naszej konferencji imPULS’26. To, co szczególnie cenię w jego wystąpieniu, to umiejętność mówienia o badaniach i strategiach biznesowych w sposób merytoryczny, ale z dużą dawką humoru. Utrzymał uwagę uczestników do ostatniej minuty, a bardzo dobre opinie, które zbieraliśmy po konferencji, tylko potwierdziły, że był to świetny wybór. Z perspektywy organizatora bardzo dobrze oceniam naszą współpracę i z przyjemnością zaproszę Krzysztofa na kolejne wydarzenia. Zdecydowanie polecam!", name: "Marta Turek", role: "Kierownik Zespołu Komunikacji @Bank BPS, organizator imPULS’26" },
-      { q: "Miałem przyjemność obserwować wystąpienie Krzysztofa na konferencji IT „Beyond Code”, w której obaj braliśmy udział jako prelegenci. Było to jedno z tych wystąpień, które zostają w pamięci na długo. Krzysztof łączy w sobie ogromną wiedzę merytoryczną, świetne umiejętności storytellingowe i autentyczne poczucie humoru, które sprawiają, że jego prezentacje są nie tylko wartościowe, ale i angażujące.", name: "Bartek Olejniczak", role: "Prelegent Beyond Code, trener biznesu i podcaster" },
-      { q: "Miałam przyjemność współpracować z Krzysztofem przy okazji realizacji bootcampu sprintED, organizowanego przez INCO Polska. Z chęcią podzielił się swoim doświadczeniem, wiedzą i umiejętnościami. W profesjonalny i przyjazny sposób przekazał zaplanowany materiał, a jego prezentacja została przez uczestników_czki bootcampu oceniona bardzo pozytywnie. Serdecznie polecam współpracę z Krzysztofem!", name: "Paulina Ołtusek", role: "Senior PM, bootcamp sprintED @INCO Polska" },
-      { q: "Serdecznie polecam współpracę z Krzysztofem! Mieliśmy przyjemność gościć go na scenie podczas semKRK#24 BIG w Krakowie w czerwcu 2026 roku. Krzysiek przygotował świetną prezentację, która spotkała się z bardzo pozytywnym odbiorem uczestników. Całą współpracę oceniam na 5+.", name: "Kamil Leśniak", role: "Event & Marketing Manager @DevaGroup, organizator semKRK/semWAW" }
+      { q: "Krzysztof to charyzmatyczny prelegent, który potrafi nawiązać natychmiastowy kontakt z publicznością. Jest ekspertem w obszarach UX i marketingu. Jego wystąpienia są wciągające i pełne humoru. Krzysztof przedstawia praktyczne przykłady i śledzi najnowsze trendy, dzięki czemu jego prelekcje gwarantują dostarczenie wartości dla uczestników konferencji, co nie raz udowodnił podczas konferencji Infoshare, zapełniając salę po brzegi.", m: ["potrafi nawiązać natychmiastowy kontakt z publicznością","zapełniając salę po brzegi"], name: "Patrycja Zacharzewska", role: "Head of Event Operations @Infoshare" },
+      { q: "Krzysztof był jednym z prelegentów naszej konferencji imPULS’26. To, co szczególnie cenię w jego wystąpieniu, to umiejętność mówienia o badaniach i strategiach biznesowych w sposób merytoryczny, ale z dużą dawką humoru. Utrzymał uwagę uczestników do ostatniej minuty, a bardzo dobre opinie, które zbieraliśmy po konferencji, tylko potwierdziły, że był to świetny wybór. Z perspektywy organizatora bardzo dobrze oceniam naszą współpracę i z przyjemnością zaproszę Krzysztofa na kolejne wydarzenia. Zdecydowanie polecam!", m: ["Utrzymał uwagę uczestników do ostatniej minuty","z przyjemnością zaproszę Krzysztofa na kolejne wydarzenia"], name: "Marta Turek", role: "Kierownik Zespołu Komunikacji @Bank BPS, organizator imPULS’26" },
+      { q: "Miałem przyjemność obserwować wystąpienie Krzysztofa na konferencji IT „Beyond Code”, w której obaj braliśmy udział jako prelegenci. Było to jedno z tych wystąpień, które zostają w pamięci na długo. Krzysztof łączy w sobie ogromną wiedzę merytoryczną, świetne umiejętności storytellingowe i autentyczne poczucie humoru, które sprawiają, że jego prezentacje są nie tylko wartościowe, ale i angażujące.", m: ["jedno z tych wystąpień, które zostają w pamięci na długo"], name: "Bartek Olejniczak", role: "Prelegent Beyond Code, trener biznesu i podcaster" },
+      { q: "Miałam przyjemność współpracować z Krzysztofem przy okazji realizacji bootcampu sprintED, organizowanego przez INCO Polska. Z chęcią podzielił się swoim doświadczeniem, wiedzą i umiejętnościami. W profesjonalny i przyjazny sposób przekazał zaplanowany materiał, a jego prezentacja została przez uczestników_czki bootcampu oceniona bardzo pozytywnie. Serdecznie polecam współpracę z Krzysztofem!", m: ["jego prezentacja została przez uczestników_czki bootcampu oceniona bardzo pozytywnie"], name: "Paulina Ołtusek", role: "Senior PM, bootcamp sprintED @INCO Polska" },
+      { q: "Serdecznie polecam współpracę z Krzysztofem! Mieliśmy przyjemność gościć go na scenie podczas semKRK#24 BIG w Krakowie w czerwcu 2026 roku. Krzysiek przygotował świetną prezentację, która spotkała się z bardzo pozytywnym odbiorem uczestników. Całą współpracę oceniam na 5+.", m: ["świetną prezentację, która spotkała się z bardzo pozytywnym odbiorem uczestników","Całą współpracę oceniam na 5+."], name: "Kamil Leśniak", role: "Event & Marketing Manager @DevaGroup, organizator semKRK/semWAW" }
     ];
     /* na stronie wystąpień tylko opinie o wystąpieniach, bez opinii biznesowych */
     if (/wystapienia-i-szkolenia/.test(location.pathname)) OPS = OPS_SCENA;
@@ -2302,7 +2302,19 @@ function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + enc
       col.style.cssText = "align-items:flex-start;box-sizing:border-box;display:flex;flex-direction:column;flex:1 1 0;gap:20px;height:fit-content;justify-content:flex-start";
       var q = document.createElement("div");
       q.style.cssText = "box-sizing:border-box;color:#63637C;font-family:Inter,system-ui,sans-serif;font-size:20px;font-style:italic;font-weight:400;letter-spacing:0px;line-height:30px;text-align:left;width:100%";
-      q.textContent = "„" + op.q + "”";
+      /* op.m = najmocniejsze fragmenty opinii, pogrubione; treść cytatu bez zmian */
+      var reszta = "„" + op.q + "”";
+      (op.m || []).forEach(function (z) {
+        var i = reszta.indexOf(z);
+        if (i < 0) return;
+        q.appendChild(document.createTextNode(reszta.slice(0, i)));
+        var b = document.createElement("strong");
+        b.style.cssText = "font-weight:600;color:#15172C";
+        b.textContent = z;
+        q.appendChild(b);
+        reszta = reszta.slice(i + z.length);
+      });
+      q.appendChild(document.createTextNode(reszta));
       var au = document.createElement("div");
       au.setAttribute("data-pencil-name", "Frame 722");
       au.style.cssText = "align-items:flex-start;box-sizing:border-box;display:flex;flex-direction:row;flex-shrink:0;gap:20px;height:fit-content;justify-content:flex-start;width:100%";
