@@ -686,6 +686,27 @@ ${cases.slice(0, 3).map((c) => karta(c, 1)).join("\n")}
       const kHtml = kOld.replace(/<!--km-historie-->[\s\S]*?<!--\/km-historie-->/, () => kBlok);
       if (kHtml !== kOld) { writeFileSync(kp, kHtml); console.log("zapisano kontakt.html (historie klientów)"); }
     }
+    // Strony usług: karty case studies związanych z usługą (case-studies-uslug.json), bez projektu opisanego już w treści.
+    const U = JSON.parse(readFileSync(join(ROOT, "narzedzia/strony/case-studies-uslug.json"), "utf8"));
+    for (const [strona, slugi] of Object.entries(U)) {
+      if (strona.startsWith("_")) continue;
+      const up = join(ROOT, strona + ".html"), uOld = readFileSync(up, "utf8");
+      const stary = /<!--km-uslugi-cs-->[^]*?<!--\/km-uslugi-cs-->\r?\n?/;
+      const bez = uOld.replace(stary, "").replace(/<!--km-mapa-->[^]*?<!--\/km-mapa-->/, "");
+      const wybrane = slugi.filter((sl) => !bez.includes(`href="case-study-${sl}.html`)).map((sl) => cases.find((c) => c.slug === sl)).filter(Boolean);
+      const h2 = uOld.indexOf("Sprawdź inne moje usługi"), sek = uOld.lastIndexOf('data-pencil-name="section"', h2), od = uOld.lastIndexOf("<div", sek);
+      if (h2 < 0 || sek < 0) { console.warn(strona + ".html: brak sekcji z usługami – karty case studies bez zmian"); continue; }
+      const uBlok = wybrane.length ? `<!--km-uslugi-cs--><section class="cs cs-trzy cs-ile-${wybrane.length}" aria-label="Case studies związane z usługą">
+<h2>Podobne projekty</h2>
+<div class="cs-grid">
+${wybrane.map((c) => karta(c, 1)).join("\n")}
+</div>
+<p class="cs-wszystkie"><a href="case-studies.html">Zobacz wszystkie case studies →</a></p>
+</section><!--/km-uslugi-cs-->
+` : "";
+      const uHtml = stary.test(uOld) ? uOld.replace(stary, () => uBlok) : uOld.slice(0, od) + uBlok + uOld.slice(od);
+      if (uHtml !== uOld) { writeFileSync(up, uHtml); console.log("zapisano " + strona + ".html (case studies usługi)"); }
+    }
   } else console.warn("case-studies.html: brak znacznika <!--km-lista--> – lista bez zmian");
 }
 // Dane strukturalne stron stałych (JSON-LD w <head>, między znacznikami <!--km-ld-->, więc idempotentne).

@@ -1,0 +1,9 @@
+{
+  "_opis": "Które case studies proponuje strona usługi (najwyżej 3, tylko związane z usługą). Kolejność = kolejność strzałek i kart. Karty pod treścią pomijają projekt opisany już w treści strony.",
+  "segmentacja-klientow": ["olx-segmentacja-klientow", "segmentacja-nowego-produktu-ubezpieczeniowego", "badania-ux-prywatna-klinika"],
+  "audyt-ux": ["marka-premium-meble-audyt-ux-i-badania", "ubezpieczenie-w-aplikacji-banku", "mobywatel-testy-uzytecznosci-przed-wdrozeniem"],
+  "badania-ux": ["gemini-badania-rite", "erli-customer-journey-map", "marketplace-badania-usa-i-europa"],
+  "strategia-w-biznesie": ["zarzadzanie-ux-case-study-start-upu-finansowego", "segmentacja-nowego-produktu-ubezpieczeniowego", "globalny-marketplace-ekspansja"],
+  "dyrektor-ux": ["zarzadzanie-ux-case-study-start-upu-finansowego", "erli-customer-journey-map"],
+  "konsultacje-i-mentoring": ["erli-customer-journey-map"]
+}

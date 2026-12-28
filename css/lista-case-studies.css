@@ -71,3 +71,5 @@ body.km-mob .cs-chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}body
 .cs-wszystkie{margin:28px 0 0;font:600 17px/24px Inter,system-ui,sans-serif}
 .cs-wszystkie a{color:#5205E7;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1.5px}
 .cs-wszystkie a:hover{color:#3C00AB}
+
+@media (min-width:900px){.cs-trzy.cs-ile-2 .cs-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.cs-trzy.cs-ile-1 .cs-grid{grid-template-columns:minmax(0,1fr)}}
