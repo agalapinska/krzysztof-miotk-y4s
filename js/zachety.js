@@ -48,13 +48,13 @@
       strefy: '[data-pencil-name="Footer"], .km-nl-input, .km-kal-slot' },
     { typ: "raport", strona: /\/case-studies\.html$/, kiedy: "od-razu",
       strefy: '[data-pencil-name="Footer"], [data-pencil-name="Newsletter Band"]' },
-    /* Artykuł o OKI w XTB (2.01.2027, polecenie Krzysztofa): dymek po połowie tekstu, z informacją, że newsletter to UX i finanse osobiste.
+    /* Artykuł o OKI w XTB (2.01.2027, polecenie Krzysztofa): dymek po połowie tekstu, z informacją, że newsletter to UX i to, co u Krzysztofa w życiu, też w finansach.
        „inne” podmienia teksty wariantu tylko na tej stronie; formularz i pamięć zamknięcia są wspólne z pozostałymi artykułami. */
     { typ: "newsletter", strona: /\/artykul-jak-zalozyc-oki-w-xtb\.html$/, kiedy: "polowa-tekstu",
       inne: {
-        tytul: "UX i\u00a0finanse osobiste na\u00a0maila?",
-        opis: "W\u00a0newsletterze poruszam wątki dotyczące UX oraz moich finansów osobistych. Raz w\u00a0miesiącu, zero spamu.",
-        zgoda: "Zapisując się, zgadzasz się na\u00a0maile o\u00a0UX i\u00a0finansach osobistych (artykuły, przemyślenia, oferty). Wypiszesz się jednym kliknięciem. Administrator danych: Krzysztof Miotk ({polityka})."
+        tytul: "UX i\u00a0co u\u00a0mnie, na\u00a0maila?",
+        opis: "Piszę o\u00a0UX i\u00a0o\u00a0tym, co u\u00a0mnie w\u00a0życiu - również w\u00a0finansach. Raz w\u00a0miesiącu, zero spamu.",
+        zgoda: "Zapisując się, zgadzasz się na\u00a0maile o\u00a0UX i\u00a0o\u00a0tym, co u\u00a0mnie, również w\u00a0finansach (artykuły, przemyślenia, oferty). Wypiszesz się jednym kliknięciem. Administrator danych: Krzysztof Miotk ({polityka})."
       },
       strefy: '[data-pencil-name="Artykuł CTA"], [data-pencil-name="Kolejne"], [data-pencil-name="Footer"]' },
     { typ: "newsletter", strona: /\/artykul(-[a-z0-9-]+)?\.html$/, kiedy: "tretina-tekstu",
