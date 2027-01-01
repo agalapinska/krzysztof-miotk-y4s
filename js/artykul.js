@@ -51,12 +51,13 @@
   function esc(s) {
     return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
   }
+  function kotwica(t) { return t.replace(/\*\*/g, "").toLowerCase().replace(/ł/g, "l").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, ""); }
   function rich(s) {
     var nb = /(^|[\s („>])([aiouwzAIOUWZ]) /g;
     s = s.replace(nb, "$1$2 ").replace(nb, "$1$2 ");
     return esc(s).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
       .replace(/(^|[^*\p{L}\p{N}])\*(?![\s*])([^*\n]*?[^\s*])\*(?![*\p{L}\p{N}])/gu, "$1<em>$2</em>")
-      .replace(/\[([^\]\n]+)\]\(((?:https?:\/\/)[^)\s]+|[a-z0-9][a-z0-9-]*\.html(?:#[\w-]+)?)\)/g, function (m, t, u) {
+      .replace(/\[([^\]\n]+)\]\(((?:https?:\/\/)[^)\s]+|[a-z0-9][a-z0-9-]*\.html(?:#[\w-]+)?|#[a-z0-9-]+)\)/g, function (m, t, u) {
         var ext = /^https?:\/\//.test(u) && u.indexOf("https://krzysztofmiotk.pl/") !== 0;
         return '<a href="' + u.replace(/"/g, "&quot;") + '"' + (ext ? ' target="_blank" rel="noopener"' : "") + ">" + t + "</a>";
       });
@@ -117,7 +118,7 @@
     var tplLi = bodyC.querySelector('[data-pencil-name="li"]');
     var mk = {
       p: function (txt) { var el = tplP.cloneNode(false); el.innerHTML = rich(txt); return el; },
-      h2: function (txt) { var el = tplH2.cloneNode(false); el.innerHTML = rich(txt); el.style.paddingTop = "14px"; return el; },
+      h2: function (txt) { var el = tplH2.cloneNode(false); el.id = kotwica(txt); el.innerHTML = rich(txt); el.style.paddingTop = "14px"; return el; },
       li: function (txt) {
         var el = tplLi.cloneNode(true);
         var t = el.querySelector('[data-pencil-name="liT"]');
@@ -125,7 +126,7 @@
         return el;
       }
     };
-    mk.h3 = function (txt) { var el = tplH2.cloneNode(false); el.innerHTML = rich(txt); el.className = "km-h3"; el.style.paddingTop = "6px"; el.style.fontSize = "21px"; el.style.whiteSpace = "normal"; return el; };
+    mk.h3 = function (txt) { var el = tplH2.cloneNode(false); el.id = kotwica(txt); el.innerHTML = rich(txt); el.className = "km-h3"; el.style.paddingTop = "6px"; el.style.fontSize = "21px"; el.style.whiteSpace = "normal"; return el; };
     mk.wyr = function (txt) { var el = document.createElement(/^\s*[„"“]/.test(txt) ? "blockquote" : "div"); el.className = "km-wyr"; el.innerHTML = rich(txt); return el; };
     /* ![opis](plik) – plik bez ścieżki leży w assets/tresc/<slug>/ (jak w generuj.mjs) */
     mk.img = function (alt, file) {

@@ -115,10 +115,12 @@ function rich(s) {
   });
 }
 // Linki w treści: [tekst](adres) – adres pełny (https://…) albo strona serwisu (artykul-….html, badania-ux.html, kontakt.html#…).
-const LINK = /\[([^\]\n]+)\]\(((?:https?:\/\/|\.\/)[^)\s]+|[a-z0-9][a-z0-9-]*\.html(?:#[\w-]+)?)\)/g;
+const LINK = /\[([^\]\n]+)\]\(((?:https?:\/\/|\.\/)[^)\s]+|[a-z0-9][a-z0-9-]*\.html(?:#[\w-]+)?|#[a-z0-9-]+)\)/g;
 // Kursywa: *tekst* (pojedyncza gwiazdka z obu stron, bez spacji przy gwiazdkach), np. przykładowy wiersz tabeli.
 const ITAL = /(^|[^*\p{L}\p{N}])\*(?![\s*])([^*\n]*?[^\s*])\*(?![*\p{L}\p{N}])/gu;
 const plain = (s) => (s || "").replace(/\*\*/g, "").replace(ITAL, "$1$2").replace(LINK, "$1");
+// kotwica śródtytułu: link [tekst](#dlaczego-…) w treści
+const kotwica = (t) => plain(t).toLowerCase().replace(/ł/g, "l").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
 const slugOk = (s) => /^[a-z0-9]+(-[a-z0-9]+)*$/.test(s);
 
 async function load(gid) {
@@ -194,9 +196,9 @@ function build(T, tplHtml, meta) {
   };
   const mk = {
     p: (t) => { const el = tplP.cloneNode(false); el.innerHTML = rich(t); return el; },
-    h2: (t) => { const el = heading("h2"); el.innerHTML = rich(t); el.style.paddingTop = "14px"; return el; },
+    h2: (t) => { const el = heading("h2"); el.id = kotwica(t); el.innerHTML = rich(t); el.style.paddingTop = "14px"; return el; },
     li: (t) => { const el = tplLi.cloneNode(true); const x = q("liT", el); if (x) x.innerHTML = rich(t); return el; },
-    h3: (t) => { const el = heading("h3"); el.innerHTML = rich(t); el.className = "km-h3"; el.style.paddingTop = "6px"; el.style.fontSize = "21px"; el.style.whiteSpace = "normal"; return el; },
+    h3: (t) => { const el = heading("h3"); el.id = kotwica(t); el.innerHTML = rich(t); el.className = "km-h3"; el.style.paddingTop = "6px"; el.style.fontSize = "21px"; el.style.whiteSpace = "normal"; return el; },
     // „> ” w treści: wyróżnienie (fioletowa ramka); cytat „…” dostaje znacznik <blockquote>, wygląd ten sam
     wyr: (t) => { const el = document.createElement(/^\s*[„"“]/.test(t) ? "blockquote" : "div"); el.className = "km-wyr"; el.innerHTML = rich(t); return el; },
     tab: (rows) => {
