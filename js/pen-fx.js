@@ -2560,7 +2560,7 @@ function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + enc
     btns.forEach(function (b) { b.classList.add("km-btn-fx"); });
     var tip = document.createElement("div");
     tip.className = "km-dl-tip";
-    tip.textContent = "Po kliknięciu rozpocznie się pobieranie";
+    tip.textContent = "Wyślę raport na Twój e-mail";
     document.body.appendChild(tip);
     function zoom() { return parseFloat(document.body.style.zoom) || 1; }
     btns.forEach(function (b) {

@@ -51,7 +51,7 @@
     { typ: "newsletter", strona: /\/artykul(-[a-z0-9-]+)?\.html$/, kiedy: "tretina-tekstu",
       strefy: '[data-pencil-name="Artykuł CTA"], [data-pencil-name="Kolejne"], [data-pencil-name="Footer"]' }
   ];
-  /* demo raportu do pobrania bez e-maila (Dysk Google, kopia w mail-assets/): kto je pobrał, ma raport i nie dostaje dymka */
+  /* przyciski i linki „demo raportu” (dawniej pobranie z Dysku bez e-maila): od 01.01.2027 otwierają formularz z e-mailem */
   var DEMO_A = 'a[href*="1i2jCNOw_7D6RibchM1QZjVXg1fIcm3do"], a[href*="Ivy42q8xUOy3LQSoy4vm4mPrRQ1q8gn2BjzgpZSg"]';
   var DEMO_T = /^pobierz demo( raportu)?$/i;
 
@@ -94,41 +94,45 @@
     window.kmTrack = nowy;
   })();
 
-  /* Pobranie demo raportu (przycisk „Pobierz Demo Raportu”, link w artykule): raportu już nie proponujemy. */
+  /* Klik w „Pobierz Demo Raportu” albo link do PDF: zamiast pobrania formularz. Przechwycenie na document (capture)
+     wyprzedza obsługę z pen-fx.js. Bez JavaScriptu link działa jak dawniej. */
   function czyDemo(t) {
     if (!t || !t.closest) return false;
     if (t.closest(DEMO_A)) return true;
     for (var x = t, i = 0; x && x !== d.body && i < 5; x = x.parentElement, i++) {
-      if (DEMO_T.test((x.textContent || "").replace(/\s+/g, " ").trim())) return true;
+      if (DEMO_T.test((x.textContent || "").replace(/s+/g, " ").trim())) return true;
     }
     return false;
   }
   d.addEventListener("click", function (e) {
-    if (!czyDemo(e.target)) return;
-    ustaw("raport", "ma-raport");
-    if (el && R && R.typ === "raport") schowajNaDobre();
+    if (!ZACHETY.raport.WLACZONE || !czyDemo(e.target)) return;
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    naZadanie();
   }, true);
 
   var P = location.pathname, R = null;
   for (var i = 0; i < REGULY.length; i++) if (REGULY[i].strona.test(P)) { R = REGULY[i]; break; }
-  if (!R) return;
-  var C = ZACHETY[R.typ];
-  if (!C || !C.WLACZONE) return;
-  if (window.kmZacheta) return;  /* nigdy dwa naraz, nawet gdyby skrypt trafił na stronę dwa razy */
-  window.kmZacheta = R.typ;
-  /* bez pamięci przeglądarki nie zapamiętamy zamknięcia, a wtedy dymek wracałby na każdej stronie */
-  if (!pamiecDziala() || wstrzymany(R.typ) || byloWSesji()) return;
+  var C = R && ZACHETY[R.typ];
+  /* auto = dymek sam się pokazuje; bez tego działa tylko na kliknięcie w demo raportu */
+  var auto = !!(C && C.WLACZONE) && !window.kmZacheta;  /* nigdy dwa naraz, nawet gdyby skrypt trafił na stronę dwa razy */
+  if (auto) {
+    window.kmZacheta = R.typ;
+    /* bez pamięci przeglądarki nie zapamiętamy zamknięcia, a wtedy dymek wracałby na każdej stronie */
+    if (!pamiecDziala() || wstrzymany(R.typ) || byloWSesji()) auto = false;
+  }
 
   /* --- style: dopiero gdy dymek ma szansę się pokazać --- */
   var cssOk = false;
-  (function () {
+  function ladujCss(potem) {
     var v = skrypt && /[?&]v=([^&#]+)/.exec(skrypt.src || "");
     var l = d.createElement("link");
     l.rel = "stylesheet";
     l.href = new URL("../css/zachety.css" + (v ? "?v=" + v[1] : ""), (skrypt && skrypt.src) || location.href).href;
-    l.onload = function () { cssOk = true; sprobuj(); };
+    l.onload = function () { cssOk = true; potem(); };
     d.head.appendChild(l);
-  })();
+  }
+  if (auto) ladujCss(function () { sprobuj(); });
 
   /* --- kiedy: próg przewinięcia albo od razu po wczytaniu --- */
   var wyzwolony = false, ramka = 0;
@@ -148,7 +152,9 @@
     if (wyzwolony) { window.removeEventListener("scroll", naScroll); sprobuj(); }
   }
   function naScroll() { if (!ramka) ramka = requestAnimationFrame(prog); }
-  if (R.kiedy === "od-razu") {
+  if (!auto) {
+    /* bez samoczynnego pokazywania */
+  } else if (R.kiedy === "od-razu") {
     var start = function () { setTimeout(function () { wyzwolony = true; sprobuj(); }, 1000); };
     if (d.readyState === "complete") start(); else window.addEventListener("load", start);
   } else {
@@ -189,6 +195,24 @@
   function sprobuj() {
     if (el || !wyzwolony || !cssOk || !cbWolny || wstrzymany(R.typ)) return;
     pokaz();
+  }
+
+  function naZadanie() {
+    if (el && R && R.typ === "raport") { el.classList.remove("is-schowany"); rozwin(); return; }
+    if (el) zamknij(false);
+    wyzwolony = false;
+    auto = false;
+    R = { typ: "raport", strefy: ".km-zach-brak" };
+    C = ZACHETY.raport;
+    var otworz = function () {
+      if (el) return;
+      pokaz();
+      ioGotowy = true;
+      el.classList.remove("is-schowany");
+      void el.offsetWidth;
+      rozwin();
+    };
+    if (cssOk) otworz(); else ladujCss(otworz);
   }
 
   /* --- dymek --- */
