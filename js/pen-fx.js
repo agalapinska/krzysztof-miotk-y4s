@@ -132,7 +132,21 @@ function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + enc
     }
     /* Tła sekcji na boki, do krawędzi okna: po obu stronach kolumny 1440 px kładzie lustrzane odbicie tła
        każdej sekcji na pełną szerokość (lustro = brak szwu przy gradientach i teksturach) oraz przedłużenie paska menu. */
-    var bleedBox = null, bleedW = 0, bleedT = 0;
+    var bleedBox = null, bleedW = 0, bleedT = 0, bleedSrc = [];
+    /* Boki wchodzą razem ze środkiem: sekcja z wejściem przy przewijaniu (.km-reveal, sekcja 5) rozjaśnia się 0,6 s,
+       a jej kopie po bokach stały od razu w pełnym kolorze – przez chwilę biały środek miał fioletowe boki. */
+    function bleedReveal() {
+      if (!bleedBox) return;
+      Array.prototype.forEach.call(bleedBox.querySelectorAll("[data-i]"), function (c) {
+        var s = bleedSrc[+c.getAttribute("data-i")], r = s && s.closest(".km-reveal");
+        if (!r && c.__base == null) return;
+        if (c.__base == null) { c.__base = c.style.transform || ""; c.style.transition = "opacity .6s ease, transform .6s ease"; }
+        var hid = !!r && !r.classList.contains("is-in");
+        c.style.opacity = hid ? "0" : "1";
+        c.style.transform = ((hid ? "translateY(22px) " : "") + c.__base) || "none";
+      });
+    }
+    window.__kmBleedReveal = bleedReveal;
     function bleedTop(el) {
       var y = 0;
       while (el && el !== root && el !== document.body) { y += el.offsetTop; el = el.offsetParent; }
@@ -183,9 +197,30 @@ function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + enc
         html += tag.replace("transform:scaleX(-1);", "") + "left:" + G + 'px"></div>';
         src.push(el);
       });
+      /* Fale z „Jak wygląda współpraca?” biegną dalej po bokach kolumny zamiast urywać się na jej krawędzi.
+         Okres fali = połowa szerokości projektu, więc kopia przesunięta o szerokość kolumny łączy się bez szwu.
+         Prawą stronę odsłania przewijanie razem z falą na środku (sekcja 4e). */
+      var waves = root.querySelectorAll('svg[data-pencil-name^="Wave"]');
+      if (waves.length) {
+        var wsec = waves[0].parentElement;
+        if (wsec.classList.contains("km-wave-wrap")) wsec = wsec.parentElement;
+        var wtop = bleedTop(wsec), wcopies = "";
+        Array.prototype.forEach.call(waves, function (sv) {
+          var vb = sv.getAttribute("viewBox"), vbW = +vb.split(/[ ,]+/)[2];
+          wcopies += '<svg viewBox="' + vb + '" preserveAspectRatio="none" style="position:absolute;overflow:visible;left:' +
+            (parseFloat(sv.style.left) || 0) + "px;top:" + (parseFloat(sv.style.top) || 0) + "px;width:" + sv.style.width + ";height:" + sv.style.height + '">' +
+            sv.innerHTML.replace(/\sd="([^"]+)"/g, function (all, d) { return ' d="' + kmWaveLong(d, vbW) + '"'; }) + "</svg>";
+        });
+        var wbox = "position:absolute;overflow:hidden;top:" + wtop + "px;width:" + designW + "px;height:" + wsec.offsetHeight + "px;";
+        html += '<div data-i="' + src.length + '" style="' + wbox + "left:" + (G - designW) + 'px">' + wcopies + "</div>" +
+          '<div data-i="' + src.length + '" class="km-wave-r" style="' + wbox + "left:" + (G + designW) + 'px;visibility:hidden;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat">' + wcopies + "</div>";
+        src.push(wsec);
+      }
       bleedBox.style.height = (rootH + 2) + "px";
       if (bleedBox.__h === html) return;
-      bleedBox.innerHTML = html; bleedBox.__h = html;
+      bleedBox.innerHTML = html; bleedBox.__h = html; bleedSrc = src;
+      bleedReveal();
+      if (window.__kmWaveSync) window.__kmWaveSync();
       /* zgranie animacji kopii z oryginałem (ten sam moment startu), inaczej na krawędzi kolumny widać szew */
       try {
         bleedBox.querySelectorAll(".km-drift, .km-glows").forEach(function (c) {
@@ -209,13 +244,20 @@ function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + enc
         el.style.paddingLeft = wide ? "140px" : "100px";
         el.style.paddingRight = wide ? "140px" : "100px";
       });
-      /* Podstrony: powyżej szerokości projektu (1440 px) nie rosną już razem z oknem – na 1920 px wszystko było
+      /* Powyżej szerokości projektu (1440 px) strony nie rosną już razem z oknem – na 1920 px wszystko było
          o 1/3 większe, na 2560 px prawie dwa razy i wyglądało jak ściana tekstu. Układ zostaje w kolumnie 1440 px
          na środku, powiększany tylko lekko (1920 → ×1,08, 2560 → ×1,19); powyżej 2560 px rośnie już proporcjonalnie,
          żeby na 4K wyglądał tak samo jak na 2560. Tła sekcji dociąga do krawędzi okna kmBleed().
-         Strona główna zostaje po staremu (pełna skala z oknem) – decyzja Krzysztofa 21.12.2026. */
+         Strona główna też (decyzja Krzysztofa 1.01.2027; wcześniej rosła z oknem i na 2560 px tekst miał 36 px). */
       var CAP_W = 2560, capZ = 1 + (CAP_W / designW - 1) * 0.25;
-      var z = (isHome || w <= designW) ? w / designW : (w <= CAP_W ? 1 + (w / designW - 1) * 0.25 : capZ * w / CAP_W);
+      var z = w <= designW ? w / designW : (w <= CAP_W ? 1 + (w / designW - 1) * 0.25 : capZ * w / CAP_W);
+      /* Kolumna na całych pikselach ekranu: przy ułamkowym położeniu (np. okno 2545 px, czyli 2560 z paskiem przewijania)
+         na jej prawej krawędzi prześwitywało białe tło korzenia – pionowa biała kreska przez całą stronę. */
+      if (w > designW) {
+        var colW = Math.round(designW * z);
+        if ((w - colW) % 2) colW -= 1;
+        z = colW / designW;
+      }
       root.style.marginLeft = root.style.marginRight = "auto";
       document.body.style.zoom = z;
       kmBleed(w / z);
@@ -2038,6 +2080,13 @@ function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + enc
   })();
 
 
+  /* Fala narysowana o jeden okres dalej w obie strony: na krawędzi kolumny nie ma wtedy końcówki kreski,
+     więc łączenie z kopią obok kolumny (kmBleed) jest niewidoczne. Ścieżka to „M0 y c…” z odcinkami względnymi. */
+  function kmWaveLong(d, vbW) {
+    var m = /^\s*M0[ ,]([-\d.]+)\s*c\s*(.+?)\s*$/.exec(d || "");
+    return m ? "M-" + vbW + " " + m[1] + "c" + m[2] + " " + m[2] + " " + m[2] : d;
+  }
+
   /* --- 4e. „Jak wygląda współpraca?": scrollowe odsłanianie fali (miękka maska) + aktywacja ikon --- */
   (function () {
     if (isMob) return;
@@ -2060,9 +2109,14 @@ function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + enc
     var rings = section.querySelectorAll('[data-pencil-name="Icon Ring"]');
 
     var wrap = document.createElement("div");
-    wrap.style.cssText = "position:absolute;left:0;top:0;right:0;bottom:0;pointer-events:none;z-index:0;";
+    wrap.className = "km-wave-wrap";
+    wrap.style.cssText = "position:absolute;left:0;top:0;right:0;bottom:0;pointer-events:none;z-index:0;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;";
     section.insertBefore(wrap, waves[0]);
-    waves.forEach(function (w) { wrap.appendChild(w); });
+    waves.forEach(function (w) {
+      wrap.appendChild(w);
+      var vbW = +(w.getAttribute("viewBox") || "").split(/[ ,]+/)[2];
+      if (vbW) Array.prototype.forEach.call(w.querySelectorAll("path"), function (pt) { pt.setAttribute("d", kmWaveLong(pt.getAttribute("d"), vbW)); });
+    });
     if (getComputedStyle(section).position === "static") section.style.position = "relative";
 
     var DIM = [1, 1, 0.8, 0.65];
@@ -2099,11 +2153,25 @@ function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + enc
       return "rgb(" + r + "," + g + "," + b + ")";
     }
     function ease(t) { return t < 0 ? 0 : t > 1 ? 1 : t * t * (3 - 2 * t); }
+    /* prawa kopia fal obok kolumny (buduje ją kmBleed): fala odsłania się dalej, aż do krawędzi okna */
+    var sideR = null;
+    function sideGap() {
+      if (!sideR || !sideR.isConnected) sideR = document.querySelector(".km-wave-r");
+      if (!sideR || !sideR.offsetWidth) return 0;
+      return Math.max(0, (sideR.parentElement.offsetWidth - section.offsetWidth) / 2);
+    }
     function setProgress(p) {
-      var w = W0 + (W1 - W0) * p;
+      var gap = sideGap(), secW = section.offsetWidth;
+      var w = W0 + (W1 + gap - W0) * p;
       var maskCss = "linear-gradient(90deg, #000 " + Math.max(0, w - FEATHER) + "px, rgba(0,0,0,0) " + w + "px)";
       wrap.style.webkitMaskImage = maskCss;
       wrap.style.maskImage = maskCss;
+      if (gap) {
+        var sideCss = "linear-gradient(90deg, #000 " + (w - FEATHER - secW) + "px, rgba(0,0,0,0) " + (w - secW) + "px)";
+        sideR.style.webkitMaskImage = sideCss;
+        sideR.style.maskImage = sideCss;
+        sideR.style.visibility = w > secW ? "visible" : "hidden";
+      }
       cols.forEach(function (col, i) {
         var sp = ease((w - CENTERS[i]) / 220 + 0.5);
         var base = DIM[i];
@@ -2147,6 +2215,7 @@ function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + enc
     }
     window.addEventListener("scroll", sync, { passive: true });
     window.addEventListener("resize", sync);
+    window.__kmWaveSync = function () { setProgress(current); };
     setProgress(0);
     sync();
     setTimeout(sync, 800);
@@ -4095,11 +4164,13 @@ function kmUrl(p, s) { return window.kmU ? window.kmU(p, s) : p + "?slug=" + enc
       entries.forEach(function (en) {
         if (en.isIntersecting) { en.target.classList.add("is-in"); io.unobserve(en.target); }
       });
+      if (window.__kmBleedReveal) window.__kmBleedReveal();
     }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
     revealTargets.forEach(function (el) {
       var r = el.getBoundingClientRect();
       if (r.top > window.innerHeight) { el.classList.add("km-reveal"); io.observe(el); }
     });
+    if (window.__kmBleedReveal) window.__kmBleedReveal();
   }
 
   /* --- 6. Lawendowe taśmy/markery — wjazd scaleX --- */
