@@ -1,6 +1,6 @@
 /* Zachęty przy dolnej krawędzi strony („friendly reminder”): mały dymek z zapisem e-maila do Sendera.
    - raport: skrót raportu z audytu UX sklepu noo.ma; strona główna po przewinięciu połowy, case-studies.html od razu po wejściu,
-   - newsletter: artykuły (artykul-*.html), gdy czytelnik minie 1/3 tekstu.
+   - newsletter: artykuły (artykul-*.html), gdy czytelnik minie 1/3 tekstu; artykuł o OKI w XTB: po 1/2 tekstu i z własnym opisem.
    Dymek bez przyciemnienia strony. Czeka, aż ktoś zdecyduje w banerze Cookiebota, omija jego ikonę, chowa się przy stopce
    i formularzach na stronie, przy otwartym menu na telefonie i przy panelu kalendarza. Po zamknięciu (krzyżyk, Esc) nie wraca
    przez PRZERWA_DNI, po zapisie wcale; w jednej wizycie najwyżej jeden dymek, nigdy dwa naraz.
@@ -48,6 +48,15 @@
       strefy: '[data-pencil-name="Footer"], .km-nl-input, .km-kal-slot' },
     { typ: "raport", strona: /\/case-studies\.html$/, kiedy: "od-razu",
       strefy: '[data-pencil-name="Footer"], [data-pencil-name="Newsletter Band"]' },
+    /* Artykuł o OKI w XTB (2.01.2027, polecenie Krzysztofa): dymek po połowie tekstu, z informacją, że newsletter to UX i finanse osobiste.
+       „inne” podmienia teksty wariantu tylko na tej stronie; formularz i pamięć zamknięcia są wspólne z pozostałymi artykułami. */
+    { typ: "newsletter", strona: /\/artykul-jak-zalozyc-oki-w-xtb\.html$/, kiedy: "polowa-tekstu",
+      inne: {
+        tytul: "UX i\u00a0finanse osobiste na\u00a0maila?",
+        opis: "W\u00a0newsletterze poruszam wątki dotyczące UX oraz moich finansów osobistych. Raz w\u00a0miesiącu, zero spamu.",
+        zgoda: "Zapisując się, zgadzasz się na\u00a0maile o\u00a0UX i\u00a0finansach osobistych (artykuły, przemyślenia, oferty). Wypiszesz się jednym kliknięciem. Administrator danych: Krzysztof Miotk ({polityka})."
+      },
+      strefy: '[data-pencil-name="Artykuł CTA"], [data-pencil-name="Kolejne"], [data-pencil-name="Footer"]' },
     { typ: "newsletter", strona: /\/artykul(-[a-z0-9-]+)?\.html$/, kiedy: "tretina-tekstu",
       strefy: '[data-pencil-name="Artykuł CTA"], [data-pencil-name="Kolejne"], [data-pencil-name="Footer"]' }
   ];
@@ -114,6 +123,7 @@
   var P = location.pathname, R = null;
   for (var i = 0; i < REGULY.length; i++) if (REGULY[i].strona.test(P)) { R = REGULY[i]; break; }
   var C = R && ZACHETY[R.typ];
+  if (C && R.inne) { var C0 = C; C = {}; for (var k in C0) C[k] = C0[k]; for (k in R.inne) C[k] = R.inne[k]; }
   /* auto = dymek sam się pokazuje; bez tego działa tylko na kliknięcie w demo raportu */
   var auto = !!(C && C.WLACZONE) && !window.kmZacheta;  /* nigdy dwa naraz, nawet gdyby skrypt trafił na stronę dwa razy */
   if (auto) {
@@ -142,12 +152,12 @@
     if (R.kiedy === "polowa-strony") {
       var max = html.scrollHeight - window.innerHeight;
       if (max > 0 && window.scrollY / max >= 0.5) wyzwolony = true;
-    } else if (R.kiedy === "tretina-tekstu") {
+    } else if (R.kiedy === "tretina-tekstu" || R.kiedy === "polowa-tekstu") {
       var b = d.querySelector('[data-pencil-name="Artykuł Body"]');
       if (!b) return;
       var r = b.getBoundingClientRect();
-      /* linia czytania w połowie ekranu minęła 1/3 tekstu */
-      if (r.height > 0 && (window.innerHeight / 2 - r.top) / r.height >= 1 / 3) wyzwolony = true;
+      /* linia czytania w połowie ekranu minęła 1/3 (albo 1/2) tekstu */
+      if (r.height > 0 && (window.innerHeight / 2 - r.top) / r.height >= (R.kiedy === "polowa-tekstu" ? 1 / 2 : 1 / 3)) wyzwolony = true;
     }
     if (wyzwolony) { window.removeEventListener("scroll", naScroll); sprobuj(); }
   }
