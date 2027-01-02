@@ -2,6 +2,10 @@
 
 ::selection { background: oklch(57.2% 0.21 280 / .25); }
 html { overflow-x: hidden; }
+/* iPhone sam powiększa tekst w blokach szerszych niż ekran, a strona startuje w układzie 1440 px i dopiero skrypt ją zwęża.
+   Hasło na stronie głównej miało przez to 62 pt zamiast 41 i wychodziło za ekran (2.01.2027). 100% wyłącza tylko to,
+   powiększanie strony palcami działa dalej. Nie usuwać: na Androidzie i w Chrome udającym iPhone'a tego błędu nie widać. */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 /* Brak przewijania w bok: talia zdjęć w hero celowo wystaje za prawą krawędź; clip (nie hidden) nie psuje position: sticky */
 body { overflow-x: clip; }
 
